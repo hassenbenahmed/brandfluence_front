@@ -1,4 +1,4 @@
 export enum RoleEnum {
-  INFLUENCER = "influencer",
-  COMPANY = "company",
+  INFLUENCER = "INFLUENCER",
+  COMPANY = "COMPANY",
 }

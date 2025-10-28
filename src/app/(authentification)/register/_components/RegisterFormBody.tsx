@@ -14,6 +14,8 @@ import { graphqlClient, handleGraphQLError } from "@/lib/graphql-client";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { toast } from "sonner";
 import { RoleEnum } from "@/app/enums";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useQueryState } from "nuqs";
 
 const REGISTER_MUTATION = `
   mutation RegisterUser($email: String!, $name: String!, $password: String!, $phoneNumber: String!, $role: UserRoleEnum!) {
@@ -38,6 +40,8 @@ interface RegisterMutationResult {
 }
 
 const RegisterFormBody = () => {
+  const [role, setRole] = useQueryState("role");
+
   const [error, setError] = useState<string | null>(null);
   const { setLoggedIn, setCurrentUser } = useSessionStore();
   const form = useForm<z.infer<typeof RegisterFormSchema>>({
@@ -65,9 +69,8 @@ const RegisterFormBody = () => {
       );
     },
     onSuccess: (data) => {
-      const { message, success } = data.registerUser;
       setLoggedIn(true);
-      toast.success("Successfully  registered! Please log in.");
+      toast.success("Successfully registered! Please log in.");
       window.location.href = "/login";
     },
     onError: (error) => {
@@ -85,6 +88,21 @@ const RegisterFormBody = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <Tabs
+          defaultValue={role?.toLowerCase() || "influencer"}
+          onValueChange={(value) => {
+            const roleValue =
+              value === "influencer" ? RoleEnum.INFLUENCER : RoleEnum.COMPANY;
+            setRole(roleValue.toLowerCase());
+            form.setValue("role", roleValue);
+          }}
+        >
+          <TabsList>
+            <TabsTrigger value="influencer">Influencer</TabsTrigger>
+            <TabsTrigger value="company">Company</TabsTrigger>
+          </TabsList>
+        </Tabs>
+
         <CustomFormField
           name="name"
           control={form.control}
