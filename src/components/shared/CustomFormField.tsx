@@ -131,7 +131,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
             international
             className={
               props.inputClassName ||
-              "bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 rounded-md mt-2"
+              "bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 rounded-md"
             }
             value={field.value}
             onChange={field.onChange}
