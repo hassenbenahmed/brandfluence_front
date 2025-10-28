@@ -1,9 +1,6 @@
-/* eslint-disable no-unused-vars */
-import { E164Number } from "libphonenumber-js/core";
 import Image from "next/image";
 import ReactDatePicker from "react-datepicker";
 import { Control } from "react-hook-form";
-import PhoneInput from "react-phone-number-input";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import {
@@ -22,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
+import { PhoneInput } from "../ui/phone-input";
 
 export enum FormFieldType {
   INPUT = "input",
@@ -128,13 +126,15 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
       return (
         <FormControl>
           <PhoneInput
-            defaultCountry="US"
+            defaultCountry="TN"
             placeholder={props.placeholder}
             international
-            withCountryCallingCode
-            value={field.value as E164Number | undefined}
+            className={
+              props.inputClassName ||
+              "bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 rounded-md mt-2"
+            }
+            value={field.value}
             onChange={field.onChange}
-            className="mt-2 h-9 rounded-md px-3 text-sm border bg-white placeholder:text-gray-400 border-gray-100!important"
           />
         </FormControl>
       );

@@ -16,7 +16,7 @@ import { NODE_ENV } from "@/config";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { toast } from "sonner";
 
-const LOGON_MUTATION = `
+const LOGIN_MUTATION = `
     mutation Login($email: String!, $password: String!) {
         tokenAuth(email: $email, password: $password) {
             payload
@@ -73,7 +73,7 @@ const LoginFormBody = () => {
   >({
     mutationFn: async (data) => {
       return await graphqlClient.request<LoginMutationResult>(
-        LOGON_MUTATION,
+        LOGIN_MUTATION,
         data
       );
     },
@@ -105,25 +105,21 @@ const LoginFormBody = () => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-        <div>
-          <CustomFormField
-            name="email"
-            control={form.control}
-            fieldType={FormFieldType.INPUT}
-            label="Email"
-            placeholder="company@example.com"
-          />
-        </div>
+        <CustomFormField
+          name="email"
+          control={form.control}
+          fieldType={FormFieldType.INPUT}
+          label="Email"
+          placeholder="company@example.com"
+        />
 
-        <div>
-          <CustomFormField
-            name="password"
-            control={form.control}
-            fieldType={FormFieldType.PASSWORD}
-            label="Password"
-            placeholder="••••••••"
-          />
-        </div>
+        <CustomFormField
+          name="password"
+          control={form.control}
+          fieldType={FormFieldType.PASSWORD}
+          label="Password"
+          placeholder="••••••••"
+        />
 
         {error && <ErrorTriangle message={error} />}
 
