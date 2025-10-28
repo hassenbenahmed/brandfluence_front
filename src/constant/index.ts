@@ -1,0 +1,3 @@
+export const APP_NAME: string = "BrandFluence";
+export const APP_DESCRIPTION: string =
+  "Connect, collaborate, and grow your creative business";
