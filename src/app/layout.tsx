@@ -5,6 +5,7 @@ import { Raleway } from "next/font/google";
 import "./globals.css";
 import { APP_COLOR, APP_DESCRIPTION, APP_NAME } from "@/constant";
 import TanStackQueryProvider from "@/providers/TanStackQueryProvider";
+import { Toaster } from "@/components/ui/sonner";
 
 const raleway = Raleway({
   subsets: ["latin"],
@@ -39,6 +40,7 @@ export default function RootLayout({
         <NuqsAdapter>
           <TanStackQueryProvider>{children}</TanStackQueryProvider>
         </NuqsAdapter>
+        <Toaster />
       </body>
     </html>
   );

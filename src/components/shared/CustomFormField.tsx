@@ -4,6 +4,8 @@ import Image from "next/image";
 import ReactDatePicker from "react-datepicker";
 import { Control } from "react-hook-form";
 import PhoneInput from "react-phone-number-input";
+import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import {
   FormControl,
   FormField,
@@ -29,6 +31,7 @@ export enum FormFieldType {
   DATE_PICKER = "datePicker",
   SELECT = "select",
   SKELETON = "skeleton",
+  PASSWORD = "password",
 }
 
 interface CustomProps {
@@ -50,6 +53,8 @@ interface CustomProps {
 }
 
 const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
+  const [showPassword, setShowPassword] = useState<boolean>(true);
+
   switch (props.fieldType) {
     case FormFieldType.INPUT:
       return (
@@ -79,6 +84,33 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
               }
             />
           </FormControl>
+        </div>
+      );
+    case FormFieldType.PASSWORD:
+      return (
+        <div className="relative">
+          <FormControl>
+            <Input
+              type={!showPassword ? "text" : "password"}
+              placeholder={props.placeholder}
+              {...field}
+              className={
+                props.inputClassName ||
+                "bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 pr-10"
+              }
+            />
+          </FormControl>
+          <button
+            type="button"
+            onClick={() => setShowPassword(!showPassword)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+          >
+            {showPassword ? (
+              <EyeOff className="h-4 w-4" />
+            ) : (
+              <Eye className="h-4 w-4" />
+            )}
+          </button>
         </div>
       );
     case FormFieldType.TEXTAREA:

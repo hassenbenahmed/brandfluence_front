@@ -1,15 +1,64 @@
 import CustomFormField, {
   FormFieldType,
 } from "@/components/shared/CustomFormField";
+import Cookies from "js-cookie";
 import SubmitButton from "@/components/shared/SubmitButton";
 import { Form } from "@/components/ui/form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { LoginFormSchema } from "./schema";
+import { useState } from "react";
+import { useSessionStore } from "@/stores/use-session-store";
+import { useMutation } from "@tanstack/react-query";
+import { graphqlClient, handleGraphQLError } from "@/lib/graphql-client";
+import { NODE_ENV } from "@/config";
+import ErrorTriangle from "@/components/shared/ErrorTriangle";
+import { toast } from "sonner";
+
+const LOGON_MUTATION = `
+    mutation Login($email: String!, $password: String!) {
+        tokenAuth(email: $email, password: $password) {
+            payload
+            refreshExpiresIn
+            token
+            user {
+                email
+                emailVerified
+                isBanned
+                isVerifyByAdmin
+                name
+                role
+            }
+        }
+    }
+`;
+
+interface LoginMutationResult {
+  tokenAuth: {
+    token: string;
+    payload: {
+      email: string;
+      exp: number;
+      origIat: number;
+    };
+    refreshExpiresIn: number;
+  };
+  user: {
+    email: string;
+    emailVerified: boolean;
+    isBanned: boolean;
+    isVerifyByAdmin: boolean;
+    name: string;
+    role: string;
+  };
+}
 
 const LoginFormBody = () => {
+  const [error, setError] = useState<string | null>(null);
+  const { setLoggedIn, setCurrentUser } = useSessionStore();
   const form = useForm<z.infer<typeof LoginFormSchema>>({
+    mode: "all",
     resolver: zodResolver(LoginFormSchema),
     defaultValues: {
       email: "",
@@ -17,13 +66,45 @@ const LoginFormBody = () => {
     },
   });
 
+  const mutation = useMutation<
+    LoginMutationResult,
+    Error,
+    z.infer<typeof LoginFormSchema>
+  >({
+    mutationFn: async (data) => {
+      return await graphqlClient.request<LoginMutationResult>(
+        LOGON_MUTATION,
+        data
+      );
+    },
+    onSuccess: (data) => {
+      const { email, exp } = data.tokenAuth.payload;
+      setLoggedIn(true);
+      setCurrentUser({ email, exp });
+      Cookies.set("token", data.tokenAuth.token, {
+        expires: new Date(exp * 1000),
+        path: "/",
+        secure: NODE_ENV === "production",
+        sameSite: "Strict",
+      });
+      toast.success("Successfully logged in!");
+      window.location.href = "/";
+    },
+    onError: (error) => {
+      setError(handleGraphQLError(error).message);
+      setLoggedIn(false);
+      setCurrentUser(null);
+    },
+  });
+
   function onSubmit(values: z.infer<typeof LoginFormSchema>) {
-    console.log(values);
+    setError(null);
+    mutation.mutate(values);
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <div>
           <CustomFormField
             name="email"
@@ -38,12 +119,18 @@ const LoginFormBody = () => {
           <CustomFormField
             name="password"
             control={form.control}
-            fieldType={FormFieldType.INPUT}
+            fieldType={FormFieldType.PASSWORD}
             label="Password"
             placeholder="••••••••"
           />
         </div>
-        <SubmitButton isLoading={false} loadingText="Signing in...">
+
+        {error && <ErrorTriangle message={error} />}
+
+        <SubmitButton
+          isLoading={mutation.isPending}
+          loadingText="Signing in..."
+        >
           Sign In
         </SubmitButton>
       </form>
