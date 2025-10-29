@@ -44,6 +44,10 @@ const RegisterFormBody = () => {
 
   const [error, setError] = useState<string | null>(null);
   const { setLoggedIn, setCurrentUser } = useSessionStore();
+  
+  // Determine if user is registering as company
+  const isCompany = role?.toLowerCase() === "company";
+  
   const form = useForm<z.infer<typeof RegisterFormSchema>>({
     mode: "all",
     resolver: zodResolver(RegisterFormSchema),
@@ -68,10 +72,11 @@ const RegisterFormBody = () => {
         data
       );
     },
-    onSuccess: (data) => {
-      setLoggedIn(true);
-      toast.success("Successfully registered! Please log in.");
-      // window.location.href = "/login";
+    onSuccess: (data, variables) => {
+      toast.success(data.registerUser.message || "Registration successful! Please verify your email.");
+      // Redirect to verification page with email and a placeholder token
+      // The user will receive the actual token via email
+      window.location.href = `/verify-email/pending?email=${encodeURIComponent(variables.email)}`;
     },
     onError: (error) => {
       setError(handleGraphQLError(error).message);
@@ -98,7 +103,7 @@ const RegisterFormBody = () => {
             form.setValue("role", roleValue);
           }}
         >
-          <TabsList>
+          <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="influencer">Influencer</TabsTrigger>
             <TabsTrigger value="company">Company</TabsTrigger>
           </TabsList>
@@ -108,22 +113,22 @@ const RegisterFormBody = () => {
           name="name"
           control={form.control}
           fieldType={FormFieldType.INPUT}
-          label="Full Name"
-          placeholder="John Doe"
+          label={isCompany ? "Company Name" : "Full Name"}
+          placeholder={isCompany ? "Acme Corporation" : "John Doe"}
         />
         <CustomFormField
           name="email"
           control={form.control}
           fieldType={FormFieldType.INPUT}
-          label="Email"
-          placeholder="company@example.com"
+          label={isCompany ? "Company Email" : "Email Address"}
+          placeholder={isCompany ? "contact@company.com" : "john@example.com"}
         />
         <CustomFormField
           name="phoneNumber"
           control={form.control}
           fieldType={FormFieldType.PHONE_INPUT}
-          label="Phone Number"
-          placeholder="+1 234 567 8900"
+          label={isCompany ? "Company Phone Number" : "Phone Number"}
+          placeholder={isCompany ? "+1 234 567 8900" : "+1 234 567 8900"}
         />
         <CustomFormField
           name="password"
@@ -144,9 +149,9 @@ const RegisterFormBody = () => {
 
         <SubmitButton
           isLoading={mutation.isPending}
-          loadingText="Signing in..."
+          loadingText={isCompany ? "Creating company account..." : "Creating account..."}
         >
-          Sign In
+          {isCompany ? "Create Company Account" : "Create Account"}
         </SubmitButton>
       </form>
     </Form>

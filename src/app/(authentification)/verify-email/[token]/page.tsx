@@ -8,15 +8,113 @@ import { Button } from "@/components/ui/button";
 import VerifyEmailForm from "./_components/VerifyEmailForm";
 import { toast } from "sonner";
 import { useQueryState } from "nuqs";
+import { graphqlClient, handleGraphQLError } from "@/lib/graphql-client";
+import { useMutation } from "@tanstack/react-query";
 
 const TIMER_SECONDS = 120;
+
+const RESEND_VERIFICATION_EMAIL_MUTATION = `
+mutation ResendVerificationEmail($email: String!) {
+  resendVerificationEmail(email: $email) {
+    success
+    message
+  }
+}
+`;
+
+const VERIFY_EMAIL_WITH_TOKEN_MUTATION = `
+mutation VerifyEmailWithToken($token: String!, $email: String!) {
+  verifyEmailWithToken(token: $token, email: $email) {
+    success
+    message
+  }
+}
+`;
+
+interface ResendMutationResult {
+  resendVerificationEmail: {
+    success: boolean;
+    message: string;
+  };
+}
+
+interface VerifyTokenMutationResult {
+  verifyEmailWithToken: {
+    success: boolean;
+    message: string;
+  };
+}
 
 const VerifyEmailPage = () => {
   const [email] = useQueryState("email");
 
   const token = useTokenVerifyEmail();
-  const [resendLoading, setResendLoading] = useState<boolean>(false);
   const [resendTimer, setResendTimer] = useState<number>(TIMER_SECONDS);
+  const [isVerifying, setIsVerifying] = useState<boolean>(false);
+
+  // Mutation for automatic verification via email link
+  const verifyTokenMutation = useMutation<
+    VerifyTokenMutationResult,
+    Error,
+    { token: string; email: string }
+  >({
+    mutationFn: async (data) => {
+      return await graphqlClient.request<VerifyTokenMutationResult>(
+        VERIFY_EMAIL_WITH_TOKEN_MUTATION,
+        data
+      );
+    },
+    onSuccess: (data) => {
+      if (data.verifyEmailWithToken.success) {
+        toast.success(data.verifyEmailWithToken.message || "Email verified successfully!");
+        // Redirect to login after 2 seconds
+        setTimeout(() => {
+          window.location.href = "/login";
+        }, 2000);
+      } else {
+        toast.error(data.verifyEmailWithToken.message || "Verification failed");
+        setIsVerifying(false);
+      }
+    },
+    onError: (error) => {
+      const errorInfo = handleGraphQLError(error);
+      toast.error(errorInfo.message || "Failed to verify email");
+      setIsVerifying(false);
+    },
+  });
+
+  const resendMutation = useMutation<
+    ResendMutationResult,
+    Error,
+    { email: string }
+  >({
+    mutationFn: async (data) => {
+      return await graphqlClient.request<ResendMutationResult>(
+        RESEND_VERIFICATION_EMAIL_MUTATION,
+        data
+      );
+    },
+    onSuccess: (data) => {
+      if (data.resendVerificationEmail.success) {
+        setResendTimer(TIMER_SECONDS);
+        toast.success(data.resendVerificationEmail.message || "OTP has been resent to your email");
+      } else {
+        toast.error(data.resendVerificationEmail.message || "Failed to resend OTP");
+      }
+    },
+    onError: (error) => {
+      const errorInfo = handleGraphQLError(error);
+      toast.error(errorInfo.message || "Failed to resend OTP. Please try again.");
+    },
+  });
+
+  // Automatic verification when user arrives via email link
+  useEffect(() => {
+    if (token && token !== "pending" && email && !isVerifying) {
+      setIsVerifying(true);
+      verifyTokenMutation.mutate({ token, email });
+    }
+  }, [token, email]);
 
   useEffect(() => {
     if (resendTimer > 0) {
@@ -32,12 +130,11 @@ const VerifyEmailPage = () => {
   };
 
   const handleResendOtp = () => {
-    setResendLoading(true);
-    setTimeout(() => {
-      setResendLoading(false);
-      setResendTimer(TIMER_SECONDS);
-      toast.success("OTP has been resent to your email");
-    }, 2000);
+    if (!email) {
+      toast.error("Email address is missing");
+      return;
+    }
+    resendMutation.mutate({ email });
   };
 
   return (
@@ -60,31 +157,46 @@ const VerifyEmailPage = () => {
             </div>
           </div>
 
-          <VerifyEmailForm
-            formatTime={formatTime}
-            resendTimer={resendTimer}
-            token={token}
-            email={email!}
-          />
+          {/* Show loading message during automatic verification */}
+          {verifyTokenMutation.isPending ? (
+            <div className="text-center py-8">
+              <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-green-500 mb-4"></div>
+              <p className="text-white text-lg">Verifying your email...</p>
+              <p className="text-slate-400 text-sm mt-2">Please wait a moment</p>
+            </div>
+          ) : token === "pending" ? (
+            <>
+              <VerifyEmailForm
+                formatTime={formatTime}
+                resendTimer={resendTimer}
+                token={token}
+                email={email!}
+              />
 
-          <Separator className="mt-6 mb-4 border-t border-slate-700 text-center" />
+              <Separator className="mt-6 mb-4 border-t border-slate-700 text-center" />
 
-          <div className="flex items-center justify-center gap-2">
-            <p className="text-slate-400 text-sm">Didn't receive the code?</p>
-            <Button
-              type="button"
-              onClick={handleResendOtp}
-              disabled={resendLoading || resendTimer > 0}
-              variant="ghost"
-              className="border-slate-600 text-slate-300 hover:text-white hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {resendLoading
-                ? "Sending..."
-                : resendTimer > 0
-                ? `Resend in ${formatTime(resendTimer)}`
-                : "Resend OTP"}
-            </Button>
-          </div>
+              <div className="flex items-center justify-center gap-2">
+                <p className="text-slate-400 text-sm">Didn't receive the code?</p>
+                <Button
+                  type="button"
+                  onClick={handleResendOtp}
+                  disabled={resendMutation.isPending || resendTimer > 0}
+                  variant="ghost"
+                  className="border-slate-600 text-slate-300 hover:text-white hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {resendMutation.isPending
+                    ? "Sending..."
+                    : resendTimer > 0
+                    ? `Resend in ${formatTime(resendTimer)}`
+                    : "Resend OTP"}
+                </Button>
+              </div>
+            </>
+          ) : (
+            <div className="text-center py-8">
+              <p className="text-slate-400">Processing verification...</p>
+            </div>
+          )}
         </div>
       </Card>
     </div>
