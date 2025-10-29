@@ -28,10 +28,10 @@ const NotFoundPage = () => {
               Go Home
             </Button>
           </Link>
-          <Link href="/auth">
+          <Link href="/login">
             <Button
               variant="outline"
-              className="w-full sm:w-auto border-green-500/30 text-green-400 hover:bg-green-500/10 bg-transparent"
+              className="w-full sm:w-auto border-green-500/30 text-green-400 hover:bg-green-500/10 bg-transparent hover:text-green-500"
             >
               Back to Auth
             </Button>
