@@ -3,9 +3,8 @@ import Link from "next/link";
 
 const NotFoundPage = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 flex items-center justify-center px-4">
+    <div className="min-h-screen pageBackgroundColor flex items-center justify-center px-4">
       <div className="text-center max-w-md">
-        {/* 404 Text */}
         <div className="mb-8">
           <h1 className="text-9xl font-bold text-green-500 mb-4">404</h1>
           <h2 className="text-3xl font-bold text-white mb-2">Page Not Found</h2>
@@ -13,15 +12,12 @@ const NotFoundPage = () => {
             Sorry, the page you're looking for doesn't exist or has been moved.
           </p>
         </div>
-
-        {/* Illustration */}
         <div className="mb-12 flex justify-center">
-          <div className="w-48 h-48 bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-full flex items-center justify-center border border-green-500/20">
+          <div className="w-48 h-48 bg-linear-to-br from-green-500/10 to-emerald-500/10 rounded-full flex items-center justify-center border border-green-500/20">
             <div className="text-6xl">🔍</div>
           </div>
         </div>
 
-        {/* Action Buttons */}
         <div className="flex flex-col gap-3 sm:flex-row sm:justify-center">
           <Link href="/">
             <Button className="w-full sm:w-auto bg-green-600 hover:bg-green-700 text-white">
@@ -38,7 +34,6 @@ const NotFoundPage = () => {
           </Link>
         </div>
 
-        {/* Footer Text */}
         <p className="text-slate-500 text-sm mt-8">
           If you think this is a mistake, please contact support.
         </p>

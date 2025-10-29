@@ -71,7 +71,7 @@ const RegisterFormBody = () => {
     onSuccess: (data) => {
       setLoggedIn(true);
       toast.success("Successfully registered! Please log in.");
-      window.location.href = "/login";
+      // window.location.href = "/login";
     },
     onError: (error) => {
       setError(handleGraphQLError(error).message);
@@ -82,6 +82,7 @@ const RegisterFormBody = () => {
 
   function onSubmit(values: z.infer<typeof RegisterFormSchema>) {
     setError(null);
+    console.log("Submitting registration form with values:", values);
     mutation.mutate(values);
   }
 

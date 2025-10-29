@@ -11,7 +11,7 @@ export const RegisterFormSchema = z
       .min(6, { message: "Password must be at least 6 characters" }),
     phoneNumber: z.string().min(8, { message: "Phone number is required" }),
     name: z.string().min(1, { message: "Name is required" }),
-    role: z.enum(RoleEnum),
+    role: z.nativeEnum(RoleEnum),
     confirmPassword: z.string().min(6, { message: "Confirm your password" }),
   })
   .refine((data) => data.password === data.confirmPassword, {
