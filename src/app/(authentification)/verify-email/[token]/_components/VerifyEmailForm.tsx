@@ -19,28 +19,72 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import { VerifyEmailSchema } from "./schema";
+import { graphqlClient, handleGraphQLError } from "@/lib/graphql-client";
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
+import ErrorTriangle from "@/components/shared/ErrorTriangle";
 
 interface Props {
+  email: string;
   token: string;
   resendTimer: number;
   formatTime: (seconds: number) => string;
 }
 
-const VerifyEmailForm = ({ formatTime, resendTimer }: Props) => {
+const VERIFY_EMAIL_MUTATION = `
+mutation VerifyEmailWithCode($code: String!, $email: String!) {
+  verifyEmailWithCode(code: $code, email: $email) {
+    success
+    message
+  }
+}
+`;
+
+interface VerifyMutationResult {
+  verifyEmailWithCode: {
+    success: boolean;
+    message: string;
+  };
+}
+
+const VerifyEmailForm = ({ formatTime, resendTimer, email }: Props) => {
+  const [error, setError] = useState<string | null>(null);
+
   const form = useForm<z.infer<typeof VerifyEmailSchema>>({
     resolver: zodResolver(VerifyEmailSchema),
+    mode: "onChange",
     defaultValues: {
-      pin: "",
+      code: "",
+      email: email,
+    },
+  });
+
+  const mutation = useMutation<
+    VerifyMutationResult,
+    Error,
+    z.infer<typeof VerifyEmailSchema>
+  >({
+    mutationFn: async (data) => {
+      return await graphqlClient.request<VerifyMutationResult>(
+        VERIFY_EMAIL_MUTATION,
+        data
+      );
+    },
+    onSuccess: () => {
+      toast.success("Email verified successfully! You can now log in.");
+      window.location.href = "/login";
+    },
+    onError: (error) => {
+      setError(handleGraphQLError(error).message);
     },
   });
 
   function onSubmit(data: z.infer<typeof VerifyEmailSchema>) {
-    toast("You submitted the following values", {
-      description: (
-        <pre className="mt-2 w-[320px] rounded-md bg-neutral-950 p-4">
-          <code className="text-white">{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
+    console.log("Form submitted with data:", data);
+    setError(null);
+    mutation.mutate({
+      code: data.code,
+      email: email,
     });
   }
   return (
@@ -48,7 +92,7 @@ const VerifyEmailForm = ({ formatTime, resendTimer }: Props) => {
       <form onSubmit={form.handleSubmit(onSubmit)} className="w-full space-y-6">
         <FormField
           control={form.control}
-          name="pin"
+          name="code"
           render={({ field }) => (
             <FormItem className="flex flex-col items-center">
               <FormLabel className="block text-sm font-medium text-white mb-2">
@@ -87,7 +131,8 @@ const VerifyEmailForm = ({ formatTime, resendTimer }: Props) => {
             </FormItem>
           )}
         />
-        <SubmitButton isLoading={false}>Submit</SubmitButton>
+        {error && <ErrorTriangle message={error} />}
+        <SubmitButton isLoading={mutation.isPending}>Submit</SubmitButton>
       </form>
     </Form>
   );

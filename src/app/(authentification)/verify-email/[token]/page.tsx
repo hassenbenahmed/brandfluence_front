@@ -7,10 +7,13 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import VerifyEmailForm from "./_components/VerifyEmailForm";
 import { toast } from "sonner";
+import { useQueryState } from "nuqs";
 
 const TIMER_SECONDS = 120;
 
 const VerifyEmailPage = () => {
+  const [email] = useQueryState("email");
+
   const token = useTokenVerifyEmail();
   const [resendLoading, setResendLoading] = useState<boolean>(false);
   const [resendTimer, setResendTimer] = useState<number>(TIMER_SECONDS);
@@ -52,7 +55,7 @@ const VerifyEmailPage = () => {
               </h1>
               <p className="text-slate-400">
                 We've sent a 6-digit code to{" "}
-                <span className="text-green-400 font-medium">hhhh</span>
+                <span className="text-green-400 font-medium">{email}</span>
               </p>
             </div>
           </div>
@@ -61,6 +64,7 @@ const VerifyEmailPage = () => {
             formatTime={formatTime}
             resendTimer={resendTimer}
             token={token}
+            email={email!}
           />
 
           <Separator className="mt-6 mb-4 border-t border-slate-700 text-center" />
