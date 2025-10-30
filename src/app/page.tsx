@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import {
@@ -7,55 +9,17 @@ import {
   Zap,
   Award,
   BarChart3,
-  ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import HomeNavbar from "./_components/HomeNavbar";
+import HomeHero from "./_components/HomeHero";
 
 export default function Home() {
   return (
     <main className="min-h-screen pageBackgroundColor">
-      {/* Navigation */}
       <HomeNavbar />
       {/* Hero Section */}
-      <section className="py-24 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-2 mb-8">
-            <Sparkles className="text-green-400" size={16} />
-            <span className="text-green-400 text-sm font-medium">
-              Welcome to Creator Hub
-            </span>
-          </div>
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 text-balance">
-            Connect Influencers with{" "}
-            <span className="text-green-400">Brands</span>
-          </h1>
-          <p className="text-xl text-slate-300 mb-8 max-w-2xl mx-auto text-balance">
-            The ultimate platform for influencers to showcase their talent and
-            for brands to find the perfect partnerships. Grow your influence,
-            monetize your content, and scale your business.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/auth">
-              <Button
-                size="lg"
-                className="bg-green-600 hover:bg-green-700 text-white gap-2"
-              >
-                Start as Influencer <ArrowRight size={18} />
-              </Button>
-            </Link>
-            <Link href="/auth">
-              <Button
-                size="lg"
-                className="border-green-600 text-green-400 hover:bg-slate-700 bg-transparent border"
-              >
-                Start as Brand
-              </Button>
-            </Link>
-          </div>
-        </div>
-      </section>
 
+      <HomeHero />
       {/* Services Section */}
       <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto">
@@ -64,7 +28,7 @@ export default function Home() {
           </h2>
           <div className="grid md:grid-cols-2 gap-8">
             {/* For Influencers */}
-            <div className="bg-gradient-to-br from-green-900/20 to-green-800/10 rounded-lg p-8 border border-green-500/30 hover:border-green-500/60 transition-colors">
+            <div className="bg-linear-to-br from-green-900/20 to-green-800/10 rounded-lg p-8 border border-green-500/30 hover:border-green-500/60 transition-colors">
               <div className="w-12 h-12 bg-green-600 rounded-lg flex items-center justify-center mb-4">
                 <Users className="text-white" size={24} />
               </div>
@@ -74,7 +38,7 @@ export default function Home() {
               <ul className="space-y-3 mb-6">
                 <li className="flex items-start gap-3">
                   <CheckCircle2
-                    className="text-green-400 flex-shrink-0 mt-1"
+                    className="text-green-400 shrink-0 mt-1"
                     size={20}
                   />
                   <span className="text-slate-300">
