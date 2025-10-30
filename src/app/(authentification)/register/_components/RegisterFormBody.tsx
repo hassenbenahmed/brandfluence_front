@@ -44,10 +44,10 @@ const RegisterFormBody = () => {
 
   const [error, setError] = useState<string | null>(null);
   const { setLoggedIn, setCurrentUser } = useSessionStore();
-  
+
   // Determine if user is registering as company
   const isCompany = role?.toLowerCase() === "company";
-  
+
   const form = useForm<z.infer<typeof RegisterFormSchema>>({
     mode: "all",
     resolver: zodResolver(RegisterFormSchema),
@@ -73,10 +73,13 @@ const RegisterFormBody = () => {
       );
     },
     onSuccess: (data, variables) => {
-      toast.success(data.registerUser.message || "Registration successful! Please verify your email.");
-      // Redirect to verification page with email and a placeholder token
-      // The user will receive the actual token via email
-      window.location.href = `/verify-email/pending?email=${encodeURIComponent(variables.email)}`;
+      toast.success(
+        data.registerUser.message ||
+          "Registration successful! Please verify your email."
+      );
+      window.location.href = `/verify-email/pending?email=${encodeURIComponent(
+        variables.email
+      )}`;
     },
     onError: (error) => {
       setError(handleGraphQLError(error).message);
@@ -149,7 +152,9 @@ const RegisterFormBody = () => {
 
         <SubmitButton
           isLoading={mutation.isPending}
-          loadingText={isCompany ? "Creating company account..." : "Creating account..."}
+          loadingText={
+            isCompany ? "Creating company account..." : "Creating account..."
+          }
         >
           {isCompany ? "Create Company Account" : "Create Account"}
         </SubmitButton>
