@@ -5,35 +5,15 @@ import { ProfileFormData } from "../types";
 import { Step3LanguagesSchema, Step3LanguagesType } from "../schema";
 import { Form } from "@/components/ui/form";
 import SubmitButton from "@/components/shared/SubmitButton";
+import { CONTENT_TYPES, LANGUAGES } from "../constants";
+import CompleteProfileButtonSelector from "../CompleteProfileButtonSelector";
+import ErrorTriangle from "@/components/shared/ErrorTriangle";
 
 interface Step3Props {
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
 }
-
-const LANGUAGES = [
-  "English",
-  "French",
-  "Spanish",
-  "German",
-  "Italian",
-  "Portuguese",
-  "Arabic",
-  "Chinese",
-  "Japanese",
-  "Korean",
-];
-const CONTENT_TYPES = [
-  "Photo",
-  "Video",
-  "Reels",
-  "Stories",
-  "Live",
-  "Carousel",
-  "Blog",
-  "Podcast",
-];
 
 export default function Step3Languages({
   formData,
@@ -81,24 +61,18 @@ export default function Step3Languages({
           </label>
           <div className="grid grid-cols-2 gap-3">
             {LANGUAGES.map((lang) => (
-              <button
+              <CompleteProfileButtonSelector
                 key={lang}
-                type="button"
+                type={lang}
                 onClick={() => toggleLanguage(lang)}
-                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  form.watch("langues").includes(lang)
-                    ? "bg-emerald-600 text-white"
-                    : "bg-slate-700 text-slate-300 hover:bg-slate-600"
-                }`}
-              >
-                {lang}
-              </button>
+                isSelected={form.watch("langues").includes(lang)}
+              />
             ))}
           </div>
           {form.formState.errors.langues && (
-            <p className="text-red-400 text-sm mt-2">
-              {form.formState.errors.langues.message}
-            </p>
+            <ErrorTriangle
+              message={form.formState.errors.langues.message || ""}
+            />
           )}
         </div>
 
@@ -108,24 +82,18 @@ export default function Step3Languages({
           </label>
           <div className="grid grid-cols-2 gap-3">
             {CONTENT_TYPES.map((type) => (
-              <button
+              <CompleteProfileButtonSelector
                 key={type}
-                type="button"
+                type={type}
                 onClick={() => toggleContentType(type)}
-                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  form.watch("typeContenu").includes(type)
-                    ? "bg-emerald-600 text-white"
-                    : "bg-slate-700 text-slate-300 hover:bg-slate-600"
-                }`}
-              >
-                {type}
-              </button>
+                isSelected={form.watch("typeContenu").includes(type)}
+              />
             ))}
           </div>
           {form.formState.errors.typeContenu && (
-            <p className="text-red-400 text-sm mt-2">
-              {form.formState.errors.typeContenu.message}
-            </p>
+            <ErrorTriangle
+              message={form.formState.errors.typeContenu.message || ""}
+            />
           )}
         </div>
 

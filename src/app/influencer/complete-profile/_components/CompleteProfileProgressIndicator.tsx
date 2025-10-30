@@ -1,3 +1,4 @@
+import { cn } from "@/lib/utils";
 import { STEPS } from "./constants";
 
 interface Props {
@@ -11,19 +12,21 @@ const CompleteProfileProgressIndicator = ({ step }: Props) => {
         {STEPS.map((stepItem, idx) => (
           <div key={stepItem.number} className="flex items-center flex-1">
             <div
-              className={`size-10 rounded-full flex items-center justify-center font-semibold transition-colors ${
+              className={cn(
+                "size-10 rounded-full flex items-center justify-center font-semibold transition-colors",
                 step >= stepItem.number
                   ? "bg-emerald-600 text-white"
                   : "bg-slate-700 text-slate-400"
-              }`}
+              )}
             >
               {stepItem.number}
             </div>
             {idx < STEPS.length - 1 && (
               <div
-                className={`flex-1 h-1 mx-2 transition-colors ${
+                className={cn(
+                  "flex-1 h-1 mx-2 transition-colors",
                   step > stepItem.number ? "bg-emerald-600" : "bg-slate-700"
-                }`}
+                )}
               />
             )}
           </div>

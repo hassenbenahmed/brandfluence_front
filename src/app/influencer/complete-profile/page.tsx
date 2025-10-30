@@ -153,21 +153,16 @@ export default function CompleteProfilePage() {
   return (
     <div className="min-h-screen bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
       <div className="max-w-2xl mx-auto">
-        {/* Progress Indicator */}
-
         <CompleteProfileProgressIndicator step={step} />
-        {/* Step Content */}
         <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">
           {renderStep()}
         </div>
-
-        {/* Back Button */}
         {step > 1 && (
           <div className="flex justify-start">
             <Button
               onClick={handlePrevious}
               variant="outline"
-              className="border-slate-600 text-slate-300 hover:text-white bg-transparent"
+              className="border-slate-600 text-slate-300 hover:bg-white/10 hover:text-white bg-transparent"
             >
               <ChevronLeft className="w-4 h-4 mr-2" />
               Back

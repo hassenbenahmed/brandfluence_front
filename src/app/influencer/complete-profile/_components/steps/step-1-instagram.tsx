@@ -12,6 +12,8 @@ import CustomFormField, {
 import SubmitButton from "@/components/shared/SubmitButton";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { ProfileFormData } from "../types";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import apiClient from "@/lib/api_client";
 
 interface Step1Props {
   formData: ProfileFormData;
@@ -53,32 +55,49 @@ export default function Step1Instagram({
 
     const username = form.getValues("instagramUsername");
     onUpdate({ instagramUsername: username });
-    onNext();
-    // setLoading(true);
-    // setError("");
-    // try {
-    //   const response = await fetch("/api/instagram/fetch", {
-    //     method: "POST",
-    //     headers: { "Content-Type": "application/json" },
-    //     body: JSON.stringify({ username }),
-    //   });
+    setLoading(true);
+    setError("");
+    try {
+      const response = await apiClient.get(
+        `/info?username_or_id_or_url=${username}`
+      );
 
-    //   const data = await response.json();
+      // Check if data exists in response
+      if (response.data && response.data.data) {
+        const data = response.data.data;
 
-    //   if (data.success) {
-    //     onUpdate({
-    //       instagramUsername: username,
-    //       instagramData: data.data,
-    //     });
-    //     setTimeout(onNext, 1000);
-    //   } else {
-    //     setError(data.message || "Failed to fetch Instagram data");
-    //   }
-    // } catch (err) {
-    //   setError("Failed to fetch Instagram data. Please try again.");
-    // } finally {
-    //   setLoading(false);
-    // }
+        // Auto-fill form data from Instagram API
+        onUpdate({
+          instagramUsername: data.username,
+          pseudo: data.full_name || "",
+          instagramData: data,
+          // Step 2 - Personal Info
+          biography: data.biography || "",
+          siteWeb: data.external_url || "",
+          // Step 4 - Social Networks (Instagram)
+          reseauxSociaux: [
+            {
+              plateforme: "INSTAGRAM",
+              urlProfil: `https://instagram.com/${data.username}`,
+              nombreAbonnes: String(data.follower_count || 0),
+              tauxEngagement: "0", // Will need to be calculated or entered manually
+              moyenneVues: "",
+              moyenneLikes: "",
+              moyenneCommentaires: "",
+              frequencePublication: "HEBDOMADAIRE", // Default value
+            },
+          ],
+        });
+        setTimeout(onNext, 1000);
+      } else {
+        setError("Failed to fetch Instagram data");
+      }
+    } catch (err) {
+      console.error("Instagram fetch error:", err);
+      setError("Failed to fetch Instagram data. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (formData.instagramData) {
@@ -86,33 +105,47 @@ export default function Step1Instagram({
       <div className="space-y-6">
         <div className="bg-slate-700 rounded-lg p-6">
           <div className="flex items-center gap-4 mb-4">
-            <img
-              src={
-                formData.instagramData.profile_picture_url || "/placeholder.svg"
-              }
-              alt={formData.instagramData.username}
-              className="w-16 h-16 rounded-full object-cover border-2 border-emerald-500"
-            />
-            <div>
+            <Avatar className="w-16 h-16">
+              <AvatarFallback className="bg-emerald-600 text-white text-xl font-semibold">
+                {formData.instagramData.username?.substring(0, 2).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1">
               <h3 className="text-xl font-semibold text-white">
                 @{formData.instagramData.username}
               </h3>
-              <p className="text-slate-300 text-sm">
-                {formData.instagramData.biography}
-              </p>
+              {formData.instagramData.full_name && (
+                <p className="text-slate-400 text-sm">
+                  {formData.instagramData.full_name}
+                </p>
+              )}
             </div>
           </div>
+
+          {formData.instagramData.biography && (
+            <p className="text-slate-300 text-sm mb-4 whitespace-pre-line">
+              {formData.instagramData.biography}
+            </p>
+          )}
 
           <div className="grid grid-cols-3 gap-4 mb-6">
             <div className="bg-slate-600 rounded p-3 text-center">
               <p className="text-2xl font-bold text-emerald-400">
-                {(formData.instagramData.followers_count / 1000).toFixed(0)}K
+                {formData.instagramData.follower_count >= 1000
+                  ? `${(formData.instagramData.follower_count / 1000).toFixed(
+                      1
+                    )}K`
+                  : formData.instagramData.follower_count}
               </p>
               <p className="text-xs text-slate-400">Followers</p>
             </div>
             <div className="bg-slate-600 rounded p-3 text-center">
               <p className="text-2xl font-bold text-emerald-400">
-                {(formData.instagramData.following_count / 1000).toFixed(0)}K
+                {formData.instagramData.following_count >= 1000
+                  ? `${(formData.instagramData.following_count / 1000).toFixed(
+                      1
+                    )}K`
+                  : formData.instagramData.following_count}
               </p>
               <p className="text-xs text-slate-400">Following</p>
             </div>
@@ -124,24 +157,33 @@ export default function Step1Instagram({
             </div>
           </div>
 
-          {formData.instagramData.posts &&
-            formData.instagramData.posts.length > 0 && (
-              <div>
-                <h4 className="text-sm font-semibold text-white mb-3">
-                  Recent Posts
-                </h4>
-                <div className="grid grid-cols-3 gap-2">
-                  {formData.instagramData.posts.slice(0, 6).map((post: any) => (
-                    <img
-                      key={post.id}
-                      src={post.media_url || "/placeholder.svg"}
-                      alt="post"
-                      className="w-full h-24 object-cover rounded"
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
+          {formData.instagramData.public_email && (
+            <p className="text-slate-300 text-sm mb-2">
+              <span className="text-slate-400">Email:</span>{" "}
+              {formData.instagramData.public_email}
+            </p>
+          )}
+
+          {formData.instagramData.biography_email && (
+            <p className="text-slate-300 text-sm mb-2">
+              <span className="text-slate-400">Contact:</span>{" "}
+              {formData.instagramData.biography_email}
+            </p>
+          )}
+
+          {formData.instagramData.external_url && (
+            <p className="text-slate-300 text-sm">
+              <span className="text-slate-400">Website:</span>{" "}
+              <a
+                href={formData.instagramData.external_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-emerald-400 hover:text-emerald-300"
+              >
+                {formData.instagramData.external_url}
+              </a>
+            </p>
+          )}
         </div>
 
         <Form {...form}>
