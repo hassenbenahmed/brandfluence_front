@@ -9,17 +9,13 @@ import { CONTENT_TYPES, LANGUAGES } from "../constants";
 import CompleteProfileButtonSelector from "../CompleteProfileButtonSelector";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 
-interface Step3Props {
+interface Props {
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
 }
 
-export default function Step3Languages({
-  formData,
-  onUpdate,
-  onNext,
-}: Step3Props) {
+export default function StepLanguages({ formData, onUpdate, onNext }: Props) {
   const form = useForm<Step3LanguagesType>({
     resolver: zodResolver(Step3LanguagesSchema),
     defaultValues: {

@@ -1,7 +1,7 @@
 "use client";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, X } from "lucide-react";
+import { X } from "lucide-react";
 import { ProfileFormData } from "../types";
 import { Step6CollaborationSchema, Step6CollaborationType } from "../schema";
 import { Form } from "@/components/ui/form";
@@ -11,19 +11,19 @@ import CustomFormField, {
 import SubmitButton from "@/components/shared/SubmitButton";
 import { TypeCollaborationEnum } from "@/app/enums";
 import { SelectItem } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
+import SecondButton from "@/components/shared/SecondButton";
 
-interface Step6Props {
+interface Props {
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
 }
 
-export default function Step6Collaboration({
+export default function StepCollaboration({
   formData,
   onUpdate,
   onNext,
-}: Step6Props) {
+}: Props) {
   const form = useForm<Step6CollaborationType>({
     resolver: zodResolver(Step6CollaborationSchema),
     defaultValues: {
@@ -132,8 +132,8 @@ export default function Step6Collaboration({
           ))}
         </div>
 
-        <Button
-          type="button"
+        <SecondButton
+          label=" Add Another Offer"
           onClick={() =>
             append({
               typeCollaboration: TypeCollaborationEnum.POST as any,
@@ -142,12 +142,7 @@ export default function Step6Collaboration({
               conditions: "",
             })
           }
-          variant="outline"
-          className="w-full border-slate-600 text-slate-300 hover:text-white"
-        >
-          <Plus className="w-4 h-4 mr-2" />
-          Add Another Offer
-        </Button>
+        />
 
         <SubmitButton isLoading={form.formState.isSubmitting}>
           Continue

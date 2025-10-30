@@ -6,17 +6,12 @@ import { ProfileFormData } from "../types";
 import SubmitButton from "@/components/shared/SubmitButton";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 
-interface Step8Props {
+interface Props {
   formData: ProfileFormData;
-  userId: string;
   onComplete: () => void;
 }
 
-export default function Step8Review({
-  formData,
-  userId,
-  onComplete,
-}: Step8Props) {
+export default function StepReview({ formData, onComplete }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -32,7 +27,6 @@ export default function Step8Review({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          userId,
           ...formData,
         }),
       });

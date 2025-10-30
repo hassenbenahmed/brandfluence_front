@@ -3,20 +3,15 @@
 import { ProfileFormData } from "../types";
 import SubmitButton from "@/components/shared/SubmitButton";
 
-interface Step7Props {
+interface Props {
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
 }
 
-export default function Step7Portfolio({
-  formData,
-  onUpdate,
-  onNext,
-}: Step7Props) {
+export default function StepPortfolio({ onNext }: Props) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Portfolio and collaborations are optional, so we can skip
     onNext();
   };
 

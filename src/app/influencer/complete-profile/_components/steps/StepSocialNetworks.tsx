@@ -11,20 +11,20 @@ import SubmitButton from "@/components/shared/SubmitButton";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { PlateformeEnum, FrequencePublicationEnum } from "@/app/enums";
 import { SelectItem } from "@/components/ui/select";
-import { Button } from "@/components/ui/button";
-import { Plus, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
+import SecondButton from "@/components/shared/SecondButton";
 
-interface Step4Props {
+interface Props {
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
 }
 
-export default function Step4SocialNetworks({
+export default function StepSocialNetworks({
   formData,
   onUpdate,
   onNext,
-}: Step4Props) {
+}: Props) {
   const form = useForm<Step4SocialNetworksType>({
     resolver: zodResolver(Step4SocialNetworksSchema),
     defaultValues: {
@@ -97,16 +97,7 @@ export default function Step4SocialNetworks({
           <p className="text-slate-300">
             Add your social media platforms and their statistics
           </p>
-          <Button
-            type="button"
-            onClick={addNetwork}
-            variant="outline"
-            size="sm"
-            className="bg-transparent border-emerald-600 text-emerald-400 hover:bg-emerald-600/10 hover:text-emerald-400"
-          >
-            <Plus className="w-4 h-4 mr-2" />
-            Add Network
-          </Button>
+          <SecondButton onClick={addNetwork} label="Add Network" />
         </div>
 
         {form.formState.errors.reseauxSociaux?.root && (

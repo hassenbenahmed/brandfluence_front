@@ -4,13 +4,6 @@ import { useRouter } from "next/navigation";
 import { useQueryState } from "nuqs";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
-import Step1Instagram from "./_components/steps/step-1-instagram";
-import Step2PersonalInfo from "./_components/steps/step-2-personal-info";
-import Step3Languages from "./_components/steps/step-3-languages";
-import Step4SocialNetworks from "./_components/steps/step-4-social-networks";
-import Step6Collaboration from "./_components/steps/step-6-collaboration";
-import Step7Portfolio from "./_components/steps/step-7-portfolio";
-import Step8Review from "./_components/steps/step-8-review";
 import { ProfileFormData } from "./_components/types";
 import { STEPS, getStepBySlug } from "./_components/constants";
 import CompleteProfileProgressIndicator from "./_components/CompleteProfileProgressIndicator";
@@ -19,6 +12,13 @@ import { CATEGORIES_LIST_KEY } from "@/constant";
 import { Category } from "@/app/types";
 import { graphqlClient } from "@/lib/graphql-client";
 import StepCategories from "./_components/steps/StepCategories";
+import StepInstagram from "./_components/steps/StepInstagram";
+import StepReview from "./_components/steps/StepReview";
+import StepPortfolio from "./_components/steps/StepPortfolio";
+import StepCollaboration from "./_components/steps/StepCollaboration";
+import StepSocialNetworks from "./_components/steps/StepSocialNetworks";
+import StepLanguages from "./_components/steps/StepLanguages";
+import StepPersonalInfo from "./_components/steps/StepPersonalInfo";
 
 const CATEGORIES_QUERY = `
 query allCategories($isActive: Boolean) {
@@ -39,7 +39,6 @@ export default function CompleteProfilePage() {
   const [stepSlug, setStepSlug] = useQueryState("step", {
     defaultValue: "fetching-instagram",
   });
-  const [userId] = useQueryState("userId");
 
   const { data, isFetching } = useQuery<QueryResponse>({
     queryKey: [CATEGORIES_LIST_KEY],
@@ -104,16 +103,15 @@ export default function CompleteProfilePage() {
     switch (step) {
       case 1:
         return (
-          <Step1Instagram
+          <StepInstagram
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
-            userId={userId || ""}
           />
         );
       case 2:
         return (
-          <Step2PersonalInfo
+          <StepPersonalInfo
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
@@ -121,7 +119,7 @@ export default function CompleteProfilePage() {
         );
       case 3:
         return (
-          <Step3Languages
+          <StepLanguages
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
@@ -129,7 +127,7 @@ export default function CompleteProfilePage() {
         );
       case 4:
         return (
-          <Step4SocialNetworks
+          <StepSocialNetworks
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
@@ -147,7 +145,7 @@ export default function CompleteProfilePage() {
         );
       case 6:
         return (
-          <Step6Collaboration
+          <StepCollaboration
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
@@ -155,7 +153,7 @@ export default function CompleteProfilePage() {
         );
       case 7:
         return (
-          <Step7Portfolio
+          <StepPortfolio
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
@@ -163,9 +161,8 @@ export default function CompleteProfilePage() {
         );
       case 8:
         return (
-          <Step8Review
+          <StepReview
             formData={formData}
-            userId={userId || ""}
             onComplete={() => router.push("/influencer/dashboard")}
           />
         );

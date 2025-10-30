@@ -11,17 +11,17 @@ import SubmitButton from "@/components/shared/SubmitButton";
 import { DisponibiliteEnum } from "@/app/enums";
 import { SelectItem } from "@/components/ui/select";
 
-interface Step2Props {
+interface Props {
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
 }
 
-export default function Step2PersonalInfo({
+export default function StepPersonalInfo({
   formData,
   onUpdate,
   onNext,
-}: Step2Props) {
+}: Props) {
   const form = useForm<Step2PersonalInfoType>({
     resolver: zodResolver(Step2PersonalInfoSchema),
     defaultValues: {

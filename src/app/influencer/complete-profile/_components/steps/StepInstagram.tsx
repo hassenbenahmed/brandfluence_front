@@ -15,19 +15,13 @@ import { ProfileFormData } from "../types";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import apiClient from "@/lib/api_client";
 
-interface Step1Props {
+interface Props {
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
-  userId: string;
 }
 
-export default function Step1Instagram({
-  formData,
-  onUpdate,
-  onNext,
-  userId,
-}: Step1Props) {
+export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 

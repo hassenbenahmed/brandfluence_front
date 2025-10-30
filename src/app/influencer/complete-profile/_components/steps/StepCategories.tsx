@@ -6,11 +6,14 @@ import { Step5NichesSchema, Step5NichesType } from "../schema";
 import { Form } from "@/components/ui/form";
 import SubmitButton from "@/components/shared/SubmitButton";
 import { useState } from "react";
-import { X, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Category } from "@/app/types";
+import CompleteProfileButtonSelector from "../CompleteProfileButtonSelector";
+import ErrorTriangle from "@/components/shared/ErrorTriangle";
+import CompleteProfileTagSelector from "../CompleteProfileTagSelector";
 
-interface Step5Props {
+interface Props {
   isFetchingCategories?: boolean;
   categories?: Category[];
   formData: ProfileFormData;
@@ -24,7 +27,7 @@ export default function StepCategories({
   onNext,
   categories,
   isFetchingCategories,
-}: Step5Props) {
+}: Props) {
   const [tagInput, setTagInput] = useState("");
 
   const form = useForm<Step5NichesType>({
@@ -91,36 +94,31 @@ export default function StepCategories({
           <label className="text-white font-medium mb-3 block">
             Categories *
           </label>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {categories?.map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => toggleCategory(category.id)}
-                className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  form.watch("selectedCategories").includes(category.id)
-                    ? "bg-emerald-600 text-white"
-                    : "bg-slate-700 text-slate-300 hover:bg-slate-600"
-                }`}
-              >
-                {category.name}
-              </button>
-            ))}
-          </div>
+
+          {isFetchingCategories ? (
+            <div className="text-sm text-slate-400">Loading categories...</div>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+              {categories?.map((category) => (
+                <CompleteProfileButtonSelector
+                  key={category.id}
+                  type={category.name}
+                  onClick={() => toggleCategory(category.id)}
+                  isSelected={form
+                    .watch("selectedCategories")
+                    .includes(category.id)}
+                />
+              ))}
+            </div>
+          )}
           {form.formState.errors.selectedCategories && (
-            <p className="text-red-400 text-sm mt-2">
-              {form.formState.errors.selectedCategories.message}
-            </p>
+            <div className="mt-5">
+              <ErrorTriangle
+                message={form.formState.errors.selectedCategories.message || ""}
+              />
+            </div>
           )}
         </div>
-
-        <p className="text-sm text-slate-400">
-          Selected:{" "}
-          {form.watch("selectedCategories").length > 0
-            ? form.watch("selectedCategories").join(", ")
-            : "None"}{" "}
-          ({form.watch("selectedCategories").length}/5)
-        </p>
 
         <div>
           <label className="text-white font-medium mb-2 block">
@@ -138,7 +136,7 @@ export default function StepCategories({
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder="Type an interest and press Enter..."
-              className="flex-1 bg-slate-700 border border-slate-600 text-white placeholder:text-slate-500 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+              className="flex-1 h-9 bg-slate-700 border border-slate-600 text-white placeholder:text-slate-500 rounded-md px-4 focus:outline-none focus:ring-2 focus:ring-emerald-600"
             />
             <Button
               type="button"
@@ -150,22 +148,13 @@ export default function StepCategories({
             </Button>
           </div>
 
-          {/* Tags Display */}
           <div className="flex flex-wrap gap-2">
             {(form.watch("centresInteret") || []).map((tag, index) => (
-              <span
-                key={index}
-                className="inline-flex items-center gap-2 bg-emerald-600/20 text-emerald-400 border border-emerald-600/30 px-3 py-1.5 rounded-full text-sm font-medium"
-              >
-                {tag}
-                <button
-                  type="button"
-                  onClick={() => removeTag(tag)}
-                  className="hover:text-emerald-300 transition-colors"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </span>
+              <CompleteProfileTagSelector
+                key={tag}
+                tag={tag}
+                onClick={() => removeTag(tag)}
+              />
             ))}
           </div>
 
@@ -176,9 +165,11 @@ export default function StepCategories({
           )}
 
           {form.formState.errors.centresInteret && (
-            <p className="text-red-400 text-sm mt-2">
-              {form.formState.errors.centresInteret.message}
-            </p>
+            <div className="mt-2">
+              <ErrorTriangle
+                message={form.formState.errors.centresInteret.message || ""}
+              />
+            </div>
           )}
         </div>
 
