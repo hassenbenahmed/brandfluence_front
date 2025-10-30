@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { APP_NAME } from "@/constant";
 import Link from "next/link";
 
 const HomeCTA = () => {
@@ -9,7 +10,7 @@ const HomeCTA = () => {
           Ready to Get Started?
         </h2>
         <p className="text-xl text-slate-300 mb-8">
-          Join thousands of influencers and brands already using APP_NAME
+          Join thousands of influencers and brands already using {APP_NAME}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link href="/register?role=influencer">

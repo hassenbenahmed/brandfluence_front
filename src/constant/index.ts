@@ -24,8 +24,7 @@ export const TESTIMONIALS = [
   {
     name: "Sarah Chen",
     role: "Fashion Influencer",
-    content:
-      "APP_NAME helped me connect with amazing brands and grow my collaborations. The platform is so easy to use!",
+    content: `${APP_NAME} helped me connect with amazing brands and grow my collaborations. The platform is so easy to use!`,
     avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
   },
   {
