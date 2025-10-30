@@ -5,13 +5,19 @@ import { Card } from "@/components/ui/card";
 import { ProfileFormData } from "../types";
 import SubmitButton from "@/components/shared/SubmitButton";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
+import { Category } from "@/app/types";
 
 interface Props {
+  categories?: Category[];
   formData: ProfileFormData;
   onComplete: () => void;
 }
 
-export default function StepReview({ formData, onComplete }: Props) {
+export default function StepReview({
+  categories,
+  formData,
+  onComplete,
+}: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
@@ -225,14 +231,19 @@ export default function StepReview({ formData, onComplete }: Props) {
           <Card className="bg-slate-700 border-slate-600 p-4">
             <h3 className="font-semibold text-white mb-3">Categories</h3>
             <div className="flex flex-wrap gap-2">
-              {formData.selectedCategories.map((category) => (
-                <span
-                  key={category}
-                  className="bg-emerald-500/20 text-emerald-400 text-xs px-2 py-1 rounded"
-                >
-                  {category}
-                </span>
-              ))}
+              {formData.selectedCategories.map((categoryId) => {
+                const category = categories?.find(
+                  (cat) => cat.id === categoryId
+                );
+                return (
+                  <span
+                    key={categoryId}
+                    className="bg-emerald-500/20 text-emerald-400 text-xs px-2 py-1 rounded"
+                  >
+                    {category ? category.name : categoryId}
+                  </span>
+                );
+              })}
             </div>
           </Card>
         )}

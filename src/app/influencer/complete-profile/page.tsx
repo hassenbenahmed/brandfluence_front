@@ -162,6 +162,7 @@ export default function CompleteProfilePage() {
       case 8:
         return (
           <StepReview
+            categories={data?.allCategories.edges.map((edge) => edge.node)}
             formData={formData}
             onComplete={() => router.push("/influencer/dashboard")}
           />

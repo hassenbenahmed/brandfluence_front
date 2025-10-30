@@ -7,7 +7,7 @@ interface Props {
 
 const CompleteProfileProgressIndicator = ({ step }: Props) => {
   return (
-    <div className="mb-8">
+    <div className="mb-8 mt-6">
       <div className="flex items-center justify-between mb-4">
         {STEPS.map((stepItem, idx) => (
           <div key={stepItem.number} className="flex items-center flex-1">
@@ -32,7 +32,7 @@ const CompleteProfileProgressIndicator = ({ step }: Props) => {
           </div>
         ))}
       </div>
-      <div className="text-center">
+      <div className="text-center pt-4">
         <h1 className="text-2xl font-bold text-white mb-1">
           {STEPS[step - 1].title}
         </h1>
