@@ -1,3 +1,75 @@
+"use client";
+import { motion, useMotionValue, useTransform, animate } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+
+interface CounterProps {
+  value: string;
+  duration?: number;
+}
+
+const Counter = ({ value, duration = 2 }: CounterProps) => {
+  const [isInView, setIsInView] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (latest) => {
+    // Extract number from string (e.g., "50K+" -> 50, "$100M+" -> 100)
+    const num = Math.round(latest);
+
+    // Format based on original value pattern
+    if (value.includes("K+")) {
+      return `${num}K+`;
+    } else if (value.includes("M+")) {
+      return `$${num}M+`;
+    } else if (value.includes("%")) {
+      return `${num}%`;
+    }
+    return num.toString();
+  });
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isInView) {
+          setIsInView(true);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (ref.current) {
+      observer.observe(ref.current);
+    }
+
+    return () => observer.disconnect();
+  }, [isInView]);
+
+  useEffect(() => {
+    if (isInView) {
+      // Extract the numeric value from the string
+      let targetValue = 0;
+      if (value.includes("K+")) {
+        targetValue = parseInt(value.replace("K+", ""));
+      } else if (value.includes("M+")) {
+        targetValue = parseInt(value.replace("$", "").replace("M+", ""));
+      } else if (value.includes("%")) {
+        targetValue = parseInt(value.replace("%", ""));
+      }
+
+      const controls = animate(count, targetValue, { duration });
+      return controls.stop;
+    }
+  }, [isInView, value, duration, count]);
+
+  return (
+    <motion.div
+      ref={ref}
+      className="text-4xl md:text-5xl font-bold text-green-400 mb-2"
+    >
+      {rounded}
+    </motion.div>
+  );
+};
+
 const HomeStatistics = () => {
   return (
     <section className="py-20 px-4 border-t border-slate-700">
@@ -13,9 +85,7 @@ const HomeStatistics = () => {
             { number: "95%", label: "Success Rate" },
           ].map((stat, idx) => (
             <div key={idx} className="text-center">
-              <div className="text-4xl md:text-5xl font-bold text-green-400 mb-2">
-                {stat.number}
-              </div>
+              <Counter value={stat.number} duration={2.5} />
               <p className="text-slate-300">{stat.label}</p>
             </div>
           ))}
