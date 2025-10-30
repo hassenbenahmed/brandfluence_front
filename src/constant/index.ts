@@ -73,3 +73,35 @@ export const CAROUSEL = [
     image: "/campaign-analytics-dashboard.png",
   },
 ];
+
+export const FOOTER_SECTIONS = [
+  {
+    title: APP_NAME,
+    description: "Connecting influencers with brands worldwide",
+    links: [],
+  },
+  {
+    title: "For Influencers",
+    links: [
+      { label: "Sign Up", href: "#" },
+      { label: "Features", href: "#" },
+      { label: "Pricing", href: "#" },
+    ],
+  },
+  {
+    title: "For Brands",
+    links: [
+      { label: "Sign Up", href: "#" },
+      { label: "Find Influencers", href: "#" },
+      { label: "Pricing", href: "#" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "#" },
+      { label: "Contact", href: "#" },
+      { label: "Privacy", href: "#" },
+    ],
+  },
+];
