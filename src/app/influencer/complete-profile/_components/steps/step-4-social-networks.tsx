@@ -102,7 +102,7 @@ export default function Step4SocialNetworks({
             onClick={addNetwork}
             variant="outline"
             size="sm"
-            className="border-emerald-600 text-emerald-400 hover:bg-emerald-600 hover:text-white"
+            className="bg-transparent border-emerald-600 text-emerald-400 hover:bg-emerald-600/10 hover:text-emerald-400"
           >
             <Plus className="w-4 h-4 mr-2" />
             Add Network

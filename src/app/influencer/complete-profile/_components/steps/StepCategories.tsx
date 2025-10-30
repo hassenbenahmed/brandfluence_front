@@ -8,40 +8,22 @@ import SubmitButton from "@/components/shared/SubmitButton";
 import { useState } from "react";
 import { X, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Category } from "@/app/types";
 
 interface Step5Props {
+  isFetchingCategories?: boolean;
+  categories?: Category[];
   formData: ProfileFormData;
   onUpdate: (updates: Partial<ProfileFormData>) => void;
   onNext: () => void;
 }
 
-const NICHE_OPTIONS = [
-  "Fashion",
-  "Beauty",
-  "Fitness",
-  "Travel",
-  "Food",
-  "Technology",
-  "Lifestyle",
-  "Gaming",
-  "Music",
-  "Art",
-  "Photography",
-  "Business",
-  "Health",
-  "Education",
-  "Entertainment",
-  "Sports",
-  "DIY",
-  "Home Decor",
-  "Parenting",
-  "Finance",
-];
-
-export default function Step5Niches({
+export default function StepCategories({
   formData,
   onUpdate,
   onNext,
+  categories,
+  isFetchingCategories,
 }: Step5Props) {
   const [tagInput, setTagInput] = useState("");
 
@@ -61,11 +43,11 @@ export default function Step5Niches({
     onNext();
   };
 
-  const toggleNiche = (niche: string) => {
-    const currentNiches = form.getValues("selectedCategories");
-    const updated = currentNiches.includes(niche)
-      ? currentNiches.filter((n) => n !== niche)
-      : [...currentNiches, niche];
+  const toggleCategory = (category: string) => {
+    const currentCategories = form.getValues("selectedCategories");
+    const updated = currentCategories.includes(category)
+      ? currentCategories.filter((n) => n !== category)
+      : [...currentCategories, category];
     form.setValue("selectedCategories", updated, { shouldValidate: true });
   };
 
@@ -110,18 +92,18 @@ export default function Step5Niches({
             Categories *
           </label>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {NICHE_OPTIONS.map((niche) => (
+            {categories?.map((category) => (
               <button
-                key={niche}
+                key={category.id}
                 type="button"
-                onClick={() => toggleNiche(niche)}
+                onClick={() => toggleCategory(category.id)}
                 className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-                  form.watch("selectedCategories").includes(niche)
+                  form.watch("selectedCategories").includes(category.id)
                     ? "bg-emerald-600 text-white"
                     : "bg-slate-700 text-slate-300 hover:bg-slate-600"
                 }`}
               >
-                {niche}
+                {category.name}
               </button>
             ))}
           </div>

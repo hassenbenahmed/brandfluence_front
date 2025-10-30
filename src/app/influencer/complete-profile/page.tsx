@@ -8,13 +8,31 @@ import Step1Instagram from "./_components/steps/step-1-instagram";
 import Step2PersonalInfo from "./_components/steps/step-2-personal-info";
 import Step3Languages from "./_components/steps/step-3-languages";
 import Step4SocialNetworks from "./_components/steps/step-4-social-networks";
-import Step5Niches from "./_components/steps/step-5-niches";
 import Step6Collaboration from "./_components/steps/step-6-collaboration";
 import Step7Portfolio from "./_components/steps/step-7-portfolio";
 import Step8Review from "./_components/steps/step-8-review";
 import { ProfileFormData } from "./_components/types";
 import { STEPS, getStepBySlug } from "./_components/constants";
 import CompleteProfileProgressIndicator from "./_components/CompleteProfileProgressIndicator";
+import { useQuery } from "@tanstack/react-query";
+import { CATEGORIES_LIST_KEY } from "@/constant";
+import { Category } from "@/app/types";
+import { graphqlClient } from "@/lib/graphql-client";
+import StepCategories from "./_components/steps/StepCategories";
+
+const CATEGORIES_QUERY = `
+query allCategories($isActive: Boolean) {
+  allCategories(isActive: $isActive) {
+    edges {
+      node {
+        id
+        name
+        description
+      }
+    }
+  }
+}
+`;
 
 export default function CompleteProfilePage() {
   const router = useRouter();
@@ -22,7 +40,11 @@ export default function CompleteProfilePage() {
     defaultValue: "fetching-instagram",
   });
   const [userId] = useQueryState("userId");
-  const [email] = useQueryState("email");
+
+  const { data, isFetching } = useQuery<QueryResponse>({
+    queryKey: [CATEGORIES_LIST_KEY],
+    queryFn: () => graphqlClient.request(CATEGORIES_QUERY),
+  });
 
   // Store formData in local state instead of URL
   const [formData, setFormData] = useState<ProfileFormData>({
@@ -115,10 +137,12 @@ export default function CompleteProfilePage() {
         );
       case 5:
         return (
-          <Step5Niches
+          <StepCategories
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
+            categories={data?.allCategories.edges.map((edge) => edge.node)}
+            isFetchingCategories={isFetching}
           />
         );
       case 6:
@@ -173,3 +197,11 @@ export default function CompleteProfilePage() {
     </div>
   );
 }
+
+export type QueryResponse = {
+  allCategories: {
+    edges: Array<{
+      node: Category;
+    }>;
+  };
+};
