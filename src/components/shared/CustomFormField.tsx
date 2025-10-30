@@ -117,7 +117,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
           <Textarea
             placeholder={props.placeholder}
             {...field}
-            className="bg-white placeholder:text-gray-400 border-gray-100 focus-visible:ring-0 focus-visible:ring-offset-0 !important"
+            className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus-visible:ring-0 focus-visible:ring-offset-0 !important"
             disabled={props.disabled}
           />
         </FormControl>
@@ -182,12 +182,14 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
       return (
         <FormControl>
           <Select onValueChange={field.onChange} defaultValue={field.value}>
-            <FormControl>
+            <FormControl className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 w-full">
               <SelectTrigger>
                 <SelectValue placeholder={props.placeholder} />
               </SelectTrigger>
             </FormControl>
-            <SelectContent>{props.children}</SelectContent>
+            <SelectContent className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500">
+              {props.children}
+            </SelectContent>
           </Select>
         </FormControl>
       );
