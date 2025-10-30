@@ -5,6 +5,8 @@ import HomeNavbar from "./_components/HomeNavbar";
 import HomeHero from "./_components/HomeHero";
 import HomeService from "./_components/HomeService";
 import HomeFeature from "./_components/HomeFeature";
+import HomeTestimonials from "./_components/HomeTestimonials";
+import HomeTopCompanies from "./_components/HomeTopCompanies";
 
 export default function Home() {
   return (
@@ -13,143 +15,12 @@ export default function Home() {
       <HomeHero />
       <HomeService />
       <HomeFeature />
-
-      {/* Testimonials Section */}
-      <section className="py-20 px-4 border-t border-slate-700">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-center text-white mb-16">
-            What Our Users Say
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                name: "Sarah Chen",
-                role: "Fashion Influencer",
-                content:
-                  "Creator Hub helped me connect with amazing brands and grow my collaborations. The platform is so easy to use!",
-                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
-              },
-              {
-                name: "Alex Rodriguez",
-                role: "Beauty Creator",
-                content:
-                  "The analytics dashboard is incredible. I can track every collaboration and see exactly what's working.",
-                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex",
-              },
-              {
-                name: "Emma Thompson",
-                role: "Brand Manager",
-                content:
-                  "Finding the right influencers used to take weeks. Now I can discover perfect matches in minutes.",
-                avatar: "https://api.dicebear.com/7.x/avataaars/svg?seed=Emma",
-              },
-            ].map((testimonial, idx) => (
-              <div
-                key={idx}
-                className="bg-slate-800/50 border border-slate-700 rounded-lg p-6"
-              >
-                <div className="flex gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <span key={i} className="text-green-400">
-                      ★
-                    </span>
-                  ))}
-                </div>
-                <p className="text-slate-300 mb-4">"{testimonial.content}"</p>
-                <div className="flex items-center gap-3">
-                  <img
-                    src={testimonial.avatar || "/placeholder.svg"}
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full border border-green-500/30"
-                  />
-                  <div>
-                    <p className="text-white font-semibold">
-                      {testimonial.name}
-                    </p>
-                    <p className="text-slate-400 text-sm">{testimonial.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HomeTestimonials />
+      <HomeTopCompanies />
 
       {/* Top Companies Section */}
-      <section className="py-20 px-4 border-t border-slate-700">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-center text-white mb-16">
-            Trusted by Leading Brands
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center justify-items-center">
-            {[
-              { name: "Nike", logo: "🏃" },
-              { name: "Adidas", logo: "⚽" },
-              { name: "Puma", logo: "🐆" },
-              { name: "Gucci", logo: "👜" },
-              { name: "Zara", logo: "👗" },
-              { name: "H&M", logo: "🛍️" },
-              { name: "Sephora", logo: "💄" },
-              { name: "Starbucks", logo: "☕" },
-            ].map((company, idx) => (
-              <div
-                key={idx}
-                className="bg-slate-800/50 border border-slate-700 rounded-lg p-8 w-full flex flex-col items-center justify-center hover:border-green-500/30 transition-colors"
-              >
-                <div className="text-4xl mb-2">{company.logo}</div>
-                <p className="text-slate-300 font-semibold text-center">
-                  {company.name}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Image Carousel Section */}
-      <section className="py-20 px-4 border-t border-slate-700">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-center text-white mb-16">
-            Platform Showcase
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                title: "Influencer Dashboard",
-                description:
-                  "Manage your profile, collaborations, and analytics in one place",
-                image: "/influencer-dashboard-interface.jpg",
-              },
-              {
-                title: "Brand Discovery",
-                description:
-                  "Find the perfect influencers that match your brand values",
-                image: "/brand-discovery-search-interface.jpg",
-              },
-              {
-                title: "Campaign Management",
-                description:
-                  "Track campaigns, monitor performance, and measure ROI",
-                image: "/campaign-analytics-dashboard.png",
-              },
-            ].map((item, idx) => (
-              <div key={idx} className="group">
-                <div className="relative overflow-hidden rounded-lg mb-4 border border-slate-700 hover:border-green-500/30 transition-colors">
-                  <img
-                    src={item.image || "/placeholder.svg"}
-                    alt={item.title}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <h3 className="text-xl font-bold text-white mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-slate-400">{item.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Statistics Section */}
       <section className="py-20 px-4 border-t border-slate-700">
