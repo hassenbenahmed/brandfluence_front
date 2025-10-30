@@ -9,7 +9,7 @@ const HomeCTA = () => {
           Ready to Get Started?
         </h2>
         <p className="text-xl text-slate-300 mb-8">
-          Join thousands of influencers and brands already using Creator Hub
+          Join thousands of influencers and brands already using APP_NAME
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link href="/register?role=influencer">
