@@ -1,9 +1,7 @@
 "use client";
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Loader2 } from "lucide-react";
 import { Step1InstagramSchema, Step1InstagramType } from "../schema";
 import { Form } from "@/components/ui/form";
 import CustomFormField, {
@@ -14,6 +12,8 @@ import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { ProfileFormData } from "../types";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import apiClient from "@/lib/api_client";
+import SecondButton from "@/components/shared/SecondButton";
+import { TriangleAlertIcon } from "lucide-react";
 
 interface Props {
   formData: ProfileFormData;
@@ -206,7 +206,7 @@ export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
 
         {error && <ErrorTriangle message={error} />}
 
-        <div className="flex gap-2">
+        <div className="flex items-end gap-2">
           <div className="flex-1">
             <CustomFormField
               fieldType={FormFieldType.INPUT}
@@ -216,14 +216,22 @@ export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
               placeholder="Enter your Instagram username"
             />
           </div>
-          <button
-            type="button"
-            onClick={handleFetchInstagram}
-            disabled={loading}
-            className="mt-8 px-6 bg-emerald-600 hover:bg-emerald-700 text-white rounded-md font-medium disabled:opacity-50"
-          >
-            {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : "Fetch"}
-          </button>
+          <div className="pb-1">
+            <SecondButton
+              label="Fetch Info"
+              onClick={handleFetchInstagram}
+              isLoading={loading}
+            />
+          </div>
+        </div>
+        <div className="flex items-center gap-3 bg-yellow-400/10 border border-yellow-600 py-2 px-3 rounded-md">
+          <TriangleAlertIcon className="size-11 text-yellow-500" />
+          <p className=" text-yellow-500 text-sm font-medium">
+            When you click “Fetch Info”, we’ll retrieve your public Instagram
+            data to help automatically fill in your profile details. Your
+            Instagram password will never be stored or accessed. You can also
+            choose to manually enter your username and continue.
+          </p>
         </div>
 
         <SubmitButton isLoading={false}>Continue</SubmitButton>
