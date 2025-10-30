@@ -1,7 +1,7 @@
 "use client";
-import SecondButton from "@/components/shared/SecondButton";
-import SubmitButton from "@/components/shared/SubmitButton";
+import { Button } from "@/components/ui/button";
 import { APP_NAME } from "@/constant";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const HomeNavbar = () => {
@@ -11,12 +11,19 @@ const HomeNavbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
         <div className="text-2xl font-bold text-green-400">{APP_NAME}</div>
         <div className="flex gap-4">
-          <SecondButton
-            label="Sign In"
-            className="h-9"
-            onClick={() => router.push("/login")}
-          />
-          <SubmitButton>Get Started</SubmitButton>
+          <Link href="/login">
+            <Button
+              variant="outline"
+              className="border-green-600 text-green-400 hover:bg-slate-700 bg-transparent"
+            >
+              Sign In
+            </Button>
+          </Link>
+          <Link href="/register?role=influencer">
+            <Button className="bg-green-600 hover:bg-green-700 text-white">
+              Get Started
+            </Button>
+          </Link>
         </div>
       </div>
     </nav>

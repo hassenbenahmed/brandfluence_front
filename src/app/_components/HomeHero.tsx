@@ -5,7 +5,7 @@ import Link from "next/link";
 
 const HomeHero = () => {
   return (
-    <section className="py-24 px-4">
+    <section className="min-h-screen flex items-center justify-center py-24 px-4">
       <div className="max-w-7xl mx-auto text-center">
         <div className="inline-flex items-center gap-2 bg-green-500/10 border border-green-500/30 rounded-full px-4 py-2 mb-8">
           <Sparkles className="text-green-400" size={16} />
