@@ -1,6 +1,6 @@
 "use client";
 
-import { ProfileFormData } from "../../page";
+import { ProfileFormData } from "../types";
 import SubmitButton from "@/components/shared/SubmitButton";
 
 interface Step7Props {

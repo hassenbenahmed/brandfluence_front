@@ -1,7 +1,7 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ProfileFormData } from "../../page";
+import { ProfileFormData } from "../types";
 import { Step3LanguagesSchema, Step3LanguagesType } from "../schema";
 import { Form } from "@/components/ui/form";
 import SubmitButton from "@/components/shared/SubmitButton";

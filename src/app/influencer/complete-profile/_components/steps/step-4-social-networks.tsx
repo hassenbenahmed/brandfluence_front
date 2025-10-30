@@ -1,7 +1,7 @@
 "use client";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ProfileFormData } from "../../page";
+import { ProfileFormData } from "../types";
 import { Step4SocialNetworksSchema, Step4SocialNetworksType } from "../schema";
 import { Form } from "@/components/ui/form";
 import CustomFormField, {

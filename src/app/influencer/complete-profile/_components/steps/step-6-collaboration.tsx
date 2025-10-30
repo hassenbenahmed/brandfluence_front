@@ -2,7 +2,7 @@
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, X } from "lucide-react";
-import { ProfileFormData } from "../../page";
+import { ProfileFormData } from "../types";
 import { Step6CollaborationSchema, Step6CollaborationType } from "../schema";
 import { Form } from "@/components/ui/form";
 import CustomFormField, {

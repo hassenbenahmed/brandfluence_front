@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2 } from "lucide-react";
-import { ProfileFormData } from "../../page";
 import { Step1InstagramSchema, Step1InstagramType } from "../schema";
 import { Form } from "@/components/ui/form";
 import CustomFormField, {
@@ -12,6 +11,7 @@ import CustomFormField, {
 } from "@/components/shared/CustomFormField";
 import SubmitButton from "@/components/shared/SubmitButton";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
+import { ProfileFormData } from "../types";
 
 interface Step1Props {
   formData: ProfileFormData;

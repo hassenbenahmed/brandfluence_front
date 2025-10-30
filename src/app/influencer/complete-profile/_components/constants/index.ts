@@ -1,0 +1,58 @@
+export const STEPS = [
+  {
+    number: 1,
+    slug: "fetching-instagram",
+    title: "Instagram",
+    description: "Connect your Instagram account",
+  },
+  {
+    number: 2,
+    slug: "profile-info",
+    title: "Profile Info",
+    description: "Add your biography and location",
+  },
+  {
+    number: 3,
+    slug: "languages-content",
+    title: "Languages & Content",
+    description: "Select languages and content types",
+  },
+  {
+    number: 4,
+    slug: "social-networks",
+    title: "Social Network Stats",
+    description: "Add your main social network statistics",
+  },
+  {
+    number: 5,
+    slug: "categories",
+    title: "Categories",
+    description: "Choose your content categories",
+  },
+  {
+    number: 6,
+    slug: "collaboration-offers",
+    title: "Collaboration Offers",
+    description: "Define your collaboration packages",
+  },
+  {
+    number: 7,
+    slug: "portfolio",
+    title: "Portfolio",
+    description: "Showcase your work",
+  },
+  {
+    number: 8,
+    slug: "review",
+    title: "Review",
+    description: "Review and submit",
+  },
+];
+
+export const getStepBySlug = (slug: string) => {
+  return STEPS.find((step) => step.slug === slug);
+};
+
+export const getStepByNumber = (number: number) => {
+  return STEPS.find((step) => step.number === number);
+};
