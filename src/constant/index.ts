@@ -54,3 +54,22 @@ export const TOP_COMPANIES = [
   { name: "Sephora", logo: "💄" },
   { name: "Starbucks", logo: "☕" },
 ];
+
+export const CAROUSEL = [
+  {
+    title: "Influencer Dashboard",
+    description:
+      "Manage your profile, collaborations, and analytics in one place",
+    image: "/influencer-dashboard-interface.jpg",
+  },
+  {
+    title: "Brand Discovery",
+    description: "Find the perfect influencers that match your brand values",
+    image: "/brand-discovery-search-interface.jpg",
+  },
+  {
+    title: "Campaign Management",
+    description: "Track campaigns, monitor performance, and measure ROI",
+    image: "/campaign-analytics-dashboard.png",
+  },
+];
