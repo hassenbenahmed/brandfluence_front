@@ -37,7 +37,7 @@ const Filter = ({
           setSearch(e.target.value);
           setPage(1);
         }}
-        className="max-w-sm bg-slate-700 border-slate-600 text-white placeholder:text-slate-500"
+        className="max-w-sm bg-slate-700 border-emerald-500/30 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:ring-emerald-500/20"
       />
 
       <Select
@@ -47,17 +47,26 @@ const Filter = ({
           setPage(1);
         }}
       >
-        <SelectTrigger className="w-[180px] bg-slate-700 border-slate-600 text-white">
+        <SelectTrigger className="w-[180px] bg-slate-700 border-emerald-500/30 text-white hover:border-emerald-500/50">
           <SelectValue placeholder="Filter by status" />
         </SelectTrigger>
-        <SelectContent className="bg-slate-700 border-slate-600">
-          <SelectItem value="all" className="text-white">
+        <SelectContent className="bg-slate-700 border-emerald-500/30">
+          <SelectItem
+            value="all"
+            className="text-white hover:bg-emerald-500/10 focus:bg-emerald-500/10"
+          >
             All
           </SelectItem>
-          <SelectItem value="true" className="text-white">
+          <SelectItem
+            value="true"
+            className="text-emerald-400 hover:bg-emerald-500/10 focus:bg-emerald-500/10"
+          >
             Active
           </SelectItem>
-          <SelectItem value="false" className="text-white">
+          <SelectItem
+            value="false"
+            className="text-rose-400 hover:bg-rose-500/10 focus:bg-rose-500/10"
+          >
             Inactive
           </SelectItem>
         </SelectContent>
@@ -67,7 +76,7 @@ const Filter = ({
         <Button
           onClick={clearFilters}
           variant="outline"
-          className="bg-slate-700 border-slate-600 text-white hover:bg-slate-600 hover:text-white"
+          className="bg-slate-700 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 hover:text-emerald-300 hover:border-emerald-500"
         >
           <X className="mr-2 h-4 w-4" />
           Clear Filters

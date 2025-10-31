@@ -12,8 +12,12 @@ import BreadCrumbList from "@/components/shared/BreadCrumbList";
 import { CATEGORIES_KEY, ITEMS_PER_PAGE } from "@/constant";
 import { DataType, QUERY } from "./_components/query";
 import Filter from "./_components/Filter";
+import { Button } from "@/components/ui/button";
+import { Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 export default function Page() {
+  const router = useRouter();
   const [page, setPage] = useSearchParamsState(
     "page",
     parseAsInteger.withDefault(1)
@@ -66,13 +70,25 @@ export default function Page() {
   };
 
   return (
-    <section className="min-h-screen pageBackgroundColor flex flex-col items-start justify-start  p-14 ">
-      <h1 className="text-3xl font-semibold mb-3 text-white">
-        Categories&nbsp;
-        <span className="text-sm font-medium text-slate-400">
-          ({totalItems})
-        </span>
-      </h1>
+    <section className="min-h-screen  flex flex-col items-start justify-start">
+      <div className="flex items-center justify-between w-full">
+        <div className="flex items-center gap-3 mb-3">
+          <div className="w-1 h-10 bg-linear-to-b from-emerald-400 to-emerald-600 rounded-full" />
+          <h1 className="text-3xl font-semibold text-white">
+            Categories&nbsp;
+            <span className="text-sm font-medium text-emerald-400">
+              ({totalItems})
+            </span>
+          </h1>
+        </div>
+        <Button
+          onClick={() => router.push("/admin/category/create")}
+          className="bg-emerald-500 hover:bg-emerald-600 text-white border-0"
+        >
+          <Plus className="mr-2 h-4 w-4" />
+          Add Category
+        </Button>
+      </div>
       <BreadCrumbList
         breadCrumbs={[
           { label: "Dashboard", href: "/admin" },
