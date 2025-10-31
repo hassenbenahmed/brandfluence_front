@@ -29,6 +29,7 @@ import { DataTableViewOptions } from "./data-table-view-options";
 
 export type DataTableProps<TData> = {
   onSelectedRowsChange?: (rows: TData[]) => void;
+  onDeleteSelected?: (rows: TData[]) => void;
   data: TData[];
   columns: ColumnDef<TData>[];
   moduleColor?: string;
@@ -61,6 +62,7 @@ export function DataTable<TData>({
   paginationProps,
   isLoading = false,
   onSelectedRowsChange,
+  onDeleteSelected,
   children,
   getSubRows,
   initialColumnVisibility,
@@ -111,6 +113,20 @@ export function DataTable<TData>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rowSelection]);
 
+  const selectedRowsCount = Object.keys(rowSelection).length;
+
+  const handleDelete = () => {
+    const selectedItems = Object.entries(rowSelection)
+      .filter(([_, selected]) => selected)
+      .map(([id]) => {
+        const row = data.find((item: any) => item?.id?.toString() === id);
+        return row as TData;
+      })
+      .filter(Boolean);
+
+    onDeleteSelected?.(selectedItems);
+  };
+
   // Loading skeleton component
   const LoadingSkeleton = () => {
     const skeletonRows = Array(5).fill(null);
@@ -149,6 +165,32 @@ export function DataTable<TData>({
 
   return (
     <div className="">
+      {/* Selection bar */}
+      {selectedRowsCount > 0 && (
+        <div className="mb-2 bg-emerald-500/20 border border-emerald-500/50 rounded-md px-4 py-3 flex items-center justify-between">
+          <span className="text-white font-medium">
+            {selectedRowsCount} item{selectedRowsCount > 1 ? "s" : ""} selected
+          </span>
+          <button
+            onClick={handleDelete}
+            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md transition-colors flex items-center gap-2"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fillRule="evenodd"
+                d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                clipRule="evenodd"
+              />
+            </svg>
+            Delete
+          </button>
+        </div>
+      )}
       <div className={" flex items-center gap-2 mb-2 justify-end "}>
         {children}
         {showColumnsFilter && (
@@ -189,7 +231,7 @@ export function DataTable<TData>({
                 <TableRow
                   key={row.id}
                   className={cn(`transition-colors relative ${moduleColor}`, {
-                    "shadow-[0px_5px_5px]! shadow-stone-200!":
+                    "bg-emerald-500/20 hover:bg-emerald-500/30":
                       row.getIsSelected(),
                   })}
                 >

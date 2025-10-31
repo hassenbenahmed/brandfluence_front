@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Category } from "@/app/types";
 import { graphqlClient } from "@/lib/graphql-client";
 import DataTableCategory from "./_components/DataTableCategory";
+import BreadCrumbList from "@/components/shared/BreadCrumbList";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -60,19 +61,19 @@ export default function Page() {
     data?.allCategories?.pageInfo?.hasPreviousPage ?? false;
 
   return (
-    <section className="min-h-screen pageBackgroundColor flex flex-col items-start justify-start gap-2 w-full p-2">
-      {/* <BreadCrumbList
-        breadCrumbs={[
-          { label: "Dashboard", href: "/" },
-          { label: "Equipment", href: "/equipment" },
-        ]}
-      /> */}
+    <section className="min-h-screen pageBackgroundColor flex flex-col items-start justify-start  p-14 ">
       <h1 className="text-3xl font-semibold mb-3 text-white">
-        Equipment&nbsp;
+        Categories&nbsp;
         <span className="text-sm font-medium text-slate-400">
           ({totalItems})
         </span>
       </h1>
+      <BreadCrumbList
+        breadCrumbs={[
+          { label: "Dashboard", href: "/admin" },
+          { label: "Category", href: "/admin/category" },
+        ]}
+      />
       {/* <div className="flex items-center flex-col md:flex-row gap-2 w-full"> */}
       {/* <Search />
         <FilterButton filterName="isActive" options={options} />

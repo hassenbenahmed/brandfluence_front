@@ -2,6 +2,7 @@ import { useCallback, useState } from "react";
 import { DataTable } from "@/components/ui/data-table";
 import { Category } from "@/app/types";
 import { columns } from "./TableColumns";
+import { toast } from "sonner";
 
 type Props = {
   viewMode: string;
@@ -29,17 +30,27 @@ export default function DataTableCategory({
 }: Props) {
   const [isMonthFilterOpen, setIsMonthFilterOpen] = useState(true);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
   const onSelectedRowsChange = useCallback((rows: Category[]) => {
     setSelectedIds(rows.map((item) => item.id.toString()));
   }, []);
+
   const onSelectedCardsChange = useCallback((ids: string[]) => {
     setSelectedIds(ids);
+  }, []);
+
+  const handleDeleteSelected = useCallback((rows: Category[]) => {
+    const ids = rows.map((row) => row.id);
+    console.log("Deleting categories with IDs:", ids);
+    // TODO: Implement actual delete mutation
+    toast.success(`${ids.length} item(s) will be deleted`);
   }, []);
 
   return (
     <div className="mt-3 w-full">
       <DataTable
         onSelectedRowsChange={onSelectedRowsChange}
+        onDeleteSelected={handleDeleteSelected}
         paginationProps={paginationProps}
         columns={columns ?? []}
         data={items ?? []}
