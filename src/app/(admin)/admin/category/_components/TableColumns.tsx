@@ -6,8 +6,57 @@ import { ColumnDef } from "@tanstack/react-table";
 import StatusButton from "./StatusButton";
 import ActionsButtons from "./ActionsButtons";
 import DescriptionTooltip from "@/components/shared/DescriptionTooltip";
+import { formatDate } from "date-fns";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 
-export const columns: ColumnDef<Category>[] = [
+type ColumnHeaderProps = {
+  label: string;
+  field: string;
+  currentOrderBy: string;
+  onOrderChange: (orderBy: string) => void;
+};
+
+const SortableColumnHeader = ({
+  label,
+  field,
+  currentOrderBy,
+  onOrderChange,
+}: ColumnHeaderProps) => {
+  const isAscending = currentOrderBy === field;
+  const isDescending = currentOrderBy === `-${field}`;
+  const isActive = isAscending || isDescending;
+
+  const handleClick = () => {
+    if (isAscending) {
+      onOrderChange(`-${field}`);
+    } else {
+      onOrderChange(field);
+    }
+  };
+
+  return (
+    <button
+      onClick={handleClick}
+      className="flex items-center gap-2 text-base font-semibold hover:text-emerald-400 transition-colors"
+    >
+      {label}
+      {isActive ? (
+        isAscending ? (
+          <ArrowUp className="size-4 text-emerald-400" />
+        ) : (
+          <ArrowDown className="size-4 text-emerald-400" />
+        )
+      ) : (
+        <ArrowUpDown className="size-4 text-slate-500" />
+      )}
+    </button>
+  );
+};
+
+export const createColumns = (
+  orderBy: string,
+  onOrderChange: (orderBy: string) => void
+): ColumnDef<Category>[] => [
   {
     id: "select",
     header: ({ table }) => (
@@ -44,27 +93,18 @@ export const columns: ColumnDef<Category>[] = [
   },
   {
     accessorKey: "id",
-    header: ({ column }) => (
-      <div className="text-base">
-        ID
-        <button
-          className="ml-2"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        ></button>
-      </div>
-    ),
+    header: () => <div className="text-base">ID</div>,
     cell: ({ row }) => <p className="text-sm">{row.original.id}</p>,
   },
   {
     accessorKey: "name",
-    header: ({ column }) => (
-      <div className="text-base">
-        Equipement Name
-        <button
-          className="ml-2"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        ></button>
-      </div>
+    header: () => (
+      <SortableColumnHeader
+        label="Category Name"
+        field="name"
+        currentOrderBy={orderBy}
+        onOrderChange={onOrderChange}
+      />
     ),
     cell: ({ row }) => {
       return <div className="text-sm">{row.original.name}</div>;
@@ -73,15 +113,7 @@ export const columns: ColumnDef<Category>[] = [
 
   {
     accessorKey: "description",
-    header: ({ column }) => (
-      <div className="text-base">
-        Description
-        <button
-          className="ml-2"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        ></button>
-      </div>
-    ),
+    header: () => <div className="text-base">Description</div>,
     cell: ({ row }) => {
       return (
         <DescriptionTooltip
@@ -108,15 +140,7 @@ export const columns: ColumnDef<Category>[] = [
   //   },
   {
     accessorKey: "isActive",
-    header: ({ column }) => (
-      <div className="text-base">
-        Active
-        <button
-          className="ml-2"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        ></button>
-      </div>
-    ),
+    header: () => <div className="text-base">Active</div>,
     cell: ({ row }) => {
       return (
         <StatusButton id={row.original.id} isActive={row.original.isActive!} />
@@ -124,20 +148,19 @@ export const columns: ColumnDef<Category>[] = [
     },
   },
   {
-    accessorKey: "createdAt",
-    header: ({ column }) => (
-      <div className="text-base">
-        Created At
-        <button
-          className="ml-2"
-          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
-        ></button>
-      </div>
+    accessorKey: "created",
+    header: () => (
+      <SortableColumnHeader
+        label="Created At"
+        field="created"
+        currentOrderBy={orderBy}
+        onOrderChange={onOrderChange}
+      />
     ),
     cell: ({ row }) => {
       return (
         <div className="text-sm">
-          {/* {formatDate(new Date(row.original.created!), "dd-MM-yyyy HH:mm")} */}
+          {formatDate(new Date(row.original.created!), "dd-MM-yyyy HH:mm")}
         </div>
       );
     },

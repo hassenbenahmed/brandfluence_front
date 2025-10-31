@@ -18,7 +18,7 @@ const ActionsButtons = ({ data }: Props) => {
       <Button
         variant="outline"
         size="sm"
-        className="!p-2"
+        className="p-2! bg-slate-700 border-slate-600 text-emerald-400 hover:bg-slate-600 hover:text-emerald-300"
         onClick={() => router.push(`/equipment/update/${data.id}`)}
       >
         <PencilIcon />
@@ -26,10 +26,10 @@ const ActionsButtons = ({ data }: Props) => {
       <Button
         variant="outline"
         size="sm"
-        className="!p-2"
+        className="p-2! bg-slate-700 border-slate-600 text-rose-400 hover:bg-slate-600 hover:text-rose-300"
         onClick={() => setOpenDelete(true)}
       >
-        <TrashIcon className="text-red-600" />
+        <TrashIcon />
       </Button>
 
       <DeleteButton

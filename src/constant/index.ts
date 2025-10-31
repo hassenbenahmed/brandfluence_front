@@ -104,3 +104,5 @@ export const FOOTER_SECTIONS = [
     ],
   },
 ];
+
+export const ITEMS_PER_PAGE = 10;

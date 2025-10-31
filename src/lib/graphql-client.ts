@@ -8,11 +8,11 @@ const getHeaders = () => {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
-  
+
   if (token) {
-    headers.Authorization = `JWT ${token}`;
+    headers.Authorization = `Bearer ${token}`;
   }
-  
+
   return headers;
 };
 

@@ -18,12 +18,12 @@ const options = [
   {
     id: true,
     label: "Active",
-    icon: <CheckCircle2 className="size-4 text-emerald-600" />,
+    icon: <CheckCircle2 className="size-4 text-emerald-400" />,
   },
   {
     id: false,
     label: "Inactive",
-    icon: <Ban className="size-4 text-red-600" />,
+    icon: <Ban className="size-4 text-rose-400" />,
   },
 ];
 
@@ -73,30 +73,30 @@ export default function StatusButton({ isActive, id }: Props) {
           <Button
             size="icon"
             className={cn(
-              "shadow-none w-10 h-11",
+              "shadow-none w-10 h-11 transition-colors",
               selectedValue
-                ? "bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
-                : "bg-rose-500/10 text-rose-500 hover:bg-rose-500/20"
+                ? "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
+                : "bg-rose-500/10 text-rose-400 hover:bg-rose-500/20"
             )}
             disabled={isPending}
           >
             {selectedValue ? (
-              <CheckCircle2 className="size-5 text-emerald-600" />
+              <CheckCircle2 className="size-5 text-emerald-400" />
             ) : (
-              <Ban className="size-5 text-red-600" />
+              <Ban className="size-5 text-rose-400" />
             )}
           </Button>
         </PopoverTrigger>
-        <PopoverContent className="w-36 p-1">
+        <PopoverContent className="w-36 p-1 bg-slate-700 border-slate-600">
           <div className="space-y-1">
             {options.map((option, index) => (
               <button
                 key={index}
                 className={cn(
-                  "w-full h-10 flex items-center gap-2  px-3 rounded-md text-sm font-medium",
+                  "w-full h-10 flex items-center gap-2  px-3 rounded-md text-sm font-medium transition-colors",
                   option.id
-                    ? "text-emerald-500 bg-emerald-500/10 hover:bg-emerald-500/20"
-                    : "text-rose-500 bg-rose-500/10 hover:bg-rose-500/20"
+                    ? "text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20"
+                    : "text-rose-400 bg-rose-500/10 hover:bg-rose-500/20"
                 )}
                 disabled={isPending}
                 onClick={() => handleFilterChange(option.id)}
@@ -108,8 +108,8 @@ export default function StatusButton({ isActive, id }: Props) {
                   <Check
                     className={
                       option.id
-                        ? "text-emerald-500 size-5"
-                        : "text-rose-500 size-5"
+                        ? "text-emerald-400 size-5 ml-auto"
+                        : "text-rose-400 size-5 ml-auto"
                     }
                   />
                 )}

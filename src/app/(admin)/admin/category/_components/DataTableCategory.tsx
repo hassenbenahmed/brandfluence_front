@@ -1,13 +1,15 @@
 import { useCallback, useState } from "react";
 import { DataTable } from "@/components/ui/data-table";
 import { Category } from "@/app/types";
-import { columns } from "./TableColumns";
+import { createColumns } from "./TableColumns";
 import { toast } from "sonner";
 
 type Props = {
   viewMode: string;
   items: Category[] | undefined;
   isLoading: boolean;
+  orderBy: string;
+  onOrderChange: (orderBy: string) => void;
   paginationProps?: {
     advanced?: {
       itemsPerPage: number;
@@ -27,6 +29,8 @@ export default function DataTableCategory({
   paginationProps,
   isLoading,
   viewMode,
+  orderBy,
+  onOrderChange,
 }: Props) {
   const [isMonthFilterOpen, setIsMonthFilterOpen] = useState(true);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -45,6 +49,8 @@ export default function DataTableCategory({
     // TODO: Implement actual delete mutation
     toast.success(`${ids.length} item(s) will be deleted`);
   }, []);
+
+  const columns = createColumns(orderBy, onOrderChange);
 
   return (
     <div className="mt-3 w-full">
