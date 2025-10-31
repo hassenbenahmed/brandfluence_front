@@ -20,6 +20,7 @@ import StepCollaboration from "./_components/steps/StepCollaboration";
 import StepSocialNetworks from "./_components/steps/StepSocialNetworks";
 import StepLanguages from "./_components/steps/StepLanguages";
 import StepPersonalInfo from "./_components/steps/StepPersonalInfo";
+import StepImages from "./_components/steps/StepImages";
 import { useProfileFormStore } from "@/stores/use-profile-form-store";
 
 const CATEGORIES_QUERY = `
@@ -154,6 +155,14 @@ export default function CompleteProfilePage() {
           />
         );
       case 9:
+        return (
+          <StepImages
+            formData={formData}
+            onUpdate={handleUpdateFormData}
+            onNext={handleNext}
+          />
+        );
+      case 10:
         return (
           <StepReview
             categories={data?.allCategories.edges.map((edge) => edge.node)}

@@ -49,6 +49,12 @@ export const STEPS = [
   },
   {
     number: 9,
+    slug: "images",
+    title: "Profile Images",
+    description: "Upload your profile images",
+  },
+  {
+    number: 10,
     slug: "review",
     title: "Review",
     description: "Review and submit",

@@ -6,6 +6,43 @@ import {
 } from "@/app/enums";
 import { z } from "zod";
 
+// Instagram Data Schema (from API)
+export const InstagramDataSchema = z.object({
+  username: z.string().min(1, { message: "Username is required" }),
+  full_name: z.string().optional(),
+  biography: z.string().optional(),
+  follower_count: z
+    .number()
+    .min(0, { message: "Follower count must be positive" }),
+  following_count: z
+    .number()
+    .min(0, { message: "Following count must be positive" }),
+  media_count: z.number().min(0, { message: "Media count must be positive" }),
+  public_email: z
+    .string()
+    .email({ message: "Must be a valid email" })
+    .optional()
+    .or(z.literal("")),
+  biography_email: z
+    .string()
+    .email({ message: "Must be a valid email" })
+    .optional()
+    .or(z.literal("")),
+  contact_phone_number: z.string().optional().or(z.literal("")),
+  external_url: z
+    .string()
+    .url({ message: "Must be a valid URL" })
+    .optional()
+    .or(z.literal("")),
+  profile_pic_url: z
+    .string()
+    .url({ message: "Must be a valid URL" })
+    .optional()
+    .or(z.literal("")),
+  is_verified: z.boolean().optional(),
+  is_private: z.boolean().optional(),
+});
+
 // Step 1: Instagram Schema
 export const Step1InstagramSchema = z.object({
   instagramUsername: z
@@ -15,6 +52,7 @@ export const Step1InstagramSchema = z.object({
       message: "Invalid Instagram username format",
     }),
   pseudo: z.string().optional(),
+  instagramData: InstagramDataSchema.nullable().optional(),
 });
 
 // Step 2: Personal Info & Bio Schema (biography + localisation + siteWeb)
@@ -205,8 +243,31 @@ export const Step7PortfolioSchema = z.object({
     .optional(),
 });
 
+// Image Schema
+export const ImageSchema = z.object({
+  url: z.string().url({ message: "Must be a valid URL" }),
+  isDefault: z.boolean(),
+  isPublic: z.boolean(),
+});
+
+// Step 8: Images Upload Schema
+export const Step8ImagesSchema = z.object({
+  images: z
+    .array(ImageSchema)
+    .min(1, { message: "Upload at least one image" })
+    .max(10, { message: "You can upload up to 10 images" })
+    .refine((images) => images.filter((img) => img.isDefault).length <= 1, {
+      message: "Only one image can be set as default",
+    }),
+});
+
 // Complete Form Schema (for final submission)
 export const CompleteInfluencerFormSchema = z.object({
+  instagramUsername: z
+    .string()
+    .min(1, { message: "Instagram username is required" }),
+  pseudo: z.string().optional(),
+  instagramData: InstagramDataSchema.nullable().optional(),
   biography: z
     .string()
     .min(3, { message: "Biography must be at least 3 characters" }),
@@ -223,9 +284,6 @@ export const CompleteInfluencerFormSchema = z.object({
     )
     .optional(),
   disponibiliteCollaboration: z.enum(DisponibiliteEnum).optional(),
-  instagramUsername: z
-    .string()
-    .min(1, { message: "Instagram username is required" }),
   langues: z.array(z.string()),
   localisation: z.string().min(1, { message: "Location is required" }),
   offresCollaboration: z
@@ -262,7 +320,7 @@ export const CompleteInfluencerFormSchema = z.object({
     .optional(),
   selectedReels: z.array(InstagramReelSchema).optional(),
   selectedPosts: z.array(InstagramPostSchema).optional(),
-  pseudo: z.string().optional(),
+  images: z.array(ImageSchema).optional(),
   reseauxSociaux: z
     .array(
       z.object({
@@ -297,6 +355,8 @@ export const CompleteInfluencerFormSchema = z.object({
 });
 
 // Type exports for TypeScript
+export type InstagramDataType = z.infer<typeof InstagramDataSchema>;
+export type ImageType = z.infer<typeof ImageSchema>;
 export type Step1InstagramType = z.infer<typeof Step1InstagramSchema>;
 export type Step2PersonalInfoType = z.infer<typeof Step2PersonalInfoSchema>;
 export type Step3LanguagesType = z.infer<typeof Step3LanguagesSchema>;
@@ -304,3 +364,4 @@ export type Step4SocialNetworksType = z.infer<typeof Step4SocialNetworksSchema>;
 export type Step5NichesType = z.infer<typeof Step5NichesSchema>;
 export type Step6CollaborationType = z.infer<typeof Step6CollaborationSchema>;
 export type Step7PortfolioType = z.infer<typeof Step7PortfolioSchema>;
+export type Step8ImagesType = z.infer<typeof Step8ImagesSchema>;

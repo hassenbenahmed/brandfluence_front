@@ -1,8 +1,10 @@
+import { InstagramDataType } from "../schema";
+
 export type ProfileFormData = {
   // Step 1
   instagramUsername: string;
   pseudo: string;
-  instagramData: any;
+  instagramData: InstagramDataType | null;
 
   // Step 2
   biography: string;
@@ -84,5 +86,12 @@ export type ProfileFormData = {
     periode: string;
     resultats: string;
     lienPublication: string;
+  }>;
+
+  // Step 8
+  images: Array<{
+    url: string;
+    isDefault: boolean;
+    isPublic: boolean;
   }>;
 };

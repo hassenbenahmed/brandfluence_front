@@ -27,6 +27,7 @@ const initialFormData: ProfileFormData = {
   selectedReels: [],
   selectedPosts: [],
   collaborations: [],
+  images: [],
 };
 
 export const useProfileFormStore = create<ProfileFormState>()(
@@ -47,7 +48,13 @@ export const useProfileFormStore = create<ProfileFormState>()(
           },
         })),
 
-      clearFormData: () => set({ formData: initialFormData }),
+      clearFormData: () => {
+        set({ formData: initialFormData });
+        // Also clear from localStorage to ensure clean state
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("profile-form-storage");
+        }
+      },
     }),
     {
       name: "profile-form-storage",

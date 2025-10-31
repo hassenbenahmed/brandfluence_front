@@ -8,6 +8,8 @@ import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { Category } from "@/app/types";
 import { useProfileFormStore } from "@/stores/use-profile-form-store";
 import { PlayCircle, Heart, MessageCircle, Eye, ImageIcon } from "lucide-react";
+import { graphqlClient } from "@/lib/graphql-client";
+import { COMPLETE_INFLUENCER_PROFILE_MUTATION } from "../mutations/completeProfile";
 
 interface Props {
   categories?: Category[];
@@ -31,27 +33,95 @@ export default function StepReview({
     setError("");
 
     try {
-      // TODO: Replace with your actual API endpoint
-      const response = await fetch("/api/influencer/complete-profile", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-        }),
-      });
+      // Prepare the variables for GraphQL mutation
+      const variables = {
+        instagramUsername: formData.instagramUsername,
+        pseudo: formData.pseudo || null,
+        biography: formData.biography,
+        localisation: formData.localisation,
+        siteWeb: formData.siteWeb || null,
+        disponibiliteCollaboration: formData.disponibiliteCollaboration || null,
+        langues: formData.langues,
+        typeContenu: formData.typeContenu,
+        selectedCategories: formData.selectedCategories,
+        centresInteret: formData.centresInteret || [],
+        reseauxSociaux: formData.reseauxSociaux.map((rs) => ({
+          plateforme: rs.plateforme,
+          urlProfil: rs.urlProfil,
+          nombreAbonnes: rs.nombreAbonnes,
+          tauxEngagement: rs.tauxEngagement,
+          moyenneVues: rs.moyenneVues || null,
+          moyenneLikes: rs.moyenneLikes || null,
+          moyenneCommentaires: rs.moyenneCommentaires || null,
+          frequencePublication: rs.frequencePublication,
+        })),
+        offresCollaboration: formData.offresCollaboration.map((oc) => ({
+          typeCollaboration: oc.typeCollaboration,
+          tarifMinimum: oc.tarifMinimum,
+          tarifMaximum: oc.tarifMaximum,
+          conditions: oc.conditions || null,
+        })),
+        portfolioMedia: formData.portfolioMedia.map((pm) => ({
+          imageUrl: pm.imageUrl,
+          title: pm.title,
+          description: pm.description || null,
+          dateCreation: pm.dateCreation || null,
+        })),
+        selectedReels: (formData.selectedReels || []).map((reel) => ({
+          id: reel.id,
+          code: reel.code,
+          videoUrl: reel.videoUrl,
+          thumbnailUrl: reel.thumbnailUrl,
+          postName: reel.postName,
+          duration: Math.round(reel.duration), // Convert to integer
+          takenAt: reel.takenAt,
+          likes: reel.likes,
+          comments: reel.comments,
+          views: reel.views,
+          username: reel.username,
+          hashtags: reel.hashtags || [],
+        })),
+        selectedPosts: (formData.selectedPosts || []).map((post) => ({
+          id: post.id,
+          code: post.code,
+          mediaType: post.mediaType,
+          imageUrl: post.imageUrl,
+          thumbnailUrl: post.thumbnailUrl,
+          postName: post.postName,
+          takenAt: post.takenAt,
+          likes: post.likes,
+          comments: post.comments,
+          username: post.username,
+          hashtags: post.hashtags || [],
+        })),
+        images: (formData.images || []).map((img) => ({
+          url: img.url,
+          isDefault: img.isDefault,
+          isPublic: img.isPublic,
+        })),
+      };
 
-      const result = await response.json();
+      const result: any = await graphqlClient.request(
+        COMPLETE_INFLUENCER_PROFILE_MUTATION,
+        variables
+      );
 
-      if (result.success) {
+      if (result.completeInfluencerProfile?.success) {
         setSuccess(true);
         // Clear the form data from Zustand store after successful submission
         clearFormData();
         setTimeout(onComplete, 2000);
       } else {
-        setError(result.message || "Failed to save profile");
+        setError(
+          result.completeInfluencerProfile?.message || "Failed to save profile"
+        );
       }
-    } catch (err) {
-      setError("Failed to save profile. Please try again.");
+    } catch (err: any) {
+      console.error("Error submitting profile:", err);
+      setError(
+        err?.response?.errors?.[0]?.message ||
+          "Failed to save profile. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -350,6 +420,48 @@ export default function StepReview({
                     <p className="text-white text-xs line-clamp-2">
                       {reel.postName}
                     </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Card>
+        )}
+
+        {/* Profile Images */}
+        {formData.images && formData.images.length > 0 && (
+          <Card className="bg-slate-700 border-slate-600 p-4">
+            <h3 className="font-semibold text-white mb-3">
+              Profile Images ({formData.images.length})
+            </h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              {formData.images.map((image, index) => (
+                <div
+                  key={index}
+                  className={`relative bg-slate-600 rounded-lg overflow-hidden aspect-square ${
+                    image.isDefault ? "ring-2 ring-emerald-500" : ""
+                  }`}
+                >
+                  <img
+                    src={image.url}
+                    alt={`Profile image ${index + 1}`}
+                    className="w-full h-full object-cover"
+                  />
+                  {image.isDefault && (
+                    <div className="absolute top-2 left-2 bg-emerald-600 text-white px-2 py-1 rounded text-xs font-medium flex items-center gap-1">
+                      <svg className="w-3 h-3 fill-white" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                      </svg>
+                      Avatar
+                    </div>
+                  )}
+                  <div
+                    className={`absolute top-2 right-2 px-2 py-1 rounded text-xs font-medium ${
+                      image.isPublic
+                        ? "bg-blue-600 text-white"
+                        : "bg-slate-600 text-slate-300"
+                    }`}
+                  >
+                    {image.isPublic ? "Public" : "Private"}
                   </div>
                 </div>
               ))}
