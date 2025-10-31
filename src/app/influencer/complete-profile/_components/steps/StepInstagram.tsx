@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Step1InstagramSchema, Step1InstagramType } from "../schema";
@@ -33,11 +33,23 @@ export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
     },
   });
 
-  const onSubmit = (data: Step1InstagramType) => {
+  // Update form values when formData changes (especially after fetching Instagram data)
+  useEffect(() => {
+    if (formData.instagramUsername) {
+      form.setValue("instagramUsername", formData.instagramUsername);
+    }
+    if (formData.pseudo) {
+      form.setValue("pseudo", formData.pseudo);
+    }
+  }, [formData.instagramUsername, formData.pseudo, form]);
+
+  const onSubmit = async (data: Step1InstagramType) => {
+    console.log("Form submitted with data:", data);
     onUpdate({
       instagramUsername: data.instagramUsername,
       pseudo: data.pseudo || "",
     });
+    console.log("Calling onNext...");
     onNext();
   };
 
@@ -114,6 +126,20 @@ export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
                 </p>
               )}
             </div>
+            <button
+              type="button"
+              onClick={() => {
+                onUpdate({ 
+                  instagramData: null,
+                  instagramUsername: "",
+                  selectedReels: [],
+                  selectedPosts: [],
+                });
+              }}
+              className="text-slate-400 hover:text-emerald-400 text-sm underline"
+            >
+              Change Account
+            </button>
           </div>
 
           {formData.instagramData.biography && (
@@ -189,6 +215,12 @@ export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
               label="Display Name (Optional)"
               placeholder="How you want to be called"
             />
+
+            {Object.keys(form.formState.errors).length > 0 && (
+              <div className="text-red-400 text-sm">
+                Form errors: {JSON.stringify(form.formState.errors)}
+              </div>
+            )}
 
             <SubmitButton isLoading={false}>Continue</SubmitButton>
           </form>

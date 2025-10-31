@@ -124,7 +124,48 @@ export const Step6CollaborationSchema = z.object({
     .min(1, { message: "Add at least one collaboration offer" }),
 });
 
-// Step 7: Portfolio & Past Collaborations (portfolioMedia + collaborations)
+// Instagram Reel Schema
+export const InstagramReelSchema = z.object({
+  id: z.string(),
+  code: z.string(),
+  videoUrl: z.string().url({ message: "Must be a valid video URL" }),
+  thumbnailUrl: z.string().url({ message: "Must be a valid thumbnail URL" }),
+  postName: z.string().min(1, { message: "Post name is required" }),
+  duration: z.number().positive(),
+  takenAt: z.string(),
+  likes: z.number().min(0),
+  comments: z.number().min(0),
+  views: z.number().min(0),
+  username: z.string(),
+  hashtags: z.array(z.string()).optional(),
+});
+
+// Instagram Post Schema
+export const InstagramPostSchema = z.object({
+  id: z.string(),
+  code: z.string(),
+  mediaType: z.enum(["image", "carousel", "video"]),
+  imageUrl: z.string().url({ message: "Must be a valid image URL" }),
+  thumbnailUrl: z.string().url({ message: "Must be a valid thumbnail URL" }),
+  postName: z.string().min(1, { message: "Post name is required" }),
+  takenAt: z.string(),
+  likes: z.number().min(0),
+  comments: z.number().min(0),
+  username: z.string(),
+  carouselMedia: z
+    .array(
+      z.object({
+        id: z.string(),
+        imageUrl: z.string(),
+        thumbnailUrl: z.string(),
+        isVideo: z.boolean(),
+      })
+    )
+    .optional(),
+  hashtags: z.array(z.string()).optional(),
+});
+
+// Step 7: Portfolio & Past Collaborations (portfolioMedia + collaborations + reels + posts)
 export const Step7PortfolioSchema = z.object({
   portfolioMedia: z
     .array(
@@ -138,6 +179,14 @@ export const Step7PortfolioSchema = z.object({
         dateCreation: z.string().optional(),
       })
     )
+    .optional(),
+  selectedReels: z
+    .array(InstagramReelSchema)
+    .max(5, { message: "You can select up to 5 reels" })
+    .optional(),
+  selectedPosts: z
+    .array(InstagramPostSchema)
+    .max(6, { message: "You can select up to 6 posts" })
     .optional(),
   collaborations: z
     .array(
@@ -211,6 +260,8 @@ export const CompleteInfluencerFormSchema = z.object({
       })
     )
     .optional(),
+  selectedReels: z.array(InstagramReelSchema).optional(),
+  selectedPosts: z.array(InstagramPostSchema).optional(),
   pseudo: z.string().optional(),
   reseauxSociaux: z
     .array(

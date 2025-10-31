@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useQueryState } from "nuqs";
 import { Button } from "@/components/ui/button";
@@ -15,10 +15,12 @@ import StepCategories from "./_components/steps/StepCategories";
 import StepInstagram from "./_components/steps/StepInstagram";
 import StepReview from "./_components/steps/StepReview";
 import StepPortfolio from "./_components/steps/StepPortfolio";
+import StepInstagramPosts from "./_components/steps/StepInstagramPosts";
 import StepCollaboration from "./_components/steps/StepCollaboration";
 import StepSocialNetworks from "./_components/steps/StepSocialNetworks";
 import StepLanguages from "./_components/steps/StepLanguages";
 import StepPersonalInfo from "./_components/steps/StepPersonalInfo";
+import { useProfileFormStore } from "@/stores/use-profile-form-store";
 
 const CATEGORIES_QUERY = `
 query allCategories($isActive: Boolean) {
@@ -45,24 +47,8 @@ export default function CompleteProfilePage() {
     queryFn: () => graphqlClient.request(CATEGORIES_QUERY),
   });
 
-  // Store formData in local state instead of URL
-  const [formData, setFormData] = useState<ProfileFormData>({
-    instagramUsername: "",
-    pseudo: "",
-    instagramData: null,
-    biography: "",
-    localisation: "",
-    siteWeb: "",
-    disponibiliteCollaboration: "",
-    langues: [],
-    typeContenu: [],
-    reseauxSociaux: [],
-    selectedCategories: [],
-    centresInteret: [],
-    offresCollaboration: [],
-    portfolioMedia: [],
-    collaborations: [],
-  });
+  // Use Zustand store for form data persistence
+  const { formData, updateFormData, clearFormData } = useProfileFormStore();
 
   // Get current step number from slug
   const currentStep = getStepBySlug(stepSlug || "fetching-instagram");
@@ -96,7 +82,7 @@ export default function CompleteProfilePage() {
   };
 
   const handleUpdateFormData = (updates: Partial<ProfileFormData>) => {
-    setFormData((prev) => ({ ...prev, ...updates }));
+    updateFormData(updates);
   };
 
   const renderStep = () => {
@@ -111,7 +97,7 @@ export default function CompleteProfilePage() {
         );
       case 2:
         return (
-          <StepPersonalInfo
+          <StepInstagramPosts
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
@@ -119,7 +105,7 @@ export default function CompleteProfilePage() {
         );
       case 3:
         return (
-          <StepLanguages
+          <StepPersonalInfo
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
@@ -127,13 +113,21 @@ export default function CompleteProfilePage() {
         );
       case 4:
         return (
-          <StepSocialNetworks
+          <StepLanguages
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
           />
         );
       case 5:
+        return (
+          <StepSocialNetworks
+            formData={formData}
+            onUpdate={handleUpdateFormData}
+            onNext={handleNext}
+          />
+        );
+      case 6:
         return (
           <StepCategories
             formData={formData}
@@ -143,7 +137,7 @@ export default function CompleteProfilePage() {
             isFetchingCategories={isFetching}
           />
         );
-      case 6:
+      case 7:
         return (
           <StepCollaboration
             formData={formData}
@@ -151,7 +145,7 @@ export default function CompleteProfilePage() {
             onNext={handleNext}
           />
         );
-      case 7:
+      case 8:
         return (
           <StepPortfolio
             formData={formData}
@@ -159,7 +153,7 @@ export default function CompleteProfilePage() {
             onNext={handleNext}
           />
         );
-      case 8:
+      case 9:
         return (
           <StepReview
             categories={data?.allCategories.edges.map((edge) => edge.node)}

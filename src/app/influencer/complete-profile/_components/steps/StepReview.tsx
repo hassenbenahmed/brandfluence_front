@@ -6,6 +6,7 @@ import { ProfileFormData } from "../types";
 import SubmitButton from "@/components/shared/SubmitButton";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { Category } from "@/app/types";
+import { useProfileFormStore } from "@/stores/use-profile-form-store";
 
 interface Props {
   categories?: Category[];
@@ -21,6 +22,7 @@ export default function StepReview({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const { clearFormData } = useProfileFormStore();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,6 +43,8 @@ export default function StepReview({
 
       if (result.success) {
         setSuccess(true);
+        // Clear the form data from Zustand store after successful submission
+        clearFormData();
         setTimeout(onComplete, 2000);
       } else {
         setError(result.message || "Failed to save profile");

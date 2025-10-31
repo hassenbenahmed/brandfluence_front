@@ -45,6 +45,39 @@ export type ProfileFormData = {
     description: string;
     dateCreation: string;
   }>;
+  selectedReels: Array<{
+    id: string;
+    code: string;
+    videoUrl: string;
+    thumbnailUrl: string;
+    postName: string;
+    duration: number;
+    takenAt: string;
+    likes: number;
+    comments: number;
+    views: number;
+    username: string;
+    hashtags?: string[];
+  }>;
+  selectedPosts: Array<{
+    id: string;
+    code: string;
+    mediaType: "image" | "carousel" | "video";
+    imageUrl: string;
+    thumbnailUrl: string;
+    postName: string;
+    takenAt: string;
+    likes: number;
+    comments: number;
+    username: string;
+    carouselMedia?: Array<{
+      id: string;
+      imageUrl: string;
+      thumbnailUrl: string;
+      isVideo: boolean;
+    }>;
+    hashtags?: string[];
+  }>;
   collaborations: Array<{
     nomMarque: string;
     campagne: string;
