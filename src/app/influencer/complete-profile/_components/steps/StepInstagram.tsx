@@ -132,8 +132,13 @@ export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
                 onUpdate({
                   instagramData: null,
                   instagramUsername: "",
+                  pseudo: "",
                   selectedReels: [],
                   selectedPosts: [],
+                });
+                form.reset({
+                  instagramUsername: "",
+                  pseudo: "",
                 });
               }}
               className="text-slate-400 hover:text-emerald-400 text-sm underline"
