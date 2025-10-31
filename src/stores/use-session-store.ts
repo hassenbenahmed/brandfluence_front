@@ -1,9 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import Cookies from "js-cookie";
 
 interface SessionUser {
   email: string;
   exp: number;
+  role?: string;
+  isStaff?: boolean;
 }
 
 interface SessionState {
@@ -21,7 +24,13 @@ export const useSessionStore = create<SessionState>()(
       currentUser: null,
       setLoggedIn: (value) => set({ isLoggedIn: value }),
       setCurrentUser: (user) => set({ currentUser: user }),
-      signOut: () => set({ isLoggedIn: false, currentUser: null }),
+      signOut: () => {
+        // Clear all authentication cookies
+        Cookies.remove("token");
+        Cookies.remove("userRole");
+        Cookies.remove("isStaff");
+        set({ isLoggedIn: false, currentUser: null });
+      },
     }),
     {
       name: "session-storage",
