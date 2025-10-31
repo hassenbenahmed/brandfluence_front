@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Heart,
   MessageCircle,
@@ -89,13 +90,24 @@ export default function PostSelector({
   if (loading) {
     return (
       <div className="space-y-4">
-        <p className="text-slate-300 text-center">Loading Instagram posts...</p>
+        <div className="flex items-center justify-between">
+          <Skeleton className="h-4 w-64" />
+          <Skeleton className="h-6 w-24 rounded-full" />
+        </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[1, 2, 3, 4, 5, 6].map((i) => (
-            <div
+            <Card
               key={i}
-              className="aspect-square bg-slate-700 rounded-lg animate-pulse"
-            />
+              className="overflow-hidden bg-slate-700 border-slate-600"
+            >
+              <CardContent className="p-0">
+                <Skeleton className="aspect-square w-full" />
+                <div className="p-2">
+                  <Skeleton className="h-3 w-full mb-1" />
+                  <Skeleton className="h-3 w-3/4" />
+                </div>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
@@ -168,7 +180,10 @@ export default function PostSelector({
                   </div>
 
                   {/* Selection Checkbox */}
-                  <div className="absolute top-2 left-2">
+                  <div
+                    className="absolute top-2 left-2"
+                    onClick={(e) => e.stopPropagation()}
+                  >
                     <Checkbox
                       checked={isSelected}
                       onCheckedChange={() => togglePostSelection(post)}

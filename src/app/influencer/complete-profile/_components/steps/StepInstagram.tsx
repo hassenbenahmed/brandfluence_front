@@ -129,7 +129,7 @@ export default function StepInstagram({ formData, onUpdate, onNext }: Props) {
             <button
               type="button"
               onClick={() => {
-                onUpdate({ 
+                onUpdate({
                   instagramData: null,
                   instagramUsername: "",
                   selectedReels: [],

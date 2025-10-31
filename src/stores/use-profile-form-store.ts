@@ -38,11 +38,12 @@ export const useProfileFormStore = create<ProfileFormState>()(
 
       updateFormData: (updates) =>
         set((state) => ({
-          formData: { 
-            ...state.formData, 
+          formData: {
+            ...state.formData,
             ...updates,
             // Ensure selectedPosts is always an array
-            selectedPosts: updates.selectedPosts ?? state.formData.selectedPosts ?? [],
+            selectedPosts:
+              updates.selectedPosts ?? state.formData.selectedPosts ?? [],
           },
         })),
 

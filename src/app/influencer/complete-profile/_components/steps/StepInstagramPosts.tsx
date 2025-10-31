@@ -93,7 +93,7 @@ export default function StepInstagramPosts({
           handleSubmit();
         }}
       >
-        <div className="flex items-center justify-between pt-4">
+        <div className="flex flex-col items-start gap-4 justify-between">
           <p className="text-slate-400 text-sm">
             {(formData.selectedPosts || []).length === 0
               ? "You can skip this step if you prefer"

@@ -65,23 +65,7 @@ export default function StepPortfolio({ formData, onUpdate, onNext }: Props) {
         )}
       </div>
 
-      {/* Optional Portfolio Media Section */}
-      <div className="bg-slate-700/50 rounded-lg p-6 text-center border-2 border-dashed border-slate-600">
-        <p className="text-slate-400 mb-2">📸 Additional Portfolio Media</p>
-        <p className="text-slate-500 text-sm">
-          Coming soon - Add your best work (photos, campaigns, etc.)
-        </p>
-      </div>
-
-      {/* Optional Past Collaborations Section */}
-      <div className="bg-slate-700/50 rounded-lg p-6 text-center border-2 border-dashed border-slate-600">
-        <p className="text-slate-400 mb-2">🤝 Past Collaborations</p>
-        <p className="text-slate-500 text-sm">
-          Coming soon - Showcase your brand partnerships
-        </p>
-      </div>
-
-      <div className="flex items-center justify-between pt-4">
+      <div className="flex flex-col items-start gap-4 justify-between">
         <p className="text-sm text-slate-400">
           {selectedReels.length > 0
             ? `${selectedReels.length} reel${
