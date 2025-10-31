@@ -82,7 +82,7 @@ const LoginFormBody = () => {
     onSuccess: (data) => {
       const { email, exp } = data.tokenAuth.payload;
       const user = data.tokenAuth.user;
-      
+
       setLoggedIn(true);
       setCurrentUser({ email, exp });
       Cookies.set("token", data.tokenAuth.token, {
@@ -91,13 +91,13 @@ const LoginFormBody = () => {
         secure: NODE_ENV === "production",
         sameSite: "Strict",
       });
-      
+
       toast.success("Successfully logged in!");
-      
+
       // Redirection basée sur le rôle
       if (user.isStaff) {
         // Si c'est un admin, rediriger vers la page des catégories
-        window.location.href = "/admin/categories";
+        window.location.href = "/admin/category";
       } else {
         // Sinon, rediriger vers la page d'accueil
         window.location.href = "/";

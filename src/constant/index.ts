@@ -6,6 +6,8 @@ export const APP_COLOR: string = "#10B981";
 
 export const CATEGORIES_LIST_KEY = "categories_list";
 
+export const CATEGORIES_KEY = "categories";
+
 export const INFLUENCER_SERVICES = [
   "Showcase your portfolio and reach",
   "Connect with brands seeking partnerships",

@@ -7,19 +7,35 @@ const getHeaders = () => {
   const token = Cookies.get("token");
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
+    Accept: "application/json",
   };
 
   if (token) {
-    headers.Authorization = `Bearer ${token}`;
+    headers.Authorization = `JWT ${token}`;
   }
 
   return headers;
 };
 
+// Create client without initial headers
 export const graphqlClient = new GraphQLClient(NEXT_PUBLIC_API_URL, {
   credentials: "include",
-  headers: getHeaders(),
 });
+
+// Override the request method to include dynamic headers on each request
+const originalRequest = graphqlClient.request.bind(graphqlClient);
+graphqlClient.request = <T = any>(
+  document: any,
+  variables?: any,
+  requestHeaders?: any
+): Promise<T> => {
+  // Get fresh headers on each request
+  const headers = {
+    ...getHeaders(),
+    ...requestHeaders,
+  };
+  return originalRequest(document, variables, headers);
+};
 
 // Helper function to handle common GraphQL errors
 export function handleGraphQLError(error: any): Error {

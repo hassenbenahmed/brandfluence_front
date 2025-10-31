@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/select";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ITEMS_PER_PAGE } from "@/constant";
+import { CATEGORIES_KEY, ITEMS_PER_PAGE } from "@/constant";
 
 export default function Page() {
   const [page, setPage] = useSearchParamsState(
@@ -46,16 +46,28 @@ export default function Page() {
   );
 
   const { isFetching, data } = useQuery<DataType>({
-    queryKey: ["categories", page, search, isActiveFilter, orderBy],
-    queryFn: () =>
-      graphqlClient.request(QUERY, {
+    queryKey: [CATEGORIES_KEY, page, search, isActiveFilter, orderBy],
+    queryFn: () => {
+      const variables: any = {
         first: ITEMS_PER_PAGE,
         offset: (page - 1) * ITEMS_PER_PAGE,
-        nameIstartswith: search || undefined,
-        isActive:
-          isActiveFilter === "all" ? undefined : isActiveFilter === "true",
-        orderBy: orderBy,
-      }),
+      };
+
+      // Only add optional parameters if they have values
+      if (search) {
+        variables.name_Istartswith = search;
+      }
+
+      if (isActiveFilter !== "all") {
+        variables.is_active = isActiveFilter === "true";
+      }
+
+      if (orderBy) {
+        variables.order_by = orderBy;
+      }
+
+      return graphqlClient.request(QUERY, variables);
+    },
   });
 
   const options = [
@@ -187,8 +199,8 @@ query allCategories($isActive: Boolean, $offset: Int, $first: Int, $orderBy: Str
     isActive: $isActive
     offset: $offset
     first: $first
-    orderBy: $orderBy
-    nameIstartswith: $nameIstartswith
+    name_Icontains: $nameIstartswith
+    ordering: $orderBy
   ) {
     edges {
       node {
@@ -196,8 +208,8 @@ query allCategories($isActive: Boolean, $offset: Int, $first: Int, $orderBy: Str
         name
         description
         isActive
-        modified
         created
+        modified
       }
     }
     pageInfo {
