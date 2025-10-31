@@ -27,6 +27,7 @@ const LOGIN_MUTATION = `
                 emailVerified
                 isBanned
                 isVerifyByAdmin
+                isStaff
                 name
                 role
             }
@@ -43,14 +44,15 @@ interface LoginMutationResult {
       origIat: number;
     };
     refreshExpiresIn: number;
-  };
-  user: {
-    email: string;
-    emailVerified: boolean;
-    isBanned: boolean;
-    isVerifyByAdmin: boolean;
-    name: string;
-    role: string;
+    user: {
+      email: string;
+      emailVerified: boolean;
+      isBanned: boolean;
+      isVerifyByAdmin: boolean;
+      isStaff: boolean;
+      name: string;
+      role: string;
+    };
   };
 }
 
@@ -79,6 +81,8 @@ const LoginFormBody = () => {
     },
     onSuccess: (data) => {
       const { email, exp } = data.tokenAuth.payload;
+      const user = data.tokenAuth.user;
+      
       setLoggedIn(true);
       setCurrentUser({ email, exp });
       Cookies.set("token", data.tokenAuth.token, {
@@ -87,8 +91,17 @@ const LoginFormBody = () => {
         secure: NODE_ENV === "production",
         sameSite: "Strict",
       });
+      
       toast.success("Successfully logged in!");
-      window.location.href = "/";
+      
+      // Redirection basée sur le rôle
+      if (user.isStaff) {
+        // Si c'est un admin, rediriger vers la page des catégories
+        window.location.href = "/admin/categories";
+      } else {
+        // Sinon, rediriger vers la page d'accueil
+        window.location.href = "/";
+      }
     },
     onError: (error) => {
       setError(handleGraphQLError(error).message);

@@ -2,12 +2,23 @@ import { NEXT_PUBLIC_API_URL } from "@/config";
 import { GraphQLClient } from "graphql-request";
 import Cookies from "js-cookie";
 
+// Function to get headers dynamically
+const getHeaders = () => {
+  const token = Cookies.get("token");
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  
+  if (token) {
+    headers.Authorization = `JWT ${token}`;
+  }
+  
+  return headers;
+};
+
 export const graphqlClient = new GraphQLClient(NEXT_PUBLIC_API_URL, {
   credentials: "include",
-  headers: {
-    "Content-Type": "application/json",
-    Authorization: `JWT ${Cookies.get("token")}`,
-  },
+  headers: getHeaders(),
 });
 
 // Helper function to handle common GraphQL errors
