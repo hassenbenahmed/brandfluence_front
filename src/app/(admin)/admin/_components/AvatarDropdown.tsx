@@ -19,6 +19,11 @@ interface Props {
 export default function AvatarDropdown({ email, name }: Props) {
   const { signOut } = useSessionStore();
 
+  const loggout = () => {
+    signOut();
+    window.location.href = "/login";
+  };
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -57,7 +62,7 @@ export default function AvatarDropdown({ email, name }: Props) {
           <Button
             className="w-full bg-emerald-500 hover:bg-emerald-600 text-white"
             variant="default"
-            onClick={signOut}
+            onClick={loggout}
           >
             Logout
           </Button>

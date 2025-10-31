@@ -1,19 +1,24 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-// This function can be marked `async` if using `await` inside
-export function middleware(request: NextRequest) {
+// This function is what Next.js runs for every request handled by this proxy
+export function proxy(request: NextRequest) {
   const token = request.cookies.get("token")?.value;
   const { pathname } = request.nextUrl;
 
+  console.log("🔍 Proxy checking:", pathname, "| Has token:", !!token);
+
   // Public routes that don't require authentication
-  const publicRoutes = ["/", "/login", "/register", "/verify-email"];
-  const isPublicRoute = publicRoutes.some((route) =>
-    pathname.startsWith(route)
-  );
+  const publicRoutes = ["/login", "/register", "/verify-email"];
+  const isPublicRoute =
+    pathname === "/" || // Exact match for home page
+    publicRoutes.some((route) => pathname.startsWith(route));
+
+  console.log("📍 Is public route:", isPublicRoute, "| Pathname:", pathname);
 
   // If no token and trying to access protected route, redirect to login
   if (!token && !isPublicRoute) {
+    console.log("❌ No token, redirecting to login");
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("redirect", pathname);
     return NextResponse.redirect(loginUrl);
@@ -119,8 +124,11 @@ export const config = {
      * - _next/static (static files)
      * - _next/image (image optimization files)
      * - favicon.ico (favicon file)
-     * - public files (images, etc.)
      */
-    "/((?!api|_next/static|_next/image|favicon.ico|.*\\.png|.*\\.jpg|.*\\.jpeg|.*\\.gif|.*\\.svg).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico).*)",
+    // Explicitly include protected routes
+    "/admin/:path*",
+    "/influencer/:path*",
+    "/company/:path*",
   ],
 };
