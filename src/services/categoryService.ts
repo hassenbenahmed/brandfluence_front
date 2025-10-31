@@ -7,11 +7,11 @@ const makeRequest = async <T>(query: string, variables?: any): Promise<T> => {
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
-  
+
   if (token) {
-    headers.Authorization = `JWT ${token}`;
+    headers.Authorization = `Bearer ${token}`;
   }
-  
+
   return graphqlClient.request<T>(query, variables, headers);
 };
 
