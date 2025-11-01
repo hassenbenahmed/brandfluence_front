@@ -1,3 +1,6 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Navbar from "./_components/Navbar";
 import Sidebar from "./_components/Sidebar";
 
@@ -6,6 +9,12 @@ interface Props {
 }
 
 const InfluencerLayout = ({ children }: Props) => {
+  const pathname = usePathname();
+
+  if (pathname?.endsWith("/complete-profile")) {
+    return <main>{children}</main>;
+  }
+
   return (
     <div className="h-full bg-slate-950">
       <div className="h-20 md:pl-56 fixed inset-y-0 w-full z-50 bg-slate-900/95 backdrop-blur-sm border-b border-emerald-500/10">
