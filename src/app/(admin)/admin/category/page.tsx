@@ -82,7 +82,7 @@ export default function Page() {
           </h1>
         </div>
         <Button
-          onClick={() => router.push("/admin/category/create")}
+          onClick={() => router.push("/admin/category/addcategory")}
           className="bg-emerald-500 hover:bg-emerald-600 text-white border-0"
         >
           <Plus className="mr-2 h-4 w-4" />
