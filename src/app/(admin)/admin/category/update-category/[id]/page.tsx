@@ -13,6 +13,7 @@ const page = () => {
 
   const { isFetching, data } = useQuery<DataType>({
     queryKey: ["CATEGORIES_KEY", categoryId],
+    enabled: !!categoryId,
     queryFn: () => {
       return graphqlClient.request(QUERY, {
         id: categoryId,

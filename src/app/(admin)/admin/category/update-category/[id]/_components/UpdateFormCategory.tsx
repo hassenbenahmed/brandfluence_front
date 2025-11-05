@@ -10,10 +10,21 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { MutationCategorySchema } from "./schema";
+import { graphqlClient, handleGraphQLError } from "@/lib/graphql-client";
+import { toast } from "sonner";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CATEGORIES_KEY } from "@/constant";
+import { useRouter } from "next/navigation";
 
 interface Props {
   categoryId: string;
   category: Category | null;
+}
+
+interface UpdateCategoryMutationResult {
+  updateCategory: {
+    category: Category;
+  };
 }
 
 const UpdateFormCategory = ({ category, categoryId }: Props) => {
@@ -27,10 +38,36 @@ const UpdateFormCategory = ({ category, categoryId }: Props) => {
       isActive: category?.isActive || false,
     },
   });
+  const router = useRouter();
+  const queryClient = useQueryClient();
+
+  const mutation = useMutation<
+    UpdateCategoryMutationResult,
+    Error,
+    z.infer<typeof MutationCategorySchema>
+  >({
+    mutationFn: async (data) => {
+      return await graphqlClient.request<UpdateCategoryMutationResult>(
+        MUTATION_UPDATE_CATEGORY,
+        {
+          id: categoryId,
+          input: data,
+        }
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [CATEGORIES_KEY] });
+      toast.success("Successfully updated category!");
+      router.back();
+    },
+    onError: (error) => {
+      setError(handleGraphQLError(error).message);
+    },
+  });
 
   function onSubmit(values: z.infer<typeof MutationCategorySchema>) {
     setError(null);
-    // mutation.mutate(values);
+    mutation.mutate(values);
   }
 
   return (
@@ -61,105 +98,27 @@ const UpdateFormCategory = ({ category, categoryId }: Props) => {
 
         {error && <ErrorTriangle message={error} />}
 
-        <SubmitButton
-          //   isLoading={mutation.isPending}
-          loadingText="Signing in..."
-        >
-          Sign In
+        <SubmitButton isLoading={mutation.isPending} loadingText="Updating...">
+          Update Category
         </SubmitButton>
       </form>
     </Form>
-    // <form onSubmit={handleSubmit} className="space-y-6">
-    //   <div className="space-y-2">
-    //     <Label htmlFor="id" className="text-slate-300">
-    //       Category ID
-    //     </Label>
-    //     <Input
-    //       id="id"
-    //       value={categoryId || ""}
-    //       disabled
-    //       className="bg-slate-800 border-slate-700 text-slate-500"
-    //     />
-    //   </div>
-
-    //   <div className="space-y-2">
-    //     <Label htmlFor="name" className="text-slate-300">
-    //       Category Name <span className="text-red-400">*</span>
-    //     </Label>
-    //     <Input
-    //       id="name"
-    //       name="name"
-    //       value={formData.name}
-    //       onChange={handleInputChange}
-    //       placeholder="e.g., Fashion, Technology, Lifestyle"
-    //       className="bg-slate-800 border-slate-700 text-white"
-    //       required
-    //       disabled={isSubmitting || isDeleting}
-    //     />
-    //   </div>
-
-    //   <div className="space-y-2">
-    //     <Label htmlFor="description" className="text-slate-300">
-    //       Description
-    //     </Label>
-    //     <Textarea
-    //       id="description"
-    //       name="description"
-    //       value={formData.description}
-    //       onChange={handleInputChange}
-    //       placeholder="Enter category description..."
-    //       className="bg-slate-800 border-slate-700 text-white min-h-[120px]"
-    //     />
-    //   </div>
-
-    //   <div className="flex items-center space-x-2">
-    //     <Checkbox
-    //       id="isActive"
-    //       checked={formData.isActive}
-    //       onCheckedChange={(checked) =>
-    //         setFormData((prev) => ({
-    //           ...prev,
-    //           isActive: checked as boolean,
-    //         }))
-    //       }
-    //       disabled={isSubmitting || isDeleting}
-    //       className="border-slate-700 data-[state=checked]:bg-emerald-500 data-[state=checked]:border-emerald-500"
-    //     />
-    //     <Label htmlFor="isActive" className="text-slate-300 cursor-pointer">
-    //       Active (Category will be visible to users)
-    //     </Label>
-    //   </div>
-
-    //   <div className="flex gap-4 pt-4">
-    //     <Button
-    //       type="submit"
-    //       disabled={isSubmitting || isDeleting || isLoading}
-    //       className="bg-emerald-500 hover:bg-emerald-600 text-white disabled:opacity-50"
-    //     >
-    //       {isSubmitting ? (
-    //         <>
-    //           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-    //           Updating...
-    //         </>
-    //       ) : (
-    //         <>
-    //           <Save className="mr-2 h-4 w-4" />
-    //           Update Category
-    //         </>
-    //       )}
-    //     </Button>
-    //     <Button
-    //       type="button"
-    //       variant="outline"
-    //       onClick={() => router.push("/admin/category")}
-    //       disabled={isSubmitting || isDeleting}
-    //       className="border-slate-700 text-slate-300 hover:bg-slate-800 hover:text-white disabled:opacity-50"
-    //     >
-    //       Cancel
-    //     </Button>
-    //   </div>
-    // </form>
   );
 };
 
 export default UpdateFormCategory;
+
+const MUTATION_UPDATE_CATEGORY = `
+mutation UpdateCategory($id: ID!, $input: UpdateCategoryInput!) {
+  updateCategory(id: $id, input: $input) {
+    category {
+      created
+      description
+      id
+      isActive
+      modified
+      name
+    }
+  }
+}
+`;
