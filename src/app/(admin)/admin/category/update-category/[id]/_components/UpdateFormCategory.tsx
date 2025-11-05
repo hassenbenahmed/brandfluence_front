@@ -61,6 +61,7 @@ const UpdateFormCategory = ({ category, categoryId }: Props) => {
       router.back();
     },
     onError: (error) => {
+      toast.error("Failed to update category status.");
       setError(handleGraphQLError(error).message);
     },
   });

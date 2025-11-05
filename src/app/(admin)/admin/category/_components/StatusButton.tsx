@@ -7,11 +7,21 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Ban, Check, CheckCircle2 } from "lucide-react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { graphqlClient } from "@/lib/graphql-client";
+import { CATEGORIES_KEY } from "@/constant";
+import { toast } from "sonner";
+import { Category } from "@/app/types";
 
 interface Props {
   id: string;
   isActive: boolean;
+}
+
+interface PatchCategoryMutationResult {
+  patchCategory: {
+    category: Category;
+  };
 }
 
 const options = [
@@ -31,39 +41,36 @@ export default function StatusButton({ isActive, id }: Props) {
   const [open, setOpen] = useState<boolean>(false);
   const [selectedValue, setSelectedValue] = useState<boolean>(isActive);
   const queryClient = useQueryClient();
-  const isPending = false;
 
-  //   const { mutate, isPending } = useMutation({
-  //     mutationFn: ({ isActive }: { isActive: boolean }) => {
-  //       return apiClient.patch(`/equipment/patch/${id}`, { isActive: isActive });
-  //     },
-  //     onSuccess: (data) => {
-  //         if (data.data.success) {
-  //           toast({
-  //             title: "Equipment updated successfully",
-  //           });
-  //           queryClient.invalidateQueries({ queryKey: ["equipments", id] });
-  //           setOpen(false);
-  //         } else {
-  //           toast({
-  //             title: "Failed to update equipment",
-  //             variant: "success",
-  //           });
-  //           setOpen(false);
-  //         }
-  //     },
-  //     onError: (error) => {
-  //       toast({
-  //         title: "Failed to update equipment",
-  //         variant: "error",
-  //       });
-  //       console.error("Failed", error);
-  //     },
-  //   });
+  const mutation = useMutation<
+    PatchCategoryMutationResult,
+    Error,
+    { isActive: boolean }
+  >({
+    mutationFn: async (data) => {
+      return await graphqlClient.request<PatchCategoryMutationResult>(
+        MUTATION_PATCH_CATEGORY,
+        {
+          id: id,
+          input: {
+            isActive: data.isActive,
+          },
+        }
+      );
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [CATEGORIES_KEY, id] });
+      toast.success("Successfully updated category!");
+    },
+    onError: () => {
+      toast.error("Failed to update category status.");
+    },
+  });
 
   const handleFilterChange = (value: boolean) => {
     setSelectedValue(value);
-    // mutate({ isActive: value });
+    mutation.mutate({ isActive: value });
+    setOpen(false);
   };
 
   return (
@@ -78,7 +85,7 @@ export default function StatusButton({ isActive, id }: Props) {
                 ? "bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
                 : "bg-rose-500/10 text-rose-400 hover:bg-rose-500/20"
             )}
-            disabled={isPending}
+            disabled={mutation.isPending}
           >
             {selectedValue ? (
               <CheckCircle2 className="size-5 text-emerald-400" />
@@ -98,7 +105,7 @@ export default function StatusButton({ isActive, id }: Props) {
                     ? "text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20"
                     : "text-rose-400 bg-rose-500/10 hover:bg-rose-500/20"
                 )}
-                disabled={isPending}
+                disabled={mutation.isPending}
                 onClick={() => handleFilterChange(option.id)}
               >
                 {option.icon}
@@ -121,3 +128,18 @@ export default function StatusButton({ isActive, id }: Props) {
     </div>
   );
 }
+
+const MUTATION_PATCH_CATEGORY = `
+mutation PatchCategory($id: ID!, $input: PatchCategoryInput!) {
+  patchCategory(id: $id, input: $input) {
+    category {
+      created
+      description
+      id
+      isActive
+      modified
+      name
+    }
+  }
+}
+`;
