@@ -6,7 +6,7 @@ import Image from "next/image";
 interface Props {
   active: string;
   setActiveTab: (tab: string) => void;
-  data: Influencer;
+  data: Influencer | null;
 }
 const InfluencerProfileContentTabSection = (props: Props) => {
   const { active, setActiveTab, data } = props;
@@ -21,7 +21,7 @@ const InfluencerProfileContentTabSection = (props: Props) => {
               : "text-slate-400"
           }`}
         >
-          Posts ({data.instagramPosts.length})
+          Posts ({data?.instagramPosts.length})
         </button>
         <button
           onClick={() => setActiveTab("reels")}
@@ -31,14 +31,14 @@ const InfluencerProfileContentTabSection = (props: Props) => {
               : "text-slate-400"
           }`}
         >
-          Reels ({data.instagramReels.length})
+          Reels ({data?.instagramReels.length})
         </button>
       </div>
 
       {/* Posts Grid */}
       {active === "posts" && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {data.instagramPosts.map((post) => (
+          {data?.instagramPosts.map((post) => (
             <Card
               key={post.id}
               className="bg-slate-800 border-slate-700 overflow-hidden hover:border-green-400 transition-colors group cursor-pointer"
@@ -49,6 +49,7 @@ const InfluencerProfileContentTabSection = (props: Props) => {
                   alt={post.postName}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform"
+                  unoptimized
                 />
               </div>
               <div className="p-4">
@@ -75,7 +76,7 @@ const InfluencerProfileContentTabSection = (props: Props) => {
       {active === "reels" && (
         <div className="relative">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {data.instagramReels.map((reel) => (
+            {data?.instagramReels.map((reel) => (
               <Card
                 key={reel.id}
                 className="bg-slate-800 border-slate-700 overflow-hidden hover:border-green-400 transition-colors group cursor-pointer"
@@ -86,6 +87,7 @@ const InfluencerProfileContentTabSection = (props: Props) => {
                     alt="Reel"
                     fill
                     className="object-cover group-hover:scale-105 transition-transform"
+                    unoptimized
                   />
                   <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition-colors">
                     <Play size={48} className="text-green-400 fill-green-400" />

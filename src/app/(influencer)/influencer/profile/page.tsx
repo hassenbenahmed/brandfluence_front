@@ -57,21 +57,27 @@ export default function InfluencerProfile() {
       </header>
 
       <div className="max-w-6xl mx-auto px-4 py-8">
-        <InfluencerProfileHeaderSection data={data!.myInfluencerProfile} />
+        <InfluencerProfileHeaderSection
+          data={data?.myInfluencerProfile || null}
+        />
 
-        <InfluencerProfileNicheSection data={data!.myInfluencerProfile} />
+        <InfluencerProfileNicheSection
+          data={data?.myInfluencerProfile || null}
+        />
 
         <InfluencerProfileContentTabSection
-          data={data!.myInfluencerProfile}
+          data={data?.myInfluencerProfile || null}
           active={activeTab}
           setActiveTab={setActiveTab}
         />
 
         <InfluencerProfileSocialNetworkSection
-          data={data!.myInfluencerProfile}
+          data={data?.myInfluencerProfile || null}
         />
 
-        <InfluencerProfileContentTypeSection data={data!.myInfluencerProfile} />
+        <InfluencerProfileContentTypeSection
+          data={data?.myInfluencerProfile || null}
+        />
       </div>
     </section>
   );

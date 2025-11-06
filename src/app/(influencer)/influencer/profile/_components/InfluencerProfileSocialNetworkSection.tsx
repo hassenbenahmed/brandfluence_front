@@ -2,7 +2,7 @@ import { Influencer } from "@/app/types";
 import { Button } from "@/components/ui/button";
 
 interface Props {
-  data: Influencer;
+  data: Influencer | null;
 }
 const InfluencerProfileSocialNetworkSection = (props: Props) => {
   const { data } = props;
@@ -11,7 +11,7 @@ const InfluencerProfileSocialNetworkSection = (props: Props) => {
     <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 mb-8">
       <h2 className="text-2xl font-bold text-white mb-6">Social Networks</h2>
       <div className="space-y-4">
-        {data.reseauxSociaux.map((network, idx) => (
+        {data?.reseauxSociaux.map((network, idx) => (
           <div key={idx} className="bg-slate-700/50 rounded-lg p-4">
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-lg font-semibold text-green-400">

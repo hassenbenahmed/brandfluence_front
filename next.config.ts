@@ -9,8 +9,15 @@ const nextConfig: NextConfig = {
         port: "",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "**.cdninstagram.com",
+        port: "",
+        pathname: "/**",
+      },
     ],
-    domains: ["scontent-vie1-1.cdninstagram.com"],
+    // Disable image optimization for Instagram CDN to avoid 403 errors
+    unoptimized: false,
   },
 };
 
