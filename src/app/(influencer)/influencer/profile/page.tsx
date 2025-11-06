@@ -1,211 +1,411 @@
 "use client";
 
-import { Card } from "@/components/ui/card";
+import { useState } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Calendar,
-  Edit,
-  Instagram,
-  Youtube,
-  Twitter,
-  Globe,
-} from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Heart, MessageCircle, Play } from "lucide-react";
+import InfluencerProfileStat from "./_components/InfluencerProfileStat";
+import InfluencerProfileLanguageChip from "./_components/InfluencerProfileLanguageChip";
 
-const ProfilePage = () => {
-  // Mock data - replace with real data from your API
-  const influencer = {
-    name: "Jane Doe",
-    email: "jane.doe@example.com",
-    phone: "+1 234 567 8900",
-    location: "Los Angeles, CA",
-    joinDate: "January 2024",
-    bio: "Fashion & Lifestyle influencer passionate about sustainable living and authentic brand partnerships.",
-    avatar: "",
-    categories: ["Fashion", "Lifestyle", "Beauty"],
-    socialMedia: {
-      instagram: "@janedoe",
-      youtube: "JaneDoeVlogs",
-      twitter: "@janedoe",
-      website: "janedoe.com",
-    },
-    stats: {
-      followers: "284K",
-      engagementRate: "4.8%",
-      avgViews: "125K",
-      campaigns: 12,
-    },
+export default function InfluencerProfile() {
+  const [activeTab, setActiveTab] = useState("posts");
+  const [currentCarouselIndex, setCurrentCarouselIndex] = useState(0);
+
+  // Mock data from the JSON
+  const profileData = {
+    pseudo: "Dalel🦋",
+    instagramUsername: "dalel__dalou",
+    biography:
+      "📍 Créatrice de contenu | Tunisie  \n🎥 Lifestyle • Mode • Vlogs  \n💖 Spread good vibes only  ♊️\n💌 Collabs & pro : dalelloussaief9@gmail.com",
+    localisation: "Korba, Tunisia",
+    profileImage:
+      "https://res.cloudinary.com/dnvjmv2ve/image/upload/v1761941097/vghfjwm2hswh04puo52n.jpg",
+    disponibiliteCollaboration: "DISPONIBLE",
+    langues: ["Italian", "Chinese"],
+    typeContenu: ["Stories", "Live", "Photo", "Video"],
+    reseauxSociaux: [
+      {
+        plateforme: "INSTAGRAM",
+        nombreAbonnes: 3200,
+        tauxEngagement: 50,
+        moyenneLikes: 155,
+        moyenneCommentaires: 15,
+        moyenneVues: 158,
+        frequencePublication: "HEBDOMADAIRE",
+        urlProfil: "https://instagram.com/dalel__dalou",
+      },
+    ],
+    selectedCategories: [
+      {
+        name: "Lifestyle",
+        description: "Daily vlogs, life hacks, and personal experiences",
+      },
+      {
+        name: "Luxury Travel",
+        description: "High-end travel experiences and luxury destinations",
+      },
+      {
+        name: "Gaming",
+        description: "Video games, gaming content, and esports",
+      },
+      {
+        name: "Photography",
+        description: "Photography tips, camera reviews, and editing tutorials",
+      },
+    ],
+    instagramPosts: [
+      {
+        id: "post1",
+        imageUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.82787-15/558081349_18157892491381017_5231046030362107706_n.jpg",
+        likes: 27,
+        comments: 0,
+        postName: "🫣🫣🫣🤫🤫 #GeminiByGoogle #FutureOfAI",
+        code: "DPQ2j4ziBrI",
+      },
+      {
+        id: "post2",
+        imageUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.82787-15/550858056_18156064084381017_7767524244099972624_n.jpg",
+        likes: 4,
+        comments: 0,
+        postName: "⏳⏳⏳⏲️ #Time #Moment",
+        code: "DOtFOs-iKeP",
+      },
+      {
+        id: "post3",
+        imageUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.82787-15/548248078_18155701423381017_2370617340472802974_n.jpg",
+        likes: 39,
+        comments: 3,
+        postName: "✨ Vivre chaque instant comme une œuvre d'art",
+        code: "DOmUDd0CAu9",
+      },
+      {
+        id: "post4",
+        imageUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.82787-15/526028747_18151288657381017_3432540831530290470_n.jpg",
+        likes: 23,
+        comments: 2,
+        postName: "Sois toi-même. Les autres sont déjà pris 🦋",
+        code: "DMswbDetjua",
+      },
+    ],
+    instagramReels: [
+      {
+        id: "reel1",
+        thumbnailUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.71878-15/497299153_1167070598796998_1093947224660197718_n.jpg",
+        views: 259,
+        likes: 7,
+        code: "DJjc-VFIZ5s",
+      },
+      {
+        id: "reel2",
+        thumbnailUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.75761-15/471795686_18131017345381017_5825164728690157755_n.jpg",
+        views: 376,
+        likes: 21,
+        code: "DENLuC-IOfX",
+      },
+      {
+        id: "reel3",
+        thumbnailUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.71878-15/503126005_1014448724002869_1177445840005127286_n.jpg",
+        views: 514,
+        likes: 37,
+        code: "C5VpIJ0oKo0",
+      },
+      {
+        id: "reel4",
+        thumbnailUrl:
+          "https://scontent-vie1-1.cdninstagram.com/v/t51.71878-15/496449444_1677125463171586_5046877668900992105_n.jpg",
+        views: 308,
+        likes: 21,
+        code: "C4TqS9ZrodI",
+      },
+    ],
+  };
+
+  const handlePrevious = () => {
+    setCurrentCarouselIndex((prev) =>
+      prev === 0 ? profileData.instagramReels.length - 1 : prev - 1
+    );
+  };
+
+  const handleNext = () => {
+    setCurrentCarouselIndex((prev) =>
+      prev === profileData.instagramReels.length - 1 ? 0 : prev + 1
+    );
   };
 
   return (
-    <div className="space-y-6 max-w-5xl">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-white">My Profile</h1>
-          <p className="text-slate-400 mt-1">
-            Manage your profile and public information
-          </p>
+    <section className="min-h-screen pageBackgroundColor">
+      {/* Header */}
+      <header className="bg-slate-800 border-b border-slate-700 sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+          <h1 className="text-xl font-bold text-green-400">Profile</h1>
+          <Button
+            variant="outline"
+            className="border-slate-600 text-slate-300 hover:bg-slate-700 bg-transparent"
+          >
+            Edit Profile
+          </Button>
         </div>
-        <Button className="bg-emerald-600 hover:bg-emerald-700">
-          <Edit className="w-4 h-4 mr-2" />
-          Edit Profile
-        </Button>
-      </div>
+      </header>
 
-      {/* Profile Overview Card */}
-      <Card className="bg-slate-800/50 border-slate-700">
-        <div className="p-6">
-          <div className="flex flex-col md:flex-row gap-6">
-            <Avatar className="w-32 h-32">
-              <AvatarImage src={influencer.avatar} />
-              <AvatarFallback className="bg-emerald-600 text-white text-3xl">
-                {influencer.name
-                  .split(" ")
-                  .map((n) => n[0])
-                  .join("")}
-              </AvatarFallback>
-            </Avatar>
-            <div className="flex-1 space-y-4">
-              <div>
-                <h2 className="text-2xl font-bold text-white">
-                  {influencer.name}
-                </h2>
-                <p className="text-slate-400 mt-2">{influencer.bio}</p>
+      <div className="max-w-6xl mx-auto px-4 py-8">
+        {/* Profile Header Section */}
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">
+          <div className="flex flex-col md:flex-row gap-8">
+            {/* Profile Image */}
+            <div className="flex-shrink-0">
+              <div className="relative w-40 h-40 rounded-full overflow-hidden border-4 border-green-400">
+                <Image
+                  src={profileData.profileImage || "/placeholder.svg"}
+                  alt={profileData.pseudo}
+                  fill
+                  className="object-cover"
+                />
               </div>
-              <div className="flex flex-wrap gap-2">
-                {influencer.categories.map((category) => (
-                  <Badge
-                    key={category}
-                    className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30"
-                  >
-                    {category}
-                  </Badge>
+            </div>
+
+            {/* Profile Info */}
+            <div className="flex-1">
+              <div className="flex items-center gap-4 mb-4">
+                <h1 className="text-3xl font-bold text-white">
+                  {profileData.pseudo}
+                </h1>
+                <span className="bg-green-400 text-slate-900 px-4 py-1 rounded-full text-sm font-semibold">
+                  {profileData.disponibiliteCollaboration}
+                </span>
+              </div>
+              <p className="text-slate-400 mb-2">
+                @{profileData.instagramUsername}
+              </p>
+              <p className="text-slate-300 mb-4 whitespace-pre-line">
+                {profileData.biography}
+              </p>
+
+              {/* Stats */}
+              <div className="grid grid-cols-3 gap-4 mb-4">
+                <InfluencerProfileStat
+                  label="Followers"
+                  value={profileData.reseauxSociaux[0]?.nombreAbonnes.toString()}
+                />
+                <InfluencerProfileStat
+                  label="Engagement Rate"
+                  value={`${profileData.reseauxSociaux[0]?.tauxEngagement}%`}
+                />
+                <InfluencerProfileStat
+                  label="Avg. Likes"
+                  value={profileData.reseauxSociaux[0]?.moyenneLikes.toString()}
+                />
+              </div>
+
+              {/* Languages & Content */}
+              <div className="flex flex-wrap gap-2 mb-4">
+                {profileData.langues.map((lang) => (
+                  <InfluencerProfileLanguageChip key={lang} label={lang} />
                 ))}
               </div>
             </div>
           </div>
         </div>
-      </Card>
 
-      {/* Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="bg-slate-800/50 border-slate-700">
-          <div className="p-4">
-            <p className="text-slate-400 text-sm">Total Followers</p>
-            <p className="text-2xl font-bold text-white mt-1">
-              {influencer.stats.followers}
-            </p>
+        {/* Niches Section */}
+        <div className="mb-8">
+          <h2 className="text-2xl font-bold text-white mb-4">
+            Niches & Expertise
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {profileData.selectedCategories.map((category, idx) => (
+              <Card key={idx} className="bg-slate-800 border-slate-700 p-4">
+                <h3 className="text-lg font-semibold text-green-400 mb-2">
+                  {category.name}
+                </h3>
+                <p className="text-slate-400 text-sm">{category.description}</p>
+              </Card>
+            ))}
           </div>
-        </Card>
-        <Card className="bg-slate-800/50 border-slate-700">
-          <div className="p-4">
-            <p className="text-slate-400 text-sm">Engagement Rate</p>
-            <p className="text-2xl font-bold text-white mt-1">
-              {influencer.stats.engagementRate}
-            </p>
+        </div>
+
+        {/* Content Tabs */}
+        <div className="mb-8">
+          <div className="flex gap-4 border-b border-slate-700 mb-6">
+            <button
+              onClick={() => setActiveTab("posts")}
+              className={`pb-3 px-2 font-semibold transition-colors ${
+                activeTab === "posts"
+                  ? "text-green-400 border-b-2 border-green-400"
+                  : "text-slate-400"
+              }`}
+            >
+              Posts ({profileData.instagramPosts.length})
+            </button>
+            <button
+              onClick={() => setActiveTab("reels")}
+              className={`pb-3 px-2 font-semibold transition-colors ${
+                activeTab === "reels"
+                  ? "text-green-400 border-b-2 border-green-400"
+                  : "text-slate-400"
+              }`}
+            >
+              Reels ({profileData.instagramReels.length})
+            </button>
           </div>
-        </Card>
-        <Card className="bg-slate-800/50 border-slate-700">
-          <div className="p-4">
-            <p className="text-slate-400 text-sm">Avg. Views</p>
-            <p className="text-2xl font-bold text-white mt-1">
-              {influencer.stats.avgViews}
-            </p>
+
+          {/* Posts Grid */}
+          {activeTab === "posts" && (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {profileData.instagramPosts.map((post) => (
+                <Card
+                  key={post.id}
+                  className="bg-slate-800 border-slate-700 overflow-hidden hover:border-green-400 transition-colors group cursor-pointer"
+                >
+                  <div className="relative h-48 w-full overflow-hidden bg-slate-700">
+                    <Image
+                      src={post.imageUrl || "/placeholder.svg"}
+                      alt={post.postName}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <p className="text-slate-300 text-sm line-clamp-2 mb-3">
+                      {post.postName}
+                    </p>
+                    <div className="flex items-center gap-4 text-slate-400 text-sm">
+                      <div className="flex items-center gap-1">
+                        <Heart size={16} />
+                        <span>{post.likes}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MessageCircle size={16} />
+                        <span>{post.comments}</span>
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          )}
+
+          {/* Reels Carousel */}
+          {activeTab === "reels" && (
+            <div className="relative">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {profileData.instagramReels.map((reel) => (
+                  <Card
+                    key={reel.id}
+                    className="bg-slate-800 border-slate-700 overflow-hidden hover:border-green-400 transition-colors group cursor-pointer"
+                  >
+                    <div className="relative h-48 w-full overflow-hidden bg-slate-700">
+                      <Image
+                        src={reel.thumbnailUrl || "/placeholder.svg"}
+                        alt="Reel"
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform"
+                      />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/50 transition-colors">
+                        <Play
+                          size={48}
+                          className="text-green-400 fill-green-400"
+                        />
+                      </div>
+                    </div>
+                    <div className="p-4">
+                      <div className="flex items-center gap-4 text-slate-400 text-sm">
+                        <div className="flex items-center gap-1">
+                          <Heart size={16} />
+                          <span>{reel.likes}</span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          <Play size={16} />
+                          <span>{reel.views}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Social Networks */}
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6 mb-8">
+          <h2 className="text-2xl font-bold text-white mb-6">
+            Social Networks
+          </h2>
+          <div className="space-y-4">
+            {profileData.reseauxSociaux.map((network, idx) => (
+              <div key={idx} className="bg-slate-700/50 rounded-lg p-4">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-semibold text-green-400">
+                    {network.plateforme}
+                  </h3>
+                  <Button
+                    size="sm"
+                    className="bg-green-600 hover:bg-green-700 text-white"
+                    onClick={() => window.open(network.urlProfil, "_blank")}
+                  >
+                    Visit Profile
+                  </Button>
+                </div>
+                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+                  <div>
+                    <p className="text-slate-400 text-sm">Followers</p>
+                    <p className="text-xl font-bold text-white">
+                      {network.nombreAbonnes.toLocaleString()}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-400 text-sm">Engagement</p>
+                    <p className="text-xl font-bold text-green-400">
+                      {network.tauxEngagement}%
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-400 text-sm">Avg. Likes</p>
+                    <p className="text-xl font-bold text-white">
+                      {network.moyenneLikes}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-400 text-sm">Avg. Comments</p>
+                    <p className="text-xl font-bold text-white">
+                      {network.moyenneCommentaires}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-slate-400 text-sm">Frequency</p>
+                    <p className="text-xl font-bold text-white">
+                      {network.frequencePublication}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-        </Card>
-        <Card className="bg-slate-800/50 border-slate-700">
-          <div className="p-4">
-            <p className="text-slate-400 text-sm">Campaigns</p>
-            <p className="text-2xl font-bold text-white mt-1">
-              {influencer.stats.campaigns}
-            </p>
+        </div>
+
+        {/* Content Types */}
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-6">
+          <h2 className="text-2xl font-bold text-white mb-4">Content Types</h2>
+          <div className="flex flex-wrap gap-3">
+            {profileData.typeContenu.map((type) => (
+              <span
+                key={type}
+                className="bg-green-600 text-white px-4 py-2 rounded-lg font-semibold"
+              >
+                {type}
+              </span>
+            ))}
           </div>
-        </Card>
+        </div>
       </div>
-
-      {/* Contact Information */}
-      <Card className="bg-slate-800/50 border-slate-700">
-        <div className="p-6">
-          <h3 className="text-xl font-semibold text-white mb-4">
-            Contact Information
-          </h3>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
-              <Mail className="w-5 h-5 text-emerald-400" />
-              <div>
-                <p className="text-slate-400 text-xs">Email</p>
-                <p className="text-white">{influencer.email}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
-              <Phone className="w-5 h-5 text-emerald-400" />
-              <div>
-                <p className="text-slate-400 text-xs">Phone</p>
-                <p className="text-white">{influencer.phone}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
-              <MapPin className="w-5 h-5 text-emerald-400" />
-              <div>
-                <p className="text-slate-400 text-xs">Location</p>
-                <p className="text-white">{influencer.location}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg">
-              <Calendar className="w-5 h-5 text-emerald-400" />
-              <div>
-                <p className="text-slate-400 text-xs">Member Since</p>
-                <p className="text-white">{influencer.joinDate}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Card>
-
-      {/* Social Media */}
-      <Card className="bg-slate-800/50 border-slate-700">
-        <div className="p-6">
-          <h3 className="text-xl font-semibold text-white mb-4">
-            Social Media Accounts
-          </h3>
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-colors cursor-pointer">
-              <Instagram className="w-5 h-5 text-pink-400" />
-              <div>
-                <p className="text-slate-400 text-xs">Instagram</p>
-                <p className="text-white">{influencer.socialMedia.instagram}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-colors cursor-pointer">
-              <Youtube className="w-5 h-5 text-red-400" />
-              <div>
-                <p className="text-slate-400 text-xs">YouTube</p>
-                <p className="text-white">{influencer.socialMedia.youtube}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-colors cursor-pointer">
-              <Twitter className="w-5 h-5 text-blue-400" />
-              <div>
-                <p className="text-slate-400 text-xs">Twitter</p>
-                <p className="text-white">{influencer.socialMedia.twitter}</p>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 p-3 bg-slate-700/50 rounded-lg hover:bg-slate-700 transition-colors cursor-pointer">
-              <Globe className="w-5 h-5 text-emerald-400" />
-              <div>
-                <p className="text-slate-400 text-xs">Website</p>
-                <p className="text-white">{influencer.socialMedia.website}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Card>
-    </div>
+    </section>
   );
-};
-
-export default ProfilePage;
+}
