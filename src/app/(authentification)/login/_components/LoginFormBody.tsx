@@ -105,6 +105,13 @@ const LoginFormBody = () => {
         sameSite: "Strict",
       });
 
+      Cookies.set("refreshToken", data.tokenAuth.refreshExpiresIn.toString(), {
+        expires: new Date(exp * 1000),
+        path: "/",
+        secure: NODE_ENV === "production",
+        sameSite: "Strict",
+      });
+
       toast.success("Successfully logged in!");
 
       const urlParams = new URLSearchParams(window.location.search);

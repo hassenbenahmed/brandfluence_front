@@ -49,6 +49,7 @@ export type Influencer = {
   biography: string;
   localisation?: string;
   profileImage?: string;
+  images: ImageType[];
   disponibiliteCollaboration?: string;
   langues: string[];
   typeContenu: string[];
@@ -56,6 +57,13 @@ export type Influencer = {
   selectedCategories: Category[];
   instagramPosts: InstagramPost[];
   instagramReels: InstagramReel[];
+};
+
+export type ImageType = {
+  id: string;
+  url: string;
+  isDefault: boolean;
+  isPublic: boolean;
 };
 
 export type InfluencerReseauxSociaux = {

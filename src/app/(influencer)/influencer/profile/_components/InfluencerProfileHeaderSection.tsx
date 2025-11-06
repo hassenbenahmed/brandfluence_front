@@ -13,7 +13,10 @@ const InfluencerProfileHeaderSection = (props: Props) => {
     <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">
       <div className="flex flex-col md:flex-row gap-8">
         <Avatar className="size-36">
-          <AvatarImage src={data?.profileImage} alt="influencer-profile" />
+          <AvatarImage
+            src={data?.images.find((e) => e.isDefault && e.isPublic)?.url}
+            alt="influencer-profile"
+          />
           <AvatarFallback>
             {data?.pseudo.substring(0, 2).toUpperCase()}
           </AvatarFallback>
