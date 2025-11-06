@@ -1,8 +1,8 @@
 "use client";
 
 import { useSessionStore } from "@/stores/use-session-store";
-import AvatarDropdown from "../../(admin)/admin/_components/AvatarDropdown";
 import MobileSidebar from "./MobileSidebar";
+import AvatarDropdown from "@/app/(admin)/admin/_components/AvatarDropdown";
 
 const Navbar = () => {
   const { currentUser } = useSessionStore();

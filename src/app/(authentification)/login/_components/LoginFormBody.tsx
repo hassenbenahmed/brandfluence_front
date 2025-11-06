@@ -91,7 +91,6 @@ const LoginFormBody = () => {
         isStaff: user.isStaff,
       });
 
-      // Store token
       Cookies.set("token", data.tokenAuth.token, {
         expires: new Date(exp * 1000),
         path: "/",
@@ -99,15 +98,7 @@ const LoginFormBody = () => {
         sameSite: "Strict",
       });
 
-      // Store user role and staff status for middleware
       Cookies.set("userRole", user.role, {
-        expires: new Date(exp * 1000),
-        path: "/",
-        secure: NODE_ENV === "production",
-        sameSite: "Strict",
-      });
-
-      Cookies.set("isStaff", user.isStaff.toString(), {
         expires: new Date(exp * 1000),
         path: "/",
         secure: NODE_ENV === "production",
@@ -116,22 +107,18 @@ const LoginFormBody = () => {
 
       toast.success("Successfully logged in!");
 
-      // Redirection basée sur le rôle (handled by middleware)
-      // Check if there's a redirect parameter
       const urlParams = new URLSearchParams(window.location.search);
       const redirectTo = urlParams.get("redirect");
 
       if (redirectTo) {
         window.location.href = redirectTo;
       } else if (user.isStaff) {
-        // Si c'est un admin, rediriger vers la page des catégories
         window.location.href = "/admin/category";
-      } else if (user.role === "influencer") {
+      } else if (user.role === "INFLUENCER") {
         window.location.href = "/influencer";
-      } else if (user.role === "company") {
+      } else if (user.role === "COMPANY") {
         window.location.href = "/company";
       } else {
-        // Sinon, rediriger vers la page d'accueil
         window.location.href = "/";
       }
     },
