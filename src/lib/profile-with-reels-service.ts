@@ -5,7 +5,7 @@
 
 import { graphqlClient } from "@/lib/graphql-client";
 import { InstagramReel } from "@/app/types";
-import { ProfileFormData } from "@/app/influencer/complete-profile/_components/types";
+import { ProfileFormData } from "@/app/(influencer)/influencer/complete-profile/_components/types";
 
 // ============================================
 // GraphQL MUTATIONS

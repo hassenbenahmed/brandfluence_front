@@ -1,6 +1,6 @@
+import { ProfileFormData } from "@/app/(influencer)/influencer/complete-profile/_components/types";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { ProfileFormData } from "@/app/influencer/complete-profile/_components/types";
 
 interface ProfileFormState {
   formData: ProfileFormData;
