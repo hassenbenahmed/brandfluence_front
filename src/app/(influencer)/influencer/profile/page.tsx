@@ -1,10 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { useQuery } from "@tanstack/react-query";
 import { graphqlClient } from "@/lib/graphql-client";
 import { DataType, QUERY } from "./_components/query";
 import Loading from "@/app/loading";
+import { useQueryState } from "nuqs";
 import InfluencerProfileHeaderSection from "./_components/InfluencerProfileHeaderSection";
 import InfluencerProfileNicheSection from "./_components/InfluencerProfileNicheSection";
 import InfluencerProfileSocialNetworkSection from "./_components/InfluencerProfileSocialNetworkSection";
@@ -12,15 +13,21 @@ import InfluencerProfileContentTabSection from "./_components/InfluencerProfileC
 import InfluencerProfileContentTypeSection from "./_components/InfluencerProfileContentTypeSection";
 
 export default function InfluencerProfile() {
-  const [activeTab, setActiveTab] = useState("posts");
-  const [currentCarouselIndex, setCurrentCarouselIndex] = useState(0);
+  const [activeTab, setActiveTab] = useQueryState("content-type");
 
+  const [currentCarouselIndex, setCurrentCarouselIndex] = useState(0);
   const { isFetching, data } = useQuery<DataType>({
     queryKey: ["influencerProfile"],
     queryFn: () => {
       return graphqlClient.request(QUERY);
     },
   });
+
+  useEffect(() => {
+    if (!activeTab) {
+      setActiveTab("posts");
+    }
+  }, [activeTab, setActiveTab]);
 
   const handlePrevious = () => {
     setCurrentCarouselIndex((prev) => {
@@ -67,7 +74,7 @@ export default function InfluencerProfile() {
 
         <InfluencerProfileContentTabSection
           data={data?.myInfluencerProfile || null}
-          active={activeTab}
+          active={activeTab || "posts"}
           setActiveTab={setActiveTab}
         />
 
