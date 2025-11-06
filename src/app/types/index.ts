@@ -41,3 +41,29 @@ export type InstagramPost = {
   }[];
   hashtags?: string[];
 };
+
+export type Influencer = {
+  id: string;
+  pseudo: string;
+  instagramUsername: string;
+  biography: string;
+  localisation?: string;
+  profileImage?: string;
+  disponibiliteCollaboration?: string;
+  langues: string[];
+  typeContenu: string[];
+  reseauxSociaux: InfluencerReseauxSociaux[];
+  selectedCategories: Category[];
+  instagramPosts: InstagramPost[];
+  instagramReels: InstagramReel[];
+};
+
+export type InfluencerReseauxSociaux = {
+  plateforme: string;
+  nombreAbonnes: number;
+  tauxEngagement: number;
+  moyenneLikes: number;
+  moyenneCommentaires?: number;
+  frequencePublication?: string;
+  urlProfil?: string;
+};
