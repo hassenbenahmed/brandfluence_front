@@ -6,6 +6,7 @@ import { ProfileCompanyFormData } from "./_components/types";
 import CompleteProfileProgressIndicator from "@/components/shared/CompleteProfileProgressIndicator";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
+import StepBasicInfo from "./_components/steps/StepBasicInfo";
 
 const CompanyCompleteProfile = () => {
   const [stepSlug, setStepSlug] = useQueryState("step", {
@@ -57,14 +58,20 @@ const CompanyCompleteProfile = () => {
   const renderStep = () => {
     switch (step) {
       case 1:
-        return <div>1</div>;
+        return (
+          <StepBasicInfo
+            formData={formData!}
+            onUpdate={handleUpdateFormData}
+            onNext={handleNext}
+          />
+        );
       default:
         null;
     }
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+    <div className="min-h-screen w-full bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
       <div className="max-w-2xl mx-auto">
         <CompleteProfileProgressIndicator steps={STEPS} step={step} />
         <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">

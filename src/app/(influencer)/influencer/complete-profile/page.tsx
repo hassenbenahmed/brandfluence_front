@@ -176,7 +176,7 @@ export default function CompleteProfilePage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+    <div className="min-h-screen w-full bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
       <div className="max-w-2xl mx-auto">
         <CompleteProfileProgressIndicator steps={STEPS} step={step} />
         <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">
