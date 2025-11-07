@@ -37,13 +37,15 @@ export const LanguagesCollaborationSchema = z.object({
   langues: z.array(z.string()).min(1, "Select at least one language"),
 });
 
-export const ImagesLogosSchema = z.array(
-  z.object({
-    url: z.url("Invalid image URL"),
-    isDefault: z.boolean(),
-    isPublic: z.boolean(),
-  })
-);
+export const ImagesLogosSchema = z.object({
+  images: z.array(
+    z.object({
+      url: z.url("Invalid image URL"),
+      isDefault: z.boolean(),
+      isPublic: z.boolean(),
+    })
+  ),
+});
 
 export type BasicInfoType = z.infer<typeof BasicInfoSchema>;
 export type CompanyDetailsType = z.infer<typeof CompanyDetailsSchema>;

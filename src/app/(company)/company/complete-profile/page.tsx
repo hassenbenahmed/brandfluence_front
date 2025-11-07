@@ -1,6 +1,6 @@
 "use client";
 import { useQueryState } from "nuqs";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { getStepBySlug, STEPS } from "./_components/constants";
 import { ProfileCompanyFormData } from "./_components/types";
 import CompleteProfileProgressIndicator from "@/components/shared/CompleteProfileProgressIndicator";
@@ -10,12 +10,17 @@ import StepBasicInfo from "./_components/steps/StepBasicInfo";
 import StepCompanyDetailsType from "./_components/steps/StepCompanyDetails";
 import StepCompanyAddress from "./_components/steps/StepCompanyAddress";
 import StepLanguagesCollaboration from "./_components/steps/StepLanguagesCollaboration";
+import StepImages from "./_components/steps/StepImages";
+import { useCompanyProfileFormStore } from "@/stores/use-company-profile-form-store";
 
 const CompanyCompleteProfile = () => {
   const [stepSlug, setStepSlug] = useQueryState("step", {
     defaultValue: "fetching-instagram",
   });
-  const [formData, setFormData] = useState<ProfileCompanyFormData>();
+
+  // Use Zustand store for form data persistence
+  const { formData, updateFormData, clearFormData } =
+    useCompanyProfileFormStore();
 
   // Get current step number from slug
   const currentStep = getStepBySlug(stepSlug || "fetching-instagram");
@@ -49,13 +54,7 @@ const CompanyCompleteProfile = () => {
   };
 
   const handleUpdateFormData = (updates: Partial<ProfileCompanyFormData>) => {
-    setFormData(
-      (prev) =>
-        ({
-          ...prev,
-          ...updates,
-        } as ProfileCompanyFormData)
-    );
+    updateFormData(updates);
   };
 
   const renderStep = () => {
@@ -87,6 +86,14 @@ const CompanyCompleteProfile = () => {
       case 4:
         return (
           <StepLanguagesCollaboration
+            formData={formData!}
+            onUpdate={handleUpdateFormData}
+            onNext={handleNext}
+          />
+        );
+      case 5:
+        return (
+          <StepImages
             formData={formData!}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
