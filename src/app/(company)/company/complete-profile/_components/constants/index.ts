@@ -1,3 +1,5 @@
+import { CompanySize } from "../enums";
+
 export const STEPS = [
   {
     number: 1,
@@ -44,3 +46,40 @@ export const getStepBySlug = (slug: string) => {
 export const getStepByNumber = (number: number) => {
   return STEPS.find((step) => step.number === number);
 };
+
+export const companySizes = [
+  {
+    label: "Small (1-50 employees)",
+    value: CompanySize.S,
+  },
+  {
+    label: "Medium (51-200 employees)",
+    value: CompanySize.M,
+  },
+  {
+    label: "Large (201-1000 employees)",
+    value: CompanySize.L,
+  },
+  {
+    label: "Extra Large (1001+ employees)",
+    value: CompanySize.XL,
+  },
+];
+
+export const enterpriseTypes = [
+  { label: "Private", value: "PRIV" },
+  { label: "Public", value: "PUB" },
+  { label: "Non-Governmental Organization", value: "NGO" },
+  { label: "Government Agency", value: "GOV" },
+];
+
+export const domainActivities = [
+  { label: "Technology", value: "TECH" },
+  { label: "Finance", value: "FIN" },
+  { label: "Healthcare", value: "HLTH" },
+  { label: "Education", value: "EDU" },
+  { label: "Entertainment", value: "ENT" },
+  { label: "Manufacturing", value: "MFG" },
+  { label: "Retail", value: "RET" },
+  { label: "Other", value: "OTH" },
+];
