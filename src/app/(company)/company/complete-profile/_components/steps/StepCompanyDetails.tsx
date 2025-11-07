@@ -17,7 +17,7 @@ interface Props {
   onNext: () => void;
 }
 
-const StepCompanyDetailsType = (props: Props) => {
+const StepCompanyDetails = (props: Props) => {
   const { formData, onUpdate, onNext } = props;
   const form = useForm<CompanyDetailsType>({
     resolver: zodResolver(CompanyDetailsSchema),
@@ -98,4 +98,4 @@ const StepCompanyDetailsType = (props: Props) => {
   );
 };
 
-export default StepCompanyDetailsType;
+export default StepCompanyDetails;

@@ -76,6 +76,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
             <Input
               placeholder={props.placeholder}
               {...field}
+              disabled={props.disabled}
               className={
                 props.inputClassName ||
                 "bg-slate-700 border-slate-600 text-white placeholder:text-slate-500"
@@ -92,6 +93,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
               type={!showPassword ? "text" : "password"}
               placeholder={props.placeholder}
               {...field}
+              disabled={props.disabled}
               className={
                 props.inputClassName ||
                 "bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 pr-10"
@@ -102,6 +104,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
             type="button"
             onClick={() => setShowPassword(!showPassword)}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
+            disabled={props.disabled}
           >
             {showPassword ? (
               <EyeOff className="h-4 w-4" />
@@ -117,8 +120,8 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
           <Textarea
             placeholder={props.placeholder}
             {...field}
-            className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus-visible:ring-0 focus-visible:ring-offset-0 !important"
             disabled={props.disabled}
+            className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus-visible:ring-0 focus-visible:ring-offset-0 !important"
           />
         </FormControl>
       );
@@ -129,6 +132,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
             defaultCountry="TN"
             placeholder={props.placeholder}
             international
+            disabled={props.disabled}
             className={
               props.inputClassName ||
               "bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 rounded-md"
@@ -146,6 +150,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
               id={props.name}
               checked={field.value}
               onCheckedChange={field.onChange}
+              disabled={props.disabled}
             />
             <label
               htmlFor={props.name}
@@ -174,6 +179,7 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
               timeInputLabel="Time:"
               dateFormat={props.dateFormat ?? "MM/dd/yyyy"}
               wrapperClassName="date-picker"
+              disabled={props.disabled}
             />
           </FormControl>
         </div>
@@ -181,7 +187,11 @@ const RenderInput = ({ field, props }: { field: any; props: CustomProps }) => {
     case FormFieldType.SELECT:
       return (
         <FormControl>
-          <Select onValueChange={field.onChange} defaultValue={field.value}>
+          <Select
+            onValueChange={field.onChange}
+            defaultValue={field.value}
+            disabled={props.disabled}
+          >
             <FormControl className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 w-full">
               <SelectTrigger>
                 <SelectValue placeholder={props.placeholder} />
@@ -222,7 +232,7 @@ const CustomFormField = (props: CustomProps) => {
               </div>
             </FormLabel>
           )}
-          <RenderInput field={field} props={props} />{" "}
+          <RenderInput field={field} props={props} />
           <FormMessage className="shad-error" />
         </FormItem>
       )}
