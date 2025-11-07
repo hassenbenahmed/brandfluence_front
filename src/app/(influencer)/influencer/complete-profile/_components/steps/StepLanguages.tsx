@@ -6,7 +6,7 @@ import { Step3LanguagesSchema, Step3LanguagesType } from "../schema";
 import { Form } from "@/components/ui/form";
 import SubmitButton from "@/components/shared/SubmitButton";
 import { CONTENT_TYPES } from "../constants";
-import CompleteProfileButtonSelector from "../CompleteProfileButtonSelector";
+import CompleteProfileButtonSelector from "../../../../../../components/shared/CompleteProfileButtonSelector";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import { LANGUAGES } from "@/constant";
 

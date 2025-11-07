@@ -10,6 +10,7 @@ import CustomFormField, {
 import SubmitButton from "@/components/shared/SubmitButton";
 import { DisponibiliteEnum } from "@/app/enums";
 import { SelectItem } from "@/components/ui/select";
+import { DISPONIBILITE_CHOICES } from "@/constant";
 
 interface Props {
   formData: ProfileFormData;
@@ -78,10 +79,9 @@ export default function StepPersonalInfo({
           label="Availability for Collaborations"
           placeholder="Select your availability"
         >
-          {Object.values(DisponibiliteEnum).map((value) => (
-            <SelectItem key={value} value={value}>
-              {value.charAt(0).toUpperCase() +
-                value.slice(1).toLowerCase().replace("_", " ")}
+          {DISPONIBILITE_CHOICES.map((e) => (
+            <SelectItem key={e.value} value={e.value}>
+              {e.label}
             </SelectItem>
           ))}
         </CustomFormField>

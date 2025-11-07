@@ -9,7 +9,7 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Category } from "@/app/types";
-import CompleteProfileButtonSelector from "../CompleteProfileButtonSelector";
+import CompleteProfileButtonSelector from "../../../../../../components/shared/CompleteProfileButtonSelector";
 import ErrorTriangle from "@/components/shared/ErrorTriangle";
 import CompleteProfileTagSelector from "../CompleteProfileTagSelector";
 

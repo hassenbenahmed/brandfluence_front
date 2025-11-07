@@ -121,3 +121,9 @@ export const LANGUAGES = [
   "Japanese",
   "Korean",
 ];
+
+export const DISPONIBILITE_CHOICES = [
+  { label: "Disponible", value: "disponible" },
+  { label: "Occupé", value: "occupe" },
+  { label: "Partiellement disponible", value: "partiellement_disponible" },
+];

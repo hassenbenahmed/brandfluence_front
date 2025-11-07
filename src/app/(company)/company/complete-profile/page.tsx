@@ -9,6 +9,7 @@ import { ChevronLeft } from "lucide-react";
 import StepBasicInfo from "./_components/steps/StepBasicInfo";
 import StepCompanyDetailsType from "./_components/steps/StepCompanyDetails";
 import StepCompanyAddress from "./_components/steps/StepCompanyAddress";
+import StepLanguagesCollaboration from "./_components/steps/StepLanguagesCollaboration";
 
 const CompanyCompleteProfile = () => {
   const [stepSlug, setStepSlug] = useQueryState("step", {
@@ -78,6 +79,14 @@ const CompanyCompleteProfile = () => {
       case 3:
         return (
           <StepCompanyAddress
+            formData={formData!}
+            onUpdate={handleUpdateFormData}
+            onNext={handleNext}
+          />
+        );
+      case 4:
+        return (
+          <StepLanguagesCollaboration
             formData={formData!}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
