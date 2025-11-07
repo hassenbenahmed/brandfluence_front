@@ -14,6 +14,7 @@ import CustomFormField, {
   FormFieldType,
 } from "@/components/shared/CustomFormField";
 import { SelectItem } from "@/components/ui/select";
+import SubmitButton from "@/components/shared/SubmitButton";
 
 interface Props {
   formData: ProfileCompanyFormData;
@@ -26,8 +27,9 @@ const StepLanguagesCollaboration = (props: Props) => {
   const form = useForm<LanguagesCollaborationType>({
     resolver: zodResolver(LanguagesCollaborationSchema),
     defaultValues: {
-      langues: [],
-      disponibiliteCollaboration: DisponibiliteEnum.DISPONIBLE,
+      langues: formData.langues || [],
+      disponibiliteCollaboration:
+        formData.disponibiliteCollaboration || DisponibiliteEnum.DISPONIBLE,
     },
   });
 
@@ -83,6 +85,7 @@ const StepLanguagesCollaboration = (props: Props) => {
             </SelectItem>
           ))}
         </CustomFormField>
+        <SubmitButton>Next</SubmitButton>
       </form>
     </Form>
   );

@@ -13,16 +13,17 @@ interface Props {
   onUpdate: (updates: Partial<ProfileCompanyFormData>) => void;
   onNext: () => void;
 }
+
 const StepBasicInfo = (props: Props) => {
   const { formData, onUpdate, onNext } = props;
 
   const form = useForm<BasicInfoType>({
     resolver: zodResolver(BasicInfoSchema),
     defaultValues: {
-      companyName: "",
-      matricule: "",
-      website: "",
-      contactEmail: "",
+      companyName: formData.companyName || "",
+      matricule: formData.matricule || "",
+      website: formData.website || "",
+      contactEmail: formData.contactEmail || "",
     },
   });
 

@@ -22,10 +22,10 @@ const StepCompanyDetails = (props: Props) => {
   const form = useForm<CompanyDetailsType>({
     resolver: zodResolver(CompanyDetailsSchema),
     defaultValues: {
-      size: CompanySize.M,
-      entrepriseType: EnterpriseType.PRIV,
-      domainActivity: DomainActivity.TECH,
-      description: "",
+      size: formData.size || CompanySize.M,
+      entrepriseType: formData.entrepriseType || EnterpriseType.PRIV,
+      domainActivity: formData.domainActivity || DomainActivity.TECH,
+      description: formData.description || "",
     },
   });
 

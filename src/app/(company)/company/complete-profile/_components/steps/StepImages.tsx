@@ -25,7 +25,10 @@ export default function StepImages(props: Props) {
   const form = useForm<ImagesLogosType>({
     resolver: zodResolver(ImagesLogosSchema),
     defaultValues: {
-      images: [],
+      images:
+        formData.imagesLogos && formData.imagesLogos.length > 0
+          ? formData.imagesLogos
+          : [],
     },
   });
 

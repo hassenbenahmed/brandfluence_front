@@ -1,3 +1,5 @@
+import { DisponibiliteEnum } from "@/app/enums";
+
 export const APP_NAME: string = "BrandFluence";
 export const APP_DESCRIPTION: string =
   "Connect, collaborate, and grow your creative business";
@@ -123,7 +125,10 @@ export const LANGUAGES = [
 ];
 
 export const DISPONIBILITE_CHOICES = [
-  { label: "Disponible", value: "disponible" },
-  { label: "Occupé", value: "occupe" },
-  { label: "Partiellement disponible", value: "partiellement_disponible" },
+  { label: "Disponible", value: DisponibiliteEnum.DISPONIBLE },
+  { label: "Occupé", value: DisponibiliteEnum.OCCUPE },
+  {
+    label: "Partiellement disponible",
+    value: DisponibiliteEnum.PARTIELLEMENT_DISPONIBLE,
+  },
 ];

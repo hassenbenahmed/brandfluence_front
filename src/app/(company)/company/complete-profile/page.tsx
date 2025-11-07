@@ -62,7 +62,7 @@ const CompanyCompleteProfile = () => {
       case 1:
         return (
           <StepBasicInfo
-            formData={formData!}
+            formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
           />
@@ -70,7 +70,7 @@ const CompanyCompleteProfile = () => {
       case 2:
         return (
           <StepCompanyDetailsType
-            formData={formData!}
+            formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
           />
@@ -78,7 +78,7 @@ const CompanyCompleteProfile = () => {
       case 3:
         return (
           <StepCompanyAddress
-            formData={formData!}
+            formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
           />
@@ -86,7 +86,7 @@ const CompanyCompleteProfile = () => {
       case 4:
         return (
           <StepLanguagesCollaboration
-            formData={formData!}
+            formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
           />
@@ -94,7 +94,7 @@ const CompanyCompleteProfile = () => {
       case 5:
         return (
           <StepImages
-            formData={formData!}
+            formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
           />
