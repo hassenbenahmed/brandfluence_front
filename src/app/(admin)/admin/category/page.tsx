@@ -127,7 +127,6 @@ export default function Page() {
             onPreviousClick: () => setPage(page - 1),
           }}
           items={data?.allCategories?.edges.map((edge) => edge.node) || []}
-          viewMode={"list"}
         />
       </div>
     </section>

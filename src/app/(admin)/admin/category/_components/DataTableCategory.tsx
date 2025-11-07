@@ -2,10 +2,10 @@ import { useCallback, useState } from "react";
 import { DataTable } from "@/components/ui/data-table";
 import { Category } from "@/app/types";
 import { createColumns } from "./TableColumns";
-import { toast } from "sonner";
+import ErrorTriangle from "@/components/shared/ErrorTriangle";
+import { BatchDeleteCategoryDialog } from "./BatchDeleteCategoryDialog";
 
 type Props = {
-  viewMode: string;
   items: Category[] | undefined;
   isLoading: boolean;
   orderBy: string;
@@ -28,12 +28,14 @@ export default function DataTableCategory({
   items,
   paginationProps,
   isLoading,
-  viewMode,
   orderBy,
   onOrderChange,
 }: Props) {
-  const [isMonthFilterOpen, setIsMonthFilterOpen] = useState(true);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [error, setError] = useState<string | null>(null);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
+  const [categoriesToDelete, setCategoriesToDelete] = useState<Category[]>([]);
+  const [resetSelection, setResetSelection] = useState(false);
 
   const onSelectedRowsChange = useCallback((rows: Category[]) => {
     setSelectedIds(rows.map((item) => item.id.toString()));
@@ -43,17 +45,31 @@ export default function DataTableCategory({
     setSelectedIds(ids);
   }, []);
 
+  const columns = createColumns(orderBy, onOrderChange);
+
   const handleDeleteSelected = useCallback((rows: Category[]) => {
-    const ids = rows.map((row) => row.id);
-    console.log("Deleting categories with IDs:", ids);
-    // TODO: Implement actual delete mutation
-    toast.success(`${ids.length} item(s) will be deleted`);
+    setCategoriesToDelete(rows);
+    setShowDeleteDialog(true);
   }, []);
 
-  const columns = createColumns(orderBy, onOrderChange);
+  const handleDeleteSuccess = useCallback(() => {
+    setSelectedIds([]);
+    setCategoriesToDelete([]);
+    setResetSelection(true);
+    setTimeout(() => setResetSelection(false), 100);
+  }, []);
+
+  const handleDialogOpenChange = useCallback((open: boolean) => {
+    setShowDeleteDialog(open);
+    if (!open) {
+      setCategoriesToDelete([]);
+    }
+  }, []);
 
   return (
     <div className="mt-3 w-full">
+      {error && <ErrorTriangle message={error} />}
+
       <DataTable
         onSelectedRowsChange={onSelectedRowsChange}
         onDeleteSelected={handleDeleteSelected}
@@ -63,6 +79,14 @@ export default function DataTableCategory({
         isLoading={isLoading}
         moduleColor="hover:bg-emerald-500/10"
         ModulePaginationColor="bg-emerald-500"
+        resetSelection={resetSelection}
+      />
+
+      <BatchDeleteCategoryDialog
+        open={showDeleteDialog}
+        onOpenChange={handleDialogOpenChange}
+        categoriesToDelete={categoriesToDelete}
+        onSuccess={handleDeleteSuccess}
       />
     </div>
   );

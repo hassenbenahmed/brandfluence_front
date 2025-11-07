@@ -37,6 +37,7 @@ export type DataTableProps<TData> = {
   isLoading?: boolean;
   children?: ReactNode;
   showColumnsFilter?: boolean;
+  resetSelection?: boolean;
   paginationProps?: {
     advanced?: {
       itemsPerPage: number;
@@ -66,6 +67,7 @@ export function DataTable<TData>({
   children,
   getSubRows,
   initialColumnVisibility,
+  resetSelection = false,
 }: DataTableProps<TData>) {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -112,6 +114,13 @@ export function DataTable<TData>({
     onSelectedRowsChange?.(selectedItems);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [rowSelection]);
+
+  // Reset row selection when resetSelection prop changes
+  useEffect(() => {
+    if (resetSelection) {
+      setRowSelection({});
+    }
+  }, [resetSelection]);
 
   const selectedRowsCount = Object.keys(rowSelection).length;
 
