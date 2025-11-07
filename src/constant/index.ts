@@ -108,3 +108,16 @@ export const FOOTER_SECTIONS = [
 ];
 
 export const ITEMS_PER_PAGE = 10;
+
+export const LANGUAGES = [
+  "English",
+  "French",
+  "Spanish",
+  "German",
+  "Italian",
+  "Portuguese",
+  "Arabic",
+  "Chinese",
+  "Japanese",
+  "Korean",
+];

@@ -69,19 +69,6 @@ export const getStepByNumber = (number: number) => {
   return STEPS.find((step) => step.number === number);
 };
 
-export const LANGUAGES = [
-  "English",
-  "French",
-  "Spanish",
-  "German",
-  "Italian",
-  "Portuguese",
-  "Arabic",
-  "Chinese",
-  "Japanese",
-  "Korean",
-];
-
 export const CONTENT_TYPES = [
   "Photo",
   "Video",
