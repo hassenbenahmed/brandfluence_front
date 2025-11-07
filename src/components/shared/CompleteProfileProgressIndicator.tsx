@@ -1,11 +1,17 @@
 import { cn } from "@/lib/utils";
-import { STEPS } from "./constants";
 
 interface Props {
   step: number;
+  steps: {
+    number: number;
+    slug: string;
+    title: string;
+    description: string;
+  }[];
 }
 
-const CompleteProfileProgressIndicator = ({ step }: Props) => {
+const CompleteProfileProgressIndicator = (pros: Props) => {
+  const { step, steps: STEPS } = pros;
   return (
     <div className="mb-8 mt-6">
       <div className="flex items-center justify-between mb-4">

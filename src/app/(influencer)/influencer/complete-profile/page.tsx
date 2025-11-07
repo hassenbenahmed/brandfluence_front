@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ChevronLeft } from "lucide-react";
 import { ProfileFormData } from "./_components/types";
 import { STEPS, getStepBySlug } from "./_components/constants";
-import CompleteProfileProgressIndicator from "./_components/CompleteProfileProgressIndicator";
+import CompleteProfileProgressIndicator from "../../../../components/shared/CompleteProfileProgressIndicator";
 import { useQuery } from "@tanstack/react-query";
 import { CATEGORIES_LIST_KEY } from "@/constant";
 import { Category } from "@/app/types";
@@ -178,7 +178,7 @@ export default function CompleteProfilePage() {
   return (
     <div className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
       <div className="max-w-2xl mx-auto">
-        <CompleteProfileProgressIndicator step={step} />
+        <CompleteProfileProgressIndicator steps={STEPS} step={step} />
         <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">
           {renderStep()}
         </div>

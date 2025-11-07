@@ -1,12 +1,17 @@
 "use client";
 import { useQueryState } from "nuqs";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { getStepBySlug, STEPS } from "./_components/constants";
+import { ProfileCompanyFormData } from "./_components/types";
+import CompleteProfileProgressIndicator from "@/components/shared/CompleteProfileProgressIndicator";
+import { Button } from "@/components/ui/button";
+import { ChevronLeft } from "lucide-react";
 
 const CompanyCompleteProfile = () => {
   const [stepSlug, setStepSlug] = useQueryState("step", {
     defaultValue: "fetching-instagram",
   });
+  const [formData, setFormData] = useState<ProfileCompanyFormData>();
 
   // Get current step number from slug
   const currentStep = getStepBySlug(stepSlug || "fetching-instagram");
@@ -39,10 +44,47 @@ const CompanyCompleteProfile = () => {
     }
   };
 
-  const handleUpdateFormData = (updates: Partial<ProfileFormData>) => {
-    updateFormData(updates);
+  const handleUpdateFormData = (updates: Partial<ProfileCompanyFormData>) => {
+    setFormData(
+      (prev) =>
+        ({
+          ...prev,
+          ...updates,
+        } as ProfileCompanyFormData)
+    );
   };
-  return <div></div>;
+
+  const renderStep = () => {
+    switch (step) {
+      case 1:
+        return <div>1</div>;
+      default:
+        null;
+    }
+  };
+
+  return (
+    <div className="min-h-screen w-full bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
+      <div className="max-w-2xl mx-auto">
+        <CompleteProfileProgressIndicator steps={STEPS} step={step} />
+        <div className="bg-slate-800 border border-slate-700 rounded-lg p-8 mb-8">
+          {renderStep()}
+        </div>
+        {step > 1 && (
+          <div className="flex justify-start">
+            <Button
+              onClick={handlePrevious}
+              variant="outline"
+              className="border-slate-600 text-slate-300 hover:bg-white/10 hover:text-white bg-transparent"
+            >
+              <ChevronLeft className="w-4 h-4 mr-2" />
+              Back
+            </Button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
 };
 
 export default CompanyCompleteProfile;
