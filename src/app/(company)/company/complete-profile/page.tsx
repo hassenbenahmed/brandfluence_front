@@ -12,11 +12,14 @@ import StepCompanyAddress from "./_components/steps/StepCompanyAddress";
 import StepLanguagesCollaboration from "./_components/steps/StepLanguagesCollaboration";
 import StepImages from "./_components/steps/StepImages";
 import { useCompanyProfileFormStore } from "@/stores/use-company-profile-form-store";
+import StepReview from "./_components/steps/StepReview";
+import { useRouter } from "next/navigation";
 
 const CompanyCompleteProfile = () => {
   const [stepSlug, setStepSlug] = useQueryState("step", {
     defaultValue: "fetching-instagram",
   });
+  const router = useRouter();
 
   // Use Zustand store for form data persistence
   const { formData, updateFormData, clearFormData } =
@@ -97,6 +100,13 @@ const CompanyCompleteProfile = () => {
             formData={formData}
             onUpdate={handleUpdateFormData}
             onNext={handleNext}
+          />
+        );
+      case 6:
+        return (
+          <StepReview
+            formData={formData}
+            onComplete={() => router.push("/company/dashboard")}
           />
         );
       default:

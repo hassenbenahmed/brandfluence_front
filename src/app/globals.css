@@ -125,4 +125,8 @@
   .pageBackgroundColor {
     @apply bg-linear-to-br from-slate-900 via-slate-800 to-slate-900;
   }
+
+  .cardCompanyColor {
+    @apply bg-linear-to-br from-slate-800 to-slate-700 rounded-xl p-6 border border-green-500/20;
+  }
 }
