@@ -36,7 +36,31 @@ const StepReview = (props: Props) => {
     mutationFn: async (data) => {
       return await graphqlClient.request<CompleteCompanyProfileResult>(
         COMPLETE_COMPANY_PROFILE,
-        data
+        {
+          companyName: data.companyName,
+          matricule: data.matricule,
+          website: data.website || null,
+          contactEmail: data.contactEmail,
+          size: data.size,
+          entrepriseType: data.entrepriseType,
+          domainActivity: data.domainActivity,
+          description: data.description,
+          address: {
+            address: data.address,
+            city: data.city,
+            state: data.state,
+            postalCode: data.postalCode,
+            country: data.country,
+          },
+          langues: data.langues,
+          disponibiliteCollaboration: data.disponibiliteCollaboration,
+          images:
+            data.imagesLogos?.map((img) => ({
+              url: img.url,
+              isPublic: img.isPublic,
+              isDefault: img.isDefault,
+            })) || [],
+        }
       );
     },
     onSuccess: () => {
