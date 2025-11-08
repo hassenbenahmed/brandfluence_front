@@ -1,6 +1,7 @@
 import IconHeader from "@/components/shared/IconHeader";
 import { ProfileCompanyFormData } from "../types";
 import { Building2 } from "lucide-react";
+import { enterpriseTypes } from "../constants";
 
 interface Props {
   formData: ProfileCompanyFormData;
@@ -33,7 +34,11 @@ const ReviewCompanyTypeImages = (props: Props) => {
       <div className="cardCompanyColor">
         <IconHeader title="Company Type" icon={Building2} />
         <p className="text-white text-lg font-semibold">
-          {formData.entrepriseType}
+          {
+            enterpriseTypes.find(
+              (type) => type.value === formData.entrepriseType
+            )?.label
+          }
         </p>
       </div>
     </div>

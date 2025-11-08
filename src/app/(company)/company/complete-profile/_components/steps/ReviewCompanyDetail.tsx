@@ -1,6 +1,7 @@
 import IconHeader from "@/components/shared/IconHeader";
 import { Users } from "lucide-react";
 import { ProfileCompanyFormData } from "../types";
+import { companySizes, domainActivities } from "../constants";
 
 interface Props {
   formData: ProfileCompanyFormData;
@@ -17,14 +18,19 @@ const ReviewCompanyDetail = (props: Props) => {
           <p className="text-slate-400 text-xs uppercase tracking-wider mb-1">
             Company Size
           </p>
-          <p className="text-white text-sm font-medium">{formData.size}</p>
+          <p className="text-white text-sm font-medium">
+            {companySizes.find((size) => size.value === formData.size)?.label ||
+              formData.size}
+          </p>
         </div>
         <div>
           <p className="text-slate-400 text-xs uppercase tracking-wider mb-1">
             Domain
           </p>
           <p className="text-white text-sm font-medium">
-            {formData.domainActivity}
+            {domainActivities.find(
+              (domain) => domain.value === formData.domainActivity
+            )?.label || formData.domainActivity}
           </p>
         </div>
         <div>
