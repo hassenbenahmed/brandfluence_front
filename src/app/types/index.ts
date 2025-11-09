@@ -75,3 +75,16 @@ export type InfluencerReseauxSociaux = {
   frequencePublication?: string;
   urlProfil?: string;
 };
+
+export type User = {
+  id: string;
+  email: string;
+  name: string;
+  phoneNumber: string | null;
+  phoneNumberVerified: boolean;
+  emailVerified: boolean;
+  verifiedAt: string | null;
+  role: string;
+  isVerifyByAdmin: boolean;
+  isCompletedProfile: boolean;
+};
