@@ -87,4 +87,6 @@ export type User = {
   role: string;
   isVerifyByAdmin: boolean;
   isCompletedProfile: boolean;
+  createdAt: string;
+  updatedAt: string;
 };

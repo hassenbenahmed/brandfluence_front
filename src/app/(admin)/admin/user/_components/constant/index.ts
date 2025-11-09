@@ -24,6 +24,8 @@ query AllUsers($first: Int, $offset: Int, $role: String, $nameIcontains: String,
         role
         isVerifyByAdmin
         isCompletedProfile
+        createdAt
+        updatedAt
       }
     }
     pageInfo {

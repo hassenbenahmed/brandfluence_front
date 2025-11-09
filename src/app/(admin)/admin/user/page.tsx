@@ -7,6 +7,7 @@ import { ITEMS_PER_PAGE, USERS_KEY } from "@/constant";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import BreadCrumbList from "@/components/shared/BreadCrumbList";
+import DataTableUser from "./_components/DataTableUser";
 const page = () => {
   const [page, setPage] = useSearchParamsState(
     "page",
@@ -65,12 +66,12 @@ const page = () => {
       /> */}
 
       <div className="flex items-center justify-between gap-2 w-full">
-        {/* <DataTableCategory
+        <DataTableUser
           isLoading={isFetching}
-          orderBy={orderBy}
+          orderBy={"orderBy"}
           onOrderChange={(newOrderBy) => {
-            setOrderBy(newOrderBy as "name" | "-name" | "created" | "-created");
-            setPage(1);
+            // setOrderBy(newOrderBy as "name" | "-name" | "created" | "-created");
+            // setPage(1);
           }}
           paginationProps={{
             advanced: {
@@ -84,8 +85,8 @@ const page = () => {
             onNextClick: () => setPage(page + 1),
             onPreviousClick: () => setPage(page - 1),
           }}
-          items={data?.allCategories?.edges.map((edge) => edge.node) || []}
-        /> */}
+          items={data?.allUsers?.edges.map((edge) => edge.node) || []}
+        />
       </div>
     </section>
   );
