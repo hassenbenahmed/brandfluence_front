@@ -10,7 +10,7 @@ import { graphqlClient } from "@/lib/graphql-client";
 import { ITEMS_PER_PAGE, USERS_KEY } from "@/constant";
 import BreadCrumbList from "@/components/shared/BreadCrumbList";
 import DataTableUser from "./_components/DataTableUser";
-import Filter from "./_components/Filter";
+import { UserFilterBar } from "@/app/(admin)/admin/user/_components/UserFilterBar";
 const page = () => {
   const [page, setPage] = useSearchParamsState(
     "page",
@@ -32,6 +32,16 @@ const page = () => {
     parseAsString.withDefault("")
   );
 
+  const [banned, setBanned] = useSearchParamsState(
+    "banned",
+    parseAsString.withDefault("")
+  );
+
+  const [active, setActive] = useSearchParamsState(
+    "active",
+    parseAsString.withDefault("")
+  );
+
   const [orderBy, setOrderBy] = useSearchParamsState(
     "orderBy",
     parseAsString.withDefault("-created_at")
@@ -48,6 +58,7 @@ const page = () => {
     }
     if (search && search !== "") {
       variables.nameIcontains = search;
+      variables.emailIcontains = search;
     }
 
     if (verification === "verified") {
@@ -56,11 +67,32 @@ const page = () => {
       variables.isVerifyByAdmin = false;
     }
 
+    if (banned === "true") {
+      variables.isBanned = true;
+    } else if (banned === "false") {
+      variables.isBanned = false;
+    }
+
+    if (active === "true") {
+      variables.isActive = true;
+    } else if (active === "false") {
+      variables.isActive = false;
+    }
+
     return variables;
   };
 
   const { isFetching, data } = useQuery<DataType>({
-    queryKey: [USERS_KEY, page, search, role, verification, orderBy],
+    queryKey: [
+      USERS_KEY,
+      page,
+      search,
+      role,
+      verification,
+      banned,
+      active,
+      orderBy,
+    ],
     queryFn: () => {
       return graphqlClient.request(QUERY, buildQueryVariables());
     },
@@ -71,7 +103,7 @@ const page = () => {
   const hasPreviousPage = data?.allUsers?.pageInfo?.hasPreviousPage ?? false;
 
   return (
-    <section className="min-h-screen  flex flex-col items-start justify-start">
+    <section className="min-h-screen flex flex-col items-start justify-start">
       <div className="flex items-center justify-between w-full">
         <div className="flex items-center gap-3 mb-3">
           <div className="w-1 h-10 bg-linear-to-b from-emerald-400 to-emerald-600 rounded-full" />
@@ -90,7 +122,7 @@ const page = () => {
         ]}
       />
 
-      <Filter
+      <UserFilterBar
         searchQuery={search}
         setSearchQuery={(value) => {
           setSearch(value);
@@ -106,11 +138,29 @@ const page = () => {
           setVerification(value || "");
           setPage(1);
         }}
-        hasActiveFilters={search !== "" || role !== "" || verification !== ""}
+        filterBanned={banned}
+        setFilterBanned={(value) => {
+          setBanned(value || "");
+          setPage(1);
+        }}
+        filterActive={active}
+        setFilterActive={(value) => {
+          setActive(value || "");
+          setPage(1);
+        }}
+        hasActiveFilters={
+          search !== "" ||
+          role !== "" ||
+          verification !== "" ||
+          banned !== "" ||
+          active !== ""
+        }
         clearFilters={() => {
           setSearch("");
           setRole("");
           setVerification("");
+          setBanned("");
+          setActive("");
           setPage(1);
         }}
       />
