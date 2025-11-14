@@ -42,14 +42,12 @@ const page = () => {
     }
     if (search && search !== "") {
       variables.nameIcontains = search;
-      variables.emailIcontains = search;
     }
 
-    // Add verification filter
     if (verification === "verified") {
-      variables.emailVerified = true;
-    } else if (verification === "pending") {
-      variables.emailVerified = false;
+      variables.isVerifyByAdmin = true;
+    } else if (verification === "not_verified") {
+      variables.isVerifyByAdmin = false;
     }
 
     return variables;

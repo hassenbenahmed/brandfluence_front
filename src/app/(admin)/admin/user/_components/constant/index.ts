@@ -1,17 +1,17 @@
 import { User } from "@/app/types";
 
 export const QUERY = `
-query AllUsers($first: Int, $offset: Int, $role: String, $nameIcontains: String, $emailIcontains: String, $isActive: Boolean, $isBanned: Boolean, $orderBy: String, $emailVerified: Boolean) {
+query AllUsers($first: Int, $offset: Int, $role: UserRoleEnum, $nameIcontains: String, $emailIcontains: String, $isActive: Boolean, $isBanned: Boolean, $orderBy: String, $isVerifyByAdmin: Boolean) {
   allUsers(
     role: $role
-    orderBy: $orderBy
+    ordering: $orderBy
     offset: $offset
-    nameIcontains: $nameIcontains
+    name_Icontains: $nameIcontains
     isBanned: $isBanned
     isActive: $isActive
     first: $first
-    emailIcontains: $emailIcontains
-    emailVerified: $emailVerified
+    email_Icontains: $emailIcontains
+    isVerifyByAdmin: $isVerifyByAdmin
   ) {
     edges {
       node {

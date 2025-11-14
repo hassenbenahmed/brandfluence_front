@@ -135,12 +135,12 @@ const Filter = (props: Props) => {
             Verified
           </Button>
           <Button
-            onClick={() => setFilterVerification("pending")}
+            onClick={() => setFilterVerification("not_verified")}
             variant="outline"
             size="sm"
             className={cn(
               "h-8 text-xs transition-all",
-              filterVerification === "pending"
+              filterVerification === "not_verified"
                 ? "bg-yellow-600 hover:bg-yellow-700 border-yellow-500 text-white"
                 : "border-emerald-500/30 bg-slate-700 text-slate-300 hover:bg-yellow-500/10 hover:text-yellow-300 hover:border-yellow-500"
             )}
