@@ -115,7 +115,14 @@ export const createColumns = (
   },
   {
     accessorKey: "email",
-    header: () => <p className="text-sm font-semibold text-white">Email</p>,
+    header: () => (
+      <SortableColumnHeader
+        label="Email"
+        field="email"
+        currentOrderBy={orderBy}
+        onOrderChange={onOrderChange}
+      />
+    ),
     cell: ({ row }) => {
       return (
         <div className="flex items-center gap-2">
@@ -149,7 +156,14 @@ export const createColumns = (
   },
   {
     accessorKey: "role",
-    header: () => <p className="text-sm font-semibold text-white">Role</p>,
+    header: () => (
+      <SortableColumnHeader
+        label="Role"
+        field="role"
+        currentOrderBy={orderBy}
+        onOrderChange={onOrderChange}
+      />
+    ),
     cell: ({ row }) => {
       const role = row.original.role === "COMPANY" ? "Company" : "Influencer";
       const bgColor =
@@ -187,7 +201,12 @@ export const createColumns = (
   {
     accessorKey: "isVerifyByAdmin",
     header: () => (
-      <p className="text-sm font-semibold text-white">Verification</p>
+      <SortableColumnHeader
+        label="Verification"
+        field="is_active"
+        currentOrderBy={orderBy}
+        onOrderChange={onOrderChange}
+      />
     ),
     cell: ({ row }) => {
       return (
@@ -210,11 +229,11 @@ export const createColumns = (
     },
   },
   {
-    accessorKey: "created",
+    accessorKey: "createdAt",
     header: () => (
       <SortableColumnHeader
         label="Joined"
-        field="created"
+        field="created_at"
         currentOrderBy={orderBy}
         onOrderChange={onOrderChange}
       />
@@ -223,6 +242,24 @@ export const createColumns = (
       return (
         <div className="text-sm text-slate-400">
           {formatDate(new Date(row.original.createdAt!), "MMM dd, yyyy")}
+        </div>
+      );
+    },
+  },
+  {
+    accessorKey: "updatedAt",
+    header: () => (
+      <SortableColumnHeader
+        label="Last Updated"
+        field="updated_at"
+        currentOrderBy={orderBy}
+        onOrderChange={onOrderChange}
+      />
+    ),
+    cell: ({ row }) => {
+      return (
+        <div className="text-sm text-slate-400">
+          {formatDate(new Date(row.original.updatedAt!), "MMM dd, yyyy")}
         </div>
       );
     },

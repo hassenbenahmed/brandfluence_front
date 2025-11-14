@@ -32,10 +32,16 @@ const page = () => {
     parseAsString.withDefault("")
   );
 
+  const [orderBy, setOrderBy] = useSearchParamsState(
+    "orderBy",
+    parseAsString.withDefault("-created_at")
+  );
+
   const buildQueryVariables = () => {
     const variables: any = {
       first: ITEMS_PER_PAGE,
       offset: (page - 1) * ITEMS_PER_PAGE,
+      orderBy: orderBy,
     };
     if (role && role !== "") {
       variables.role = role;
@@ -54,7 +60,7 @@ const page = () => {
   };
 
   const { isFetching, data } = useQuery<DataType>({
-    queryKey: [USERS_KEY, page, search, role, verification],
+    queryKey: [USERS_KEY, page, search, role, verification, orderBy],
     queryFn: () => {
       return graphqlClient.request(QUERY, buildQueryVariables());
     },
@@ -112,10 +118,10 @@ const page = () => {
       <div className="flex items-center justify-between gap-2 w-full">
         <DataTableUser
           isLoading={isFetching}
-          orderBy={"orderBy"}
+          orderBy={orderBy}
           onOrderChange={(newOrderBy) => {
-            // setOrderBy(newOrderBy as "name" | "-name" | "created" | "-created");
-            // setPage(1);
+            setOrderBy(newOrderBy);
+            setPage(1);
           }}
           paginationProps={{
             advanced: {
