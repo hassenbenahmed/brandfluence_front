@@ -1,5 +1,4 @@
 "use client";
-import { User } from "@/app/types";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn } from "@/lib/utils";
 import { ColumnDef } from "@tanstack/react-table";
@@ -8,9 +7,13 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
-  Ban,
   CheckCircle2,
+  Shield,
+  Clock,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { User } from "@/app/types";
+import SecondButton from "@/components/shared/SecondButton";
 
 type ColumnHeaderProps = {
   label: string;
@@ -40,14 +43,14 @@ const SortableColumnHeader = ({
   return (
     <button
       onClick={handleClick}
-      className="flex items-center gap-2 text-base font-semibold hover:text-emerald-400 transition-colors"
+      className="flex items-center gap-2 text-sm font-semibold text-white hover:text-green-400 transition-colors"
     >
       {label}
       {isActive ? (
         isAscending ? (
-          <ArrowUp className="size-4 text-emerald-400" />
+          <ArrowUp className="size-4 text-green-400" />
         ) : (
-          <ArrowDown className="size-4 text-emerald-400" />
+          <ArrowDown className="size-4 text-green-400" />
         )
       ) : (
         <ArrowUpDown className="size-4 text-slate-500" />
@@ -72,7 +75,7 @@ export const createColumns = (
             : false
         }
         onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Tout sélectionner"
+        aria-label="Select all"
         className="ml-4"
       />
     ),
@@ -80,14 +83,14 @@ export const createColumns = (
       <div className="pl-4 h-full">
         <span
           className={cn(
-            "flex origin-center w-2 transition-transform scale-y-0 h-full bg-emerald-500 rounded-r-full absolute left-0 top-0",
+            "flex origin-center w-1 transition-transform scale-y-0 h-full bg-green-500 rounded-r-full absolute left-0 top-0",
             { "scale-y-100": row.getIsSelected() }
           )}
         ></span>
         <Checkbox
           checked={row.getIsSelected()}
           onCheckedChange={(value) => row.toggleSelected(!!value)}
-          aria-label="Sélectionner la ligne"
+          aria-label="Select row"
         />
       </div>
     ),
@@ -105,62 +108,102 @@ export const createColumns = (
       />
     ),
     cell: ({ row }) => {
-      return <p className="text-sm">{row.original.name}</p>;
+      return (
+        <p className="text-sm font-medium text-white">{row.original.name}</p>
+      );
     },
   },
   {
     accessorKey: "email",
-    header: () => <p className="text-base">Email</p>,
+    header: () => <p className="text-sm font-semibold text-white">Email</p>,
     cell: ({ row }) => {
       return (
-        <p
-          className={cn(
-            "text-sm",
-            row.original.emailVerified ? "text-green-500" : "text-red-500"
+        <div className="flex items-center gap-2">
+          <p className="text-sm text-slate-300">{row.original.email}</p>
+          {row.original.emailVerified ? (
+            <CheckCircle2 className="size-4 text-green-500" />
+          ) : (
+            <Clock className="size-4 text-yellow-500" />
           )}
-        >
-          {row.original.email}
-        </p>
+        </div>
       );
     },
   },
   {
     accessorKey: "phoneNumber",
-    header: () => <p className="text-base">Phone Number</p>,
+    header: () => <p className="text-sm font-semibold text-white">Phone</p>,
     cell: ({ row }) => {
       return (
-        <p
-          className={cn(
-            "text-sm",
-            row.original.phoneNumberVerified ? "text-green-500" : "text-red-500"
+        <div className="flex items-center gap-2 h-14">
+          <p className="text-sm text-slate-300">
+            {row.original.phoneNumber ?? "N/A"}
+          </p>
+          {row.original.phoneNumberVerified ? (
+            <CheckCircle2 className="size-4 text-green-500" />
+          ) : (
+            <Clock className="size-4 text-yellow-500" />
           )}
-        >
-          {row.original.phoneNumber ?? "N/A"}
-        </p>
+        </div>
       );
     },
   },
   {
     accessorKey: "role",
-    header: () => <p className="text-base">Role</p>,
+    header: () => <p className="text-sm font-semibold text-white">Role</p>,
     cell: ({ row }) => {
+      const role = row.original.role === "COMPANY" ? "Company" : "Influencer";
+      const bgColor =
+        row.original.role === "COMPANY" ? "bg-blue-500/20" : "bg-purple-500/20";
+      const textColor =
+        row.original.role === "COMPANY" ? "text-blue-400" : "text-purple-400";
       return (
-        <p className="text-sm">
-          {row.original.role == "COMPANY" ? "Company" : "Influencer"}
-        </p>
+        <span
+          className={cn(
+            "text-xs font-semibold px-3 py-1 rounded-full",
+            bgColor,
+            textColor
+          )}
+        >
+          {role}
+        </span>
       );
     },
   },
   {
-    accessorKey: "isActive",
-    header: () => <div className="text-base">Active</div>,
+    accessorKey: "isCompletedProfile",
+    header: () => <p className="text-sm font-semibold text-white">Profile</p>,
+    cell: ({ row }) => {
+      return row.original.isCompletedProfile ? (
+        <span className="text-xs font-semibold px-3 py-1 rounded-full bg-green-500/20 text-green-400">
+          Complete
+        </span>
+      ) : (
+        <span className="text-xs font-semibold px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400">
+          Incomplete
+        </span>
+      );
+    },
+  },
+  {
+    accessorKey: "isVerifyByAdmin",
+    header: () => (
+      <p className="text-sm font-semibold text-white">Verification</p>
+    ),
     cell: ({ row }) => {
       return (
-        <div>
+        <div className="flex items-center gap-2">
           {row.original.isVerifyByAdmin ? (
-            <CheckCircle2 className="size-5 text-emerald-400" />
+            <>
+              <CheckCircle2 className="size-4 text-green-500" />
+              <span className="text-xs text-green-400 font-medium">
+                Verified
+              </span>
+            </>
           ) : (
-            <Ban className="size-5 text-rose-400" />
+            <>
+              <Shield className="size-4 text-red-500" />
+              <span className="text-xs text-red-400 font-medium">Pending</span>
+            </>
           )}
         </div>
       );
@@ -170,7 +213,7 @@ export const createColumns = (
     accessorKey: "created",
     header: () => (
       <SortableColumnHeader
-        label="Created At"
+        label="Joined"
         field="created"
         currentOrderBy={orderBy}
         onOrderChange={onOrderChange}
@@ -178,17 +221,32 @@ export const createColumns = (
     ),
     cell: ({ row }) => {
       return (
-        <div className="text-sm">
-          {formatDate(new Date(row.original.createdAt!), "dd-MM-yyyy HH:mm")}
+        <div className="text-sm text-slate-400">
+          {formatDate(new Date(row.original.createdAt!), "MMM dd, yyyy")}
         </div>
       );
     },
   },
   {
     id: "actions",
-    header: () => <div>Actions</div>,
+    header: () => (
+      <div className="text-sm font-semibold text-white">Actions</div>
+    ),
     cell: ({ row }) => {
-      //   return <ActionsButtons data={row.original} />;
+      return (
+        <div className="flex items-center gap-2">
+          {!row.original.isVerifyByAdmin && (
+            <Button
+              size="sm"
+              className="bg-green-600 hover:bg-green-700 text-white h-8 text-xs"
+              onClick={() => console.log("Verify", row.original.id)}
+            >
+              Approve
+            </Button>
+          )}
+          <SecondButton label="View" onClick={() => {}} />
+        </div>
+      );
     },
   },
 ];

@@ -1,26 +1,64 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import { parseAsInteger, useQueryState as useSearchParamsState } from "nuqs";
+import {
+  parseAsInteger,
+  parseAsString,
+  useQueryState as useSearchParamsState,
+} from "nuqs";
 import { DataType, QUERY } from "./_components/constant";
 import { graphqlClient } from "@/lib/graphql-client";
 import { ITEMS_PER_PAGE, USERS_KEY } from "@/constant";
-import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
 import BreadCrumbList from "@/components/shared/BreadCrumbList";
 import DataTableUser from "./_components/DataTableUser";
+import Filter from "./_components/Filter";
 const page = () => {
   const [page, setPage] = useSearchParamsState(
     "page",
     parseAsInteger.withDefault(1)
   );
 
+  const [search, setSearch] = useSearchParamsState(
+    "search",
+    parseAsString.withDefault("")
+  );
+
+  const [role, setRole] = useSearchParamsState(
+    "role",
+    parseAsString.withDefault("")
+  );
+
+  const [verification, setVerification] = useSearchParamsState(
+    "verification",
+    parseAsString.withDefault("")
+  );
+
+  const buildQueryVariables = () => {
+    const variables: any = {
+      first: ITEMS_PER_PAGE,
+      offset: (page - 1) * ITEMS_PER_PAGE,
+    };
+    if (role && role !== "") {
+      variables.role = role;
+    }
+    if (search && search !== "") {
+      variables.nameIcontains = search;
+      variables.emailIcontains = search;
+    }
+
+    // Add verification filter
+    if (verification === "verified") {
+      variables.emailVerified = true;
+    } else if (verification === "pending") {
+      variables.emailVerified = false;
+    }
+
+    return variables;
+  };
+
   const { isFetching, data } = useQuery<DataType>({
-    queryKey: [USERS_KEY, page],
+    queryKey: [USERS_KEY, page, search, role, verification],
     queryFn: () => {
-      return graphqlClient.request(QUERY, {
-        first: ITEMS_PER_PAGE,
-        offset: (page - 1) * ITEMS_PER_PAGE,
-      });
+      return graphqlClient.request(QUERY, buildQueryVariables());
     },
   });
 
@@ -40,13 +78,6 @@ const page = () => {
             </span>
           </h1>
         </div>
-        <Button
-          // onClick={() => router.push("/admin/category/create-category")}
-          className="bg-emerald-500 hover:bg-emerald-600 text-white border-0"
-        >
-          <Plus className="mr-2 h-4 w-4" />
-          Add Category
-        </Button>
       </div>
       <BreadCrumbList
         breadCrumbs={[
@@ -55,15 +86,30 @@ const page = () => {
         ]}
       />
 
-      {/* <Filter
-        search={search}
-        setSearch={setSearch}
-        setPage={setPage}
-        isActiveFilter={isActiveFilter}
-        setIsActiveFilter={setIsActiveFilter}
-        hasActiveFilters={hasActiveFilters}
-        clearFilters={clearFilters}
-      /> */}
+      <Filter
+        searchQuery={search}
+        setSearchQuery={(value) => {
+          setSearch(value);
+          setPage(1);
+        }}
+        filterRole={role}
+        setFilterRole={(value) => {
+          setRole(value || "");
+          setPage(1);
+        }}
+        filterVerification={verification}
+        setFilterVerification={(value) => {
+          setVerification(value || "");
+          setPage(1);
+        }}
+        hasActiveFilters={search !== "" || role !== "" || verification !== ""}
+        clearFilters={() => {
+          setSearch("");
+          setRole("");
+          setVerification("");
+          setPage(1);
+        }}
+      />
 
       <div className="flex items-center justify-between gap-2 w-full">
         <DataTableUser
