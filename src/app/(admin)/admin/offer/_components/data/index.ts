@@ -8,10 +8,10 @@ export const BUDGET_RANGES = [
 export const ORDERING_OPTIONS = [
   { value: "title", label: "Title (A-Z)" },
   { value: "-title", label: "Title (Z-A)" },
-  { value: "minBudget", label: "Budget (Low to High)" },
-  { value: "-minBudget", label: "Budget (High to Low)" },
-  { value: "startDate", label: "Start Date (Old to New)" },
-  { value: "-startDate", label: "Start Date (New to Old)" },
-  { value: "createdAt", label: "Created (Old to New)" },
-  { value: "-createdAt", label: "Created (New to Old)" },
+  { value: "min_budget", label: "Budget (Low to High)" },
+  { value: "-min_budget", label: "Budget (High to Low)" },
+  { value: "start_date", label: "Start Date (Old to New)" },
+  { value: "-start_date", label: "Start Date (New to Old)" },
+  { value: "end_date", label: "End Date (Old to New)" },
+  { value: "-end_date", label: "End Date (New to Old)" },
 ] as const;

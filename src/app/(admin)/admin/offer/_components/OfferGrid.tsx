@@ -16,7 +16,7 @@ export const OfferGrid = ({
 }: OfferGridProps) => {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {Array.from({ length: itemsPerPage }).map((_, index) => (
           <OfferCardSkeleton key={index} />
         ))}
@@ -36,7 +36,7 @@ export const OfferGrid = ({
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-2 2xl:grid-cols-4 gap-6">
       {offers.map((offer) => (
         <OfferCard key={offer.id} offer={offer} />
       ))}
