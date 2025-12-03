@@ -1,205 +1,181 @@
 "use client";
-import { useState, useMemo } from "react";
-import { Input } from "@/components/ui/input";
-import { Card } from "@/components/ui/card";
-import { Search, Filter } from "lucide-react";
+import {
+  parseAsInteger,
+  parseAsString,
+  parseAsIsoDateTime,
+  useQueryState,
+} from "nuqs";
+import { useQuery } from "@tanstack/react-query";
+import { DataType, QUERY } from "./_components/query";
+import { graphqlClient } from "@/lib/graphql-client";
+import { OFFERS_KEY } from "@/constant";
+import { format } from "date-fns";
+import AdvancedPagination from "@/components/ui/advanced-pagination";
+import { OfferFilters } from "./_components/OfferFilters";
+import { OfferSearchBar } from "./_components/OfferSearchBar";
+import { OfferGrid } from "./_components/OfferGrid";
+import OfferSheet from "./_components/OfferSheet";
 import { calculateBudgetRange } from "@/lib/utils";
-import OfferCard from "./_components/OfferCard";
 
-export interface Offer {
-  id: string;
-  title: string;
-  objectif: string;
-  influencerNumber: number;
-  minBudget: string;
-  maxBudget: string;
-  startDate: string;
-  endDate: string;
-  requirement: string;
-  createdAt: string;
-  createdBy: {
-    name: string;
-    email: string;
-  };
-}
-
-const mockOffers: Offer[] = [
-  {
-    id: "T2ZmZXJOb2RlOjE3",
-    title: "Nouvelle Offre Test",
-    objectif: "Promotion du produit",
-    influencerNumber: 5,
-    minBudget: "10000.00",
-    maxBudget: "50000.00",
-    startDate: "2025-01-01",
-    endDate: "2025-02-01",
-    requirement: "Avoir 10k followers",
-    createdAt: "2025-11-15T10:56:13.354500+00:00",
-    createdBy: {
-      name: "admin",
-      email: "admin@brandfluence.com",
-    },
-  },
-  {
-    id: "T2ZmZXJOb2RlOjE5",
-    title: "Offre llll",
-    objectif: "Promotion du produit",
-    influencerNumber: 2,
-    minBudget: "50000.00",
-    maxBudget: "100000.00",
-    startDate: "2025-11-01",
-    endDate: "2026-02-01",
-    requirement: "Avoir 10k followers",
-    createdAt: "2025-11-16T19:30:28.490416+00:00",
-    createdBy: {
-      name: "admin",
-      email: "admin@brandfluence.com",
-    },
-  },
-  {
-    id: "T2ZmZXJOb2RlOjE5",
-    title: "Offre llll",
-    objectif: "Promotion du produit",
-    influencerNumber: 2,
-    minBudget: "50000.00",
-    maxBudget: "100000.00",
-    startDate: "2025-11-01",
-    endDate: "2026-02-01",
-    requirement: "Avoir 10k followers",
-    createdAt: "2025-11-16T19:30:28.490416+00:00",
-    createdBy: {
-      name: "admin",
-      email: "admin@brandfluence.com",
-    },
-  },
-  {
-    id: "T2ZmZXJOb2RlOjE5",
-    title: "Offre llll",
-    objectif: "Promotion du produit",
-    influencerNumber: 2,
-    minBudget: "50000.00",
-    maxBudget: "100000.00",
-    startDate: "2025-11-01",
-    endDate: "2026-02-01",
-    requirement: "Avoir 10k followers",
-    createdAt: "2025-11-16T19:30:28.490416+00:00",
-    createdBy: {
-      name: "admin",
-      email: "admin@brandfluence.com",
-    },
-  },
-];
+// Pagination configuration
+const ITEMS_PER_PAGE = 8;
 
 export default function OffersPage() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [filterObjectif, setFilterObjectif] = useState<string | null>(null);
-  const [filterBudgetRange, setFilterBudgetRange] = useState<string | null>(
-    null
+  // URL state management with nuqs
+  const [page, setPage] = useQueryState("page", parseAsInteger.withDefault(1));
+  const [searchQuery, setSearchQuery] = useQueryState(
+    "search",
+    parseAsString.withDefault("")
+  );
+  const [filterBudgetRange, setFilterBudgetRange] = useQueryState(
+    "budgetRange",
+    parseAsString
+  );
+  const [minBudget, setMinBudget] = useQueryState(
+    "minBudget",
+    parseAsString.withDefault("")
+  );
+  const [maxBudget, setMaxBudget] = useQueryState(
+    "maxBudget",
+    parseAsString.withDefault("")
+  );
+  const [startDate, setStartDate] = useQueryState(
+    "startDate",
+    parseAsIsoDateTime
+  );
+  const [endDate, setEndDate] = useQueryState("endDate", parseAsIsoDateTime);
+  const [ordering, setOrdering] = useQueryState(
+    "ordering",
+    parseAsString.withDefault("")
   );
 
-  const filteredOffers = useMemo(() => {
-    return mockOffers.filter((offer) => {
-      const matchSearch = offer.title
-        .toLowerCase()
-        .includes(searchQuery.toLowerCase());
-      const matchObjectif =
-        !filterObjectif || offer.objectif === filterObjectif;
-      const matchBudget =
-        !filterBudgetRange ||
-        calculateBudgetRange(offer.minBudget, offer.maxBudget) ===
-          filterBudgetRange;
+  const { isFetching, data } = useQuery<DataType>({
+    queryKey: [
+      OFFERS_KEY,
+      searchQuery,
+      minBudget,
+      maxBudget,
+      startDate,
+      endDate,
+      ordering,
+    ],
+    queryFn: () => {
+      const variables: Record<string, any> = {};
 
-      return matchSearch && matchObjectif && matchBudget;
-    });
-  }, [searchQuery, filterObjectif, filterBudgetRange]);
+      if (searchQuery) variables.title = searchQuery;
+      if (minBudget) variables.minBudget = parseFloat(minBudget);
+      if (maxBudget) variables.maxBudget = parseFloat(maxBudget);
+      if (startDate) variables.startDate = format(startDate, "yyyy-MM-dd");
+      if (endDate) variables.endDate = format(endDate, "yyyy-MM-dd");
+      if (ordering) variables.ordering = ordering;
 
-  const uniqueObjectifs = [...new Set(mockOffers.map((o) => o.objectif))];
+      return graphqlClient.request(QUERY, variables);
+    },
+  });
+  const allOffers = data?.allOffers.edges.map((edge) => edge.node) || [];
+  const filteredOffers = filterBudgetRange
+    ? allOffers.filter((offer) => {
+        const range = calculateBudgetRange(offer.minBudget, offer.maxBudget);
+        return range === filterBudgetRange;
+      })
+    : allOffers;
+
+  // Calculate pagination
+  const totalItems = filteredOffers.length;
+  const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+  const startIndex = (page - 1) * ITEMS_PER_PAGE;
+  const endIndex = startIndex + ITEMS_PER_PAGE;
+  const currentOffers = filteredOffers.slice(startIndex, endIndex);
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value || null);
+    setPage(1);
+  };
+
+  const handlePageChange = (newPage: number) => {
+    setPage(newPage);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const clearAllFilters = () => {
+    setSearchQuery(null);
+    setFilterBudgetRange(null);
+    setMinBudget(null);
+    setMaxBudget(null);
+    setStartDate(null);
+    setEndDate(null);
+    setOrdering(null);
+    setPage(1);
+  };
+
+  const activeFiltersCount = [
+    searchQuery,
+    filterBudgetRange,
+    minBudget,
+    maxBudget,
+    startDate,
+    endDate,
+    ordering,
+  ].filter(Boolean).length;
 
   return (
     <main>
-      {/* Main Content */}
       <div className="mx-auto px-6 py-8">
-        {/* Sidebar Filters */}
-        <Card className="bg-slate-800/50 border-slate-700/50 p-6 mb-8 backdrop-blur-sm">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Search className="size-4 text-slate-400" />
-              <Input
-                placeholder="Search offers by title..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="flex-1 bg-slate-700/50 border-slate-600 text-white placeholder:text-slate-500 rounded-lg focus:border-green-500/50"
-              />
-            </div>
+        <OfferFilters
+          activeFiltersCount={activeFiltersCount}
+          onClearAll={clearAllFilters}
+        />
 
-            <div className="flex flex-wrap gap-3">
-              <div className="flex items-center gap-2">
-                <Filter className="size-4 text-slate-400" />
-                <span className="text-sm text-slate-400">Filters:</span>
-              </div>
-
-              <div className="flex gap-2 flex-wrap">
-                {uniqueObjectifs.map((obj) => (
-                  <button
-                    key={obj}
-                    onClick={() =>
-                      setFilterObjectif(filterObjectif === obj ? null : obj)
-                    }
-                    className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                      filterObjectif === obj
-                        ? "bg-green-600 text-white"
-                        : "bg-slate-700/50 text-slate-300 hover:bg-slate-600/50"
-                    }`}
-                  >
-                    {obj}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex gap-2 flex-wrap">
-                {["under-25k", "25k-50k", "50k-100k", "over-100k"].map(
-                  (range) => (
-                    <button
-                      key={range}
-                      onClick={() =>
-                        setFilterBudgetRange(
-                          filterBudgetRange === range ? null : range
-                        )
-                      }
-                      className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
-                        filterBudgetRange === range
-                          ? "bg-green-600 text-white"
-                          : "bg-slate-700/50 text-slate-300 hover:bg-slate-600/50"
-                      }`}
-                    >
-                      {range === "under-25k" && "Under $25K"}
-                      {range === "25k-50k" && "$25K - $50K"}
-                      {range === "50k-100k" && "$50K - $100K"}
-                      {range === "over-100k" && "Over $100K"}
-                    </button>
-                  )
-                )}
-              </div>
-            </div>
+        <div className="flex items-center gap-4 mb-8">
+          <div className="flex-1">
+            <OfferSearchBar
+              value={searchQuery || ""}
+              onChange={handleSearchChange}
+            />
           </div>
-        </Card>
+          <OfferSheet
+            activeFiltersCount={activeFiltersCount}
+            filterBudgetRange={filterBudgetRange}
+            minBudget={minBudget}
+            maxBudget={maxBudget}
+            ordering={ordering}
+            startDate={startDate}
+            endDate={endDate}
+            totalItems={totalItems}
+            startIndex={startIndex}
+            endIndex={endIndex}
+            setFilterBudgetRange={setFilterBudgetRange}
+            setMinBudget={setMinBudget}
+            setMaxBudget={setMaxBudget}
+            setOrdering={setOrdering}
+            setStartDate={setStartDate}
+            setEndDate={setEndDate}
+            setPage={setPage}
+            onClearAll={clearAllFilters}
+          />
+        </div>
 
-        {/* Grid Layout */}
-        {filteredOffers.length > 0 ? (
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {filteredOffers.map((offer) => (
-              <OfferCard key={offer.id} offer={offer} />
-            ))}
-          </div>
-        ) : (
-          <Card className="bg-slate-800/50 border-slate-700/50 p-12 text-center backdrop-blur-sm">
-            <p className="text-slate-400 text-lg">No offers found</p>
-            <p className="text-slate-500 text-sm mt-2">
-              Try adjusting your filters or search query
-            </p>
-          </Card>
-        )}
+        <OfferGrid
+          offers={currentOffers}
+          isLoading={isFetching}
+          itemsPerPage={ITEMS_PER_PAGE}
+        />
       </div>
+
+      {!isFetching && totalItems > 0 && (
+        <div className="h-16 border-t border-slate-700 flex">
+          <div className="flex items-center justify-between w-full px-5">
+            <AdvancedPagination
+              itemsPerPage={ITEMS_PER_PAGE}
+              totalItems={totalItems}
+              pageIndex={page}
+              pageCount={totalPages}
+              onPageChange={handlePageChange}
+              ModulePaginationColor="green"
+            />
+          </div>
+        </div>
+      )}
     </main>
   );
 }

@@ -90,3 +90,17 @@ export type User = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type Offer = {
+  id: string;
+  title: string;
+  objectif: string;
+  influencerNumber: number;
+  minBudget: string;
+  maxBudget: string;
+  startDate: string;
+  endDate: string;
+  requirement: string;
+  createdAt: string;
+  createdBy: User;
+};

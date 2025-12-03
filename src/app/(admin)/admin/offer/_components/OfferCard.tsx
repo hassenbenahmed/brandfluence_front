@@ -1,6 +1,6 @@
+import { Offer } from "@/app/types";
 import { Button } from "@/components/ui/button";
 import { calculateBudgetRange, daysRemaining } from "@/lib/utils";
-import { Offer } from "../page";
 
 interface Props {
   offer: Offer;

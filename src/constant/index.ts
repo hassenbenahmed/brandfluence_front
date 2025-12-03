@@ -12,6 +12,8 @@ export const CATEGORIES_KEY = "categories";
 
 export const USERS_KEY = "users";
 
+export const OFFERS_KEY = "offers";
+
 export const INFLUENCER_SERVICES = [
   "Showcase your portfolio and reach",
   "Connect with brands seeking partnerships",
