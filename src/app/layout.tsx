@@ -27,10 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        // suppressHydrationWarning
-        className={`${raleway.className}  antialiased`}
-      >
+      <body className={`${raleway.className}  antialiased`}>
         <NextTopLoader
           color={`${{ APP_COLOR }}`}
           initialPosition={0.08}

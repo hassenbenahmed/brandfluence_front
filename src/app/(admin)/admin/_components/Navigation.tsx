@@ -1,5 +1,5 @@
 "use client";
-import { HandCoins, Layout, Users, Tags } from "lucide-react";
+import { Layout, Users, Tags } from "lucide-react";
 import { SidebarItem } from "./SidebarItem";
 
 const routes = [
@@ -19,10 +19,15 @@ const routes = [
     label: "Users",
     href: "/admin/user",
   },
+  // {
+  //   icon: HandCoins,
+  //   label: "Influencers",
+  //   href: "/admin/influencer",
+  // },
   {
-    icon: HandCoins,
-    label: "Influencers",
-    href: "/admin/influencer",
+    label: "Offers",
+    icon: Tags,
+    href: "/admin/offer",
   },
 ];
 

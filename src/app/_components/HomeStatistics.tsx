@@ -12,10 +12,7 @@ const Counter = ({ value, duration = 2 }: CounterProps) => {
   const ref = useRef<HTMLDivElement>(null);
   const count = useMotionValue(0);
   const rounded = useTransform(count, (latest) => {
-    // Extract number from string (e.g., "50K+" -> 50, "$100M+" -> 100)
     const num = Math.round(latest);
-
-    // Format based on original value pattern
     if (value.includes("K+")) {
       return `${num}K+`;
     } else if (value.includes("M+")) {
@@ -45,7 +42,6 @@ const Counter = ({ value, duration = 2 }: CounterProps) => {
 
   useEffect(() => {
     if (isInView) {
-      // Extract the numeric value from the string
       let targetValue = 0;
       if (value.includes("K+")) {
         targetValue = parseInt(value.replace("K+", ""));
